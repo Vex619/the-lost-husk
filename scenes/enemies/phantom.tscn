@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/phantom.gd" id="1_phantom"]
+[ext_resource type="Texture2D" path="res://assets/art/ch01/enemies/phantom_sheet.png" id="2_tex"]
+[ext_resource type="Script" path="res://scripts/components/uncanny_stepper.gd" id="3_stepper"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_phantom"]
+size = Vector2(52, 76)
+
+[node name="PhantomEnemy" type="CharacterBody2D"]
+collision_layer = 1
+collision_mask = 0
+motion_mode = 1
+script = ExtResource("1_phantom")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+visible = false
+texture_filter = 1
+position = Vector2(0, -60)
+texture = ExtResource("2_tex")
+hframes = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -40)
+shape = SubResource("RectangleShape2D_phantom")
+
+[node name="UncannyStepper" type="Node" parent="." node_paths=PackedStringArray("target_sprite")]
+script = ExtResource("3_stepper")
+target_sprite = NodePath("../Sprite2D")
+step_fps = 7.0
+jitter_px = 1.6
+dissolve_duration = 0.55

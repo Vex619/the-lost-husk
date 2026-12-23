@@ -1,0 +1,75 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/gear_switch.gd" id="1_gear"]
+[ext_resource type="Texture2D" path="res://assets/art/ch01/props/gear_chains_locked.png" id="2_chains_locked"]
+[ext_resource type="Texture2D" path="res://assets/art/ch01/props/gear_chains_broken.png" id="3_chains_broken"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gear"]
+size = Vector2(76, 82)
+
+[sub_resource type="Gradient" id="Gradient_gear"]
+colors = PackedColorArray(1, 1, 1, 0.85, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_gear"]
+gradient = SubResource("Gradient_gear")
+width = 96
+height = 96
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[node name="GearSwitch" type="Area2D"]
+script = ExtResource("1_gear")
+
+[node name="Plinth" type="Polygon2D" parent="."]
+color = Color(0.031, 0.035, 0.043, 1)
+polygon = PackedVector2Array(-26, 2, -20, -24, 20, -24, 26, 2)
+
+[node name="Wheel" type="Node2D" parent="."]
+position = Vector2(0, -44)
+
+[node name="StoneGear" type="Polygon2D" parent="Wheel"]
+color = Color(0.106, 0.125, 0.118, 1)
+polygon = PackedVector2Array(-6, -34, 6, -34, 9, -24, 20, -28, 28, -20, 24, -9, 34, -6, 34, 6, 24, 9, 28, 20, 20, 28, 9, 24, 6, 34, -6, 34, -9, 24, -20, 28, -28, 20, -24, 9, -34, 6, -34, -6, -24, -9, -28, -20, -20, -28, -9, -24)
+
+[node name="BronzeInner" type="Polygon2D" parent="Wheel"]
+color = Color(0.165, 0.145, 0.105, 1)
+polygon = PackedVector2Array(-18, -10, -10, -18, 10, -18, 18, -10, 18, 10, 10, 18, -10, 18, -18, 10)
+
+[node name="Core" type="Polygon2D" parent="Wheel"]
+color = Color(0.106, 0.478, 0.294, 0.55)
+polygon = PackedVector2Array(-8, -4, -4, -8, 4, -8, 8, -4, 8, 4, 4, 8, -4, 8, -8, 4)
+
+[node name="SinewGroup" type="Node2D" parent="."]
+position = Vector2(0, -44)
+
+[node name="ChainsLocked" type="Sprite2D" parent="SinewGroup"]
+scale = Vector2(0.42, 0.42)
+texture = ExtResource("2_chains_locked")
+
+[node name="ChainsBroken" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(0, -44)
+scale = Vector2(0.42, 0.42)
+texture = ExtResource("3_chains_broken")
+
+[node name="GlowLight" type="PointLight2D" parent="."]
+position = Vector2(0, -44)
+enabled = false
+color = Color(0.227, 1, 0.612, 1)
+energy = 0.9
+texture = SubResource("GradientTexture2D_gear")
+texture_scale = 2.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -41)
+shape = SubResource("RectangleShape2D_gear")
+
+[node name="Prompt" type="Label" parent="."]
+z_index = 5
+offset_left = -280.0
+offset_top = -124.0
+offset_right = 280.0
+offset_bottom = -94.0
+theme_override_colors/font_color = Color(0.227, 1, 0.612, 0.96)
+horizontal_alignment = 1

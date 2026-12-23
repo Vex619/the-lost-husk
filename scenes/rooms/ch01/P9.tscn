@@ -1,0 +1,234 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/room.gd" id="1_room"]
+
+[ext_resource type="Script" path="res://scripts/world/greybox_solid.gd" id="2_solid"]
+
+[ext_resource type="Script" path="res://scripts/world/door_trigger.gd" id="3_door"]
+
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="4_player"]
+
+[ext_resource type="PackedScene" path="res://scenes/ui/sanity_overlay.tscn" id="5_overlay"]
+
+[ext_resource type="PackedScene" path="res://scenes/enemies/husk_crawler.tscn" id="6_crawler"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/scientist_enemy.tscn" id="scene_sci"]
+
+[ext_resource type="PackedScene" path="res://scenes/world/gear_switch.tscn" id="7_gear"]
+
+[ext_resource type="Script" path="res://scripts/world/pixel_backdrop.gd" id="pb_backdrop"]
+
+[ext_resource type="Script" path="res://scripts/world/bunker_atmosphere.gd" id="ba_atmo"]
+
+[ext_resource type="Script" path="res://scripts/environment/rot_prop.gd" id="rot_prop"]
+
+[ext_resource type="PackedScene" path="res://scenes/effects/spore_ash.tscn" id="fx_spore"]
+
+
+[ext_resource type="Script" path="res://scripts/environment/hand_drawn_prop.gd" id="hd_prop"]
+
+[ext_resource type="Texture2D" path="res://assets/art/ch01/murals/lab_specimen_portrait.png" id="tex_portrait_spec"]
+
+[ext_resource type="Texture2D" path="res://assets/art/ch01/lab/specimen_jar_boil.png" id="tex_jar"]
+
+[ext_resource type="Texture2D" path="res://assets/art/ch01/lab/surgical_hooks_boil.png" id="tex_hooks"]
+
+[ext_resource type="Texture2D" path="res://assets/art/ch01/lab/containment_plaque.png" id="tex_plaque"]
+
+[ext_resource type="Texture2D" path="res://assets/art/ch01/biomes/lab_tile_oxblood_bg.png" id="tex_oxblood_bg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
+size = Vector2(1600, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ceil"]
+size = Vector2(1600, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
+size = Vector2(80, 560)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_door"]
+size = Vector2(60, 160)
+
+[node name="Room" type="Node2D" node_paths=PackedStringArray("player", "darkness_rect")]
+script = ExtResource("1_room")
+player = NodePath("Player")
+darkness_rect = NodePath("SanityOverlay/DarknessVignette")
+room_id = &"P9"
+room_size = Vector2(1600, 800)
+tighten_vignette_scale = 0.84
+
+[node name="PixelBackdrop" type="Node2D" parent="."]
+script = ExtResource("pb_backdrop")
+room_size = Vector2(1600, 800)
+theme = &"oxblood_lab"
+tiled_bg_texture = ExtResource("tex_oxblood_bg")
+mist_centers = PackedVector2Array(440, 420, 1180, 420)
+lantern_positions = PackedVector2Array(380, 180, 1260, 180)
+modulate = Color(1, 1, 1, 1)
+
+[node name="BunkerAtmosphere" type="Node2D" parent="."]
+script = ExtResource("ba_atmo")
+room_size = Vector2(1600, 800)
+shaft_x_positions = PackedFloat32Array(420, 860, 1280)
+shaft_color = Color(0.133, 0.188, 0.169, 0.036)
+fog_alpha = 0.36
+fog_color = Color(0.133, 0.188, 0.169, 1)
+fog_pixel_size = 4.0
+fog_bayer_mode = 2
+fog_step_fps = 6.0
+fog_light_points = PackedVector2Array(420, 680, 1240, 680)
+wet_floor_world_y = 720.0
+wet_strength = 0.3
+
+[node name="HandDrawnArt" type="Node2D" parent="."]
+
+[node name="AirlockPortrait" type="Node2D" parent="HandDrawnArt"]
+script = ExtResource("hd_prop")
+position = Vector2(520, 450)
+texture = ExtResource("tex_portrait_spec")
+layer_preset = -5
+biome_tag = &"clinical_painting"
+prop_scale = Vector2(0.54, 0.54)
+anchor_bottom = false
+eye_sockets = PackedVector2Array(-6, -42)
+eye_scale = 0.26
+eye_seed_base = 1001
+
+[node name="AirlockPlaque" type="Node2D" parent="HandDrawnArt"]
+script = ExtResource("hd_prop")
+position = Vector2(1160, 465)
+texture = ExtResource("tex_plaque")
+layer_preset = -5
+biome_tag = &"clinical_lab"
+prop_scale = Vector2(0.74, 0.74)
+anchor_bottom = false
+
+[node name="AirlockHooks" type="Node2D" parent="HandDrawnArt"]
+script = ExtResource("hd_prop")
+position = Vector2(840, 173.3)
+texture = ExtResource("tex_hooks")
+hframes = 3
+enable_sway = true
+layer_preset = -3
+biome_tag = &"clinical_lab"
+prop_scale = Vector2(0.76, 0.76)
+anchor_bottom = false
+
+[node name="AirlockJarL" type="Node2D" parent="HandDrawnArt"]
+script = ExtResource("hd_prop")
+position = Vector2(380, 720)
+texture = ExtResource("tex_jar")
+hframes = 3
+layer_preset = -2
+biome_tag = &"clinical_lab"
+prop_scale = Vector2(0.72, 0.72)
+
+[node name="AirlockJarR" type="Node2D" parent="HandDrawnArt"]
+script = ExtResource("hd_prop")
+position = Vector2(1340, 720)
+texture = ExtResource("tex_jar")
+hframes = 3
+layer_preset = -2
+biome_tag = &"clinical_lab"
+prop_scale = Vector2(0.72, 0.72)
+
+[node name="RotProps" type="Node2D" parent="."]
+
+[node name="AirlockArchA" type="Node2D" parent="RotProps"]
+script = ExtResource("rot_prop")
+position = Vector2(480, 720)
+kind = 3
+prop_seed = 1001
+prop_scale = 1.05
+z_index = -2
+
+[node name="AirlockArchB" type="Node2D" parent="RotProps"]
+script = ExtResource("rot_prop")
+position = Vector2(1160, 720)
+kind = 3
+prop_seed = 1002
+prop_scale = 1.12
+z_index = -2
+
+[node name="AirlockLamp" type="Node2D" parent="RotProps"]
+script = ExtResource("rot_prop")
+position = Vector2(340, 720)
+kind = 7
+prop_seed = 1003
+prop_scale = 1.0
+z_index = -1
+
+[node name="SporeAsh" parent="RotProps" instance=ExtResource("fx_spore")]
+position = Vector2(800, 420)
+z_index = 3
+
+[node name="Solids" type="StaticBody2D" parent="."]
+script = ExtResource("2_solid")
+palette_preset = &"oxblood"
+
+[node name="Floor" type="CollisionShape2D" parent="Solids"]
+position = Vector2(800, 760)
+shape = SubResource("RectangleShape2D_floor")
+
+[node name="Ceiling" type="CollisionShape2D" parent="Solids"]
+position = Vector2(800, 40)
+shape = SubResource("RectangleShape2D_ceil")
+
+[node name="LeftWall" type="CollisionShape2D" parent="Solids"]
+position = Vector2(40, 280)
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="RightWall" type="CollisionShape2D" parent="Solids"]
+position = Vector2(1560, 280)
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="Crawler0" parent="." instance=ExtResource("6_crawler")]
+position = Vector2(640, 719)
+
+[node name="ScientistPatrol" parent="." instance=ExtResource("scene_sci")]
+position = Vector2(1160, 719)
+
+[node name="GateConsole" parent="." instance=ExtResource("7_gear")]
+position = Vector2(1160, 720)
+switch_flag = &"r12_gate_open"
+required_flag = &""
+require_all_seals = true
+trigger_by_shard = false
+trigger_by_player = true
+locked_prompt = "CONTAINMENT SEALED -- 3 WING SEALS REQUIRED"
+unlocked_prompt = "TRIPLE SEAL BROKEN -- SURFACE BREACH OPEN"
+
+[node name="ToP6" type="Area2D" parent="."]
+position = Vector2(30, 640)
+script = ExtResource("3_door")
+target_scene = "res://scenes/rooms/ch01/P6.tscn"
+target_spawn = &"from_p9"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ToP6"]
+shape = SubResource("RectangleShape2D_door")
+
+[node name="ToP25" type="Area2D" parent="."]
+position = Vector2(1570, 640)
+script = ExtResource("3_door")
+target_scene = "res://scenes/rooms/ch01/P25.tscn"
+target_spawn = &"from_p9"
+locked_flag = &"r12_gate_open"
+locked_message = "CONTAINMENT SEALED -- 3 WING SEALS REQUIRED"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ToP25"]
+shape = SubResource("RectangleShape2D_door")
+
+[node name="Spawns" type="Node2D" parent="."]
+
+[node name="from_p6" type="Marker2D" parent="Spawns"]
+position = Vector2(180, 719)
+
+[node name="from_r12" type="Marker2D" parent="Spawns"]
+position = Vector2(1420, 719)
+
+[node name="from_p25" type="Marker2D" parent="Spawns"]
+position = Vector2(1420, 719)
+
+[node name="Player" parent="." instance=ExtResource("4_player")]
+position = Vector2(180, 719)
+
+[node name="SanityOverlay" parent="." instance=ExtResource("5_overlay")]

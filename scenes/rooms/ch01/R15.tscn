@@ -1,0 +1,268 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/room.gd" id="1_room"]
+[ext_resource type="Script" path="res://scripts/world/greybox_solid.gd" id="2_solid"]
+[ext_resource type="Script" path="res://scripts/world/door_trigger.gd" id="3_door"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="4_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/sanity_overlay.tscn" id="5_overlay"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/rat_king_boss.tscn" id="6_ratking"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/regular_rat.tscn" id="6_rat"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/cannibal_apex_rat.tscn" id="6_apex"]
+[ext_resource type="Script" path="res://scripts/world/bunker_atmosphere.gd" id="7_atmo"]
+[ext_resource type="Script" path="res://scripts/world/pixel_backdrop.gd" id="pb_backdrop"]
+[ext_resource type="Script" path="res://scripts/environment/rot_prop.gd" id="rot_prop"]
+[ext_resource type="PackedScene" path="res://scenes/effects/viscous_drip.tscn" id="fx_drip"]
+[ext_resource type="Script" path="res://scripts/environment/hand_drawn_prop.gd" id="hd_prop"]
+[ext_resource type="PackedScene" path="res://scenes/environment/watching_eye.tscn" id="eye_scene"]
+[ext_resource type="Texture2D" path="res://assets/art/ch01/murals/crypt_bone_pile.png" id="tex_bones"]
+[ext_resource type="Texture2D" path="res://assets/art/ch01/flora/molar_pitcher_boil.png" id="tex_pitcher"]
+[ext_resource type="Texture2D" path="res://assets/art/ch01/flora/spore_bladder_boil.png" id="tex_bladder"]
+[ext_resource type="Texture2D" path="res://assets/art/ch01/biomes/septic_burrow_bg.png" id="tex_oxblood_bg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
+size = Vector2(1800, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ceil"]
+size = Vector2(1800, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l_wall"]
+size = Vector2(80, 520)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r_wall"]
+size = Vector2(80, 520)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ledge"]
+size = Vector2(240, 36)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_door"]
+size = Vector2(60, 160)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_grate"]
+size = Vector2(140, 48)
+
+[node name="Room" type="Node2D" node_paths=PackedStringArray("player", "darkness_rect")]
+script = ExtResource("1_room")
+player = NodePath("Player")
+darkness_rect = NodePath("SanityOverlay/DarknessVignette")
+room_id = &"R15"
+room_size = Vector2(1800, 760)
+base_dread_override = 0.22
+
+[node name="PixelBackdrop" type="Node2D" parent="."]
+script = ExtResource("pb_backdrop")
+room_size = Vector2(1800, 760)
+theme = &"oxblood_burrow"
+tiled_bg_texture = ExtResource("tex_oxblood_bg")
+mist_centers = PackedVector2Array(460, 400, 900, 380, 1340, 400)
+lantern_positions = PackedVector2Array(440, 180, 900, 175, 1360, 180)
+modulate = Color(1, 1, 1, 1)
+
+[node name="BunkerAtmosphere" type="Node2D" parent="."]
+script = ExtResource("7_atmo")
+room_size = Vector2(1800, 760)
+shaft_x_positions = PackedFloat32Array(420, 900, 1380)
+shaft_color = Color(0.133, 0.188, 0.169, 0.036)
+fog_alpha = 0.48
+fog_color = Color(0.133, 0.188, 0.169, 1)
+fog_pixel_size = 4.0
+fog_bayer_mode = 2
+fog_step_fps = 6.0
+fog_light_points = PackedVector2Array(420, 640, 900, 640, 1380, 640)
+wet_floor_world_y = 680.0
+wet_strength = 0.40
+
+[node name="HandDrawnArt" type="Node2D" parent="."]
+
+[node name="BonePileL" type="Node2D" parent="HandDrawnArt"]
+position = Vector2(640, 682)
+script = ExtResource("hd_prop")
+texture = ExtResource("tex_bones")
+layer_preset = -3
+prop_scale = Vector2(0.92, 0.92)
+biome_tag = &"civic"
+
+[node name="BonePileR" type="Node2D" parent="HandDrawnArt"]
+position = Vector2(1260, 682)
+script = ExtResource("hd_prop")
+texture = ExtResource("tex_bones")
+layer_preset = -3
+prop_scale = Vector2(0.96, 0.96)
+biome_tag = &"civic"
+
+[node name="FilthPitcherL" type="Node2D" parent="HandDrawnArt"]
+position = Vector2(310, 680)
+script = ExtResource("hd_prop")
+texture = ExtResource("tex_pitcher")
+hframes = 3
+layer_preset = -2
+enable_sway = true
+sway_amp = 2.6
+prop_scale = Vector2(0.72, 0.72)
+biome_tag = &"flora"
+
+[node name="FilthBladderC" type="Node2D" parent="HandDrawnArt"]
+position = Vector2(900, 680)
+script = ExtResource("hd_prop")
+texture = ExtResource("tex_bladder")
+hframes = 3
+layer_preset = -3
+enable_sway = true
+sway_amp = 3.2
+prop_scale = Vector2(0.84, 0.84)
+biome_tag = &"flora"
+
+[node name="FilthPitcherR" type="Node2D" parent="HandDrawnArt"]
+position = Vector2(1560, 680)
+script = ExtResource("hd_prop")
+texture = ExtResource("tex_pitcher")
+hframes = 3
+layer_preset = -2
+enable_sway = true
+sway_amp = 2.8
+prop_scale = Vector2(0.74, 0.74)
+biome_tag = &"flora"
+
+[node name="FilthEye0" parent="HandDrawnArt" instance=ExtResource("eye_scene")]
+position = Vector2(560, 610)
+scale = Vector2(0.24, 0.24)
+z_index = -2
+eye_seed = 1501
+
+[node name="FilthEye1" parent="HandDrawnArt" instance=ExtResource("eye_scene")]
+position = Vector2(720, 616)
+scale = Vector2(0.24, 0.24)
+z_index = -2
+eye_seed = 1517
+
+[node name="FilthEye2" parent="HandDrawnArt" instance=ExtResource("eye_scene")]
+position = Vector2(1180, 608)
+scale = Vector2(0.24, 0.24)
+z_index = -2
+eye_seed = 1531
+
+[node name="FilthEye3" parent="HandDrawnArt" instance=ExtResource("eye_scene")]
+position = Vector2(1340, 618)
+scale = Vector2(0.24, 0.24)
+z_index = -2
+eye_seed = 1553
+
+[node name="RotProps" type="Node2D" parent="."]
+
+[node name="BurrowArchW" type="Node2D" parent="RotProps"]
+position = Vector2(460, 680)
+z_index = -5
+script = ExtResource("rot_prop")
+kind = 3
+prop_seed = 1501
+prop_scale = 1.1
+sway_amp = 0.0
+
+[node name="BurrowArchE" type="Node2D" parent="RotProps"]
+position = Vector2(1340, 680)
+z_index = -5
+script = ExtResource("rot_prop")
+kind = 3
+prop_seed = 1502
+prop_scale = 1.1
+sway_amp = 0.0
+
+[node name="BurrowDrip0" parent="RotProps" instance=ExtResource("fx_drip")]
+position = Vector2(640, 100)
+
+[node name="BurrowDrip1" parent="RotProps" instance=ExtResource("fx_drip")]
+position = Vector2(1180, 100)
+
+[node name="P0GrateBars" type="Node2D" parent="RotProps"]
+z_index = -2
+
+[node name="Bar0" type="Polygon2D" parent="RotProps/P0GrateBars"]
+color = Color(0.05, 0.06, 0.06, 0.96)
+polygon = PackedVector2Array(840, 672, 960, 672, 960, 686, 840, 686)
+
+[node name="Solids" type="StaticBody2D" parent="."]
+script = ExtResource("2_solid")
+palette_preset = &"oxblood"
+
+[node name="Floor" type="CollisionShape2D" parent="Solids"]
+position = Vector2(900, 720)
+shape = SubResource("RectangleShape2D_floor")
+
+[node name="Ceiling" type="CollisionShape2D" parent="Solids"]
+position = Vector2(900, 40)
+shape = SubResource("RectangleShape2D_ceil")
+
+[node name="LeftWall" type="CollisionShape2D" parent="Solids"]
+position = Vector2(40, 260)
+shape = SubResource("RectangleShape2D_l_wall")
+
+[node name="RightWall" type="CollisionShape2D" parent="Solids"]
+position = Vector2(1760, 260)
+shape = SubResource("RectangleShape2D_r_wall")
+
+[node name="EvadeLedgeL" type="CollisionShape2D" parent="Solids"]
+position = Vector2(480, 502)
+shape = SubResource("RectangleShape2D_ledge")
+
+[node name="EvadeLedgeR" type="CollisionShape2D" parent="Solids"]
+position = Vector2(1320, 502)
+shape = SubResource("RectangleShape2D_ledge")
+
+[node name="ToP24" type="Area2D" parent="."]
+position = Vector2(30, 600)
+script = ExtResource("3_door")
+target_scene = "res://scenes/rooms/ch01/P24.tscn"
+target_spawn = &"from_r15"
+locked_message = "BURROW SEALED -- RAT KING STALKING"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ToP24"]
+shape = SubResource("RectangleShape2D_door")
+
+[node name="ToP5" type="Area2D" parent="."]
+position = Vector2(1770, 600)
+script = ExtResource("3_door")
+target_scene = "res://scenes/rooms/ch01/P5.tscn"
+target_spawn = &"from_r15"
+locked_flag = &"seal_burrow"
+locked_message = "RETURN VENT -- SEALED UNTIL BROOD FALLS"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ToP5"]
+shape = SubResource("RectangleShape2D_door")
+
+[node name="ToP0" type="Area2D" parent="."]
+position = Vector2(900, 668)
+script = ExtResource("3_door")
+locked_flag = &"undercroft_p0_open"
+locked_message = "UNDERCROFT P0 -- SEALED BEYOND THIS CHAPTER"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ToP0"]
+shape = SubResource("RectangleShape2D_grate")
+
+[node name="RatKingBoss" parent="." node_paths=PackedStringArray("exit_door", "secondary_exit_door") instance=ExtResource("6_ratking")]
+position = Vector2(1240, 679)
+exit_door = NodePath("../ToP24")
+secondary_exit_door = NodePath("../ToP5")
+
+[node name="RatPrey0" parent="." instance=ExtResource("6_rat")]
+position = Vector2(480, 483)
+
+[node name="RatPrey1" parent="." instance=ExtResource("6_rat")]
+position = Vector2(760, 679)
+
+[node name="ApexRat0" parent="." instance=ExtResource("6_apex")]
+position = Vector2(980, 679)
+
+[node name="Spawns" type="Node2D" parent="."]
+
+[node name="from_p14" type="Marker2D" parent="Spawns"]
+position = Vector2(180, 679)
+
+[node name="from_p24" type="Marker2D" parent="Spawns"]
+position = Vector2(180, 679)
+
+[node name="from_p5" type="Marker2D" parent="Spawns"]
+position = Vector2(1620, 679)
+
+[node name="Player" parent="." instance=ExtResource("4_player")]
+position = Vector2(180, 679)
+
+[node name="SanityOverlay" parent="." instance=ExtResource("5_overlay")]

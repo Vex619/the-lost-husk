@@ -1,0 +1,3914 @@
+{
+  "schema_version": 2,
+  "art_direction_brief": "docs/SEPTIC_OSSUARY_MANIFESTO.md",
+  "palette_lock": {
+    "name": "Sadistic Oxblood & Corpse-Fog 16",
+    "supersedes": "Septic Ossuary 20 (grey-concrete/heavy-gore palette removed)",
+    "max_colors": 16,
+    "qa_max_colors_gate": 16,
+    "max_value_pct": 52,
+    "max_saturation_pct": 57,
+    "saturation_note": "Low-value oxblood chroma stays deep (V <= 29% on oxblood masonry; #4A2029 S=56.8%, V=29.0%) so dark walls read as oxblood-maroon instead of grey/white.",
+    "pixel_draft_packing": "4-bit indices 0..15 (anidoodle PixelDraft compatible)",
+    "dark_mood_floor_min_pct": 50,
+    "dark_mood_indices": [
+      0,
+      1,
+      2
+    ],
+    "dark_mood_colors": [
+      "#040305",
+      "#0C0609",
+      "#170A0F"
+    ],
+    "zero_white_or_grey_walls": true,
+    "restrained_gore": "Subtle whispered hints in darkness only; NO loud blood/pus plastering.",
+    "fog_dither": "2x2 ordered Bayer-dithered drifting corpse-verdigris fog (#0D1412, #16211E, #22302B)",
+    "colors": [
+      "#040305",
+      "#0C0609",
+      "#170A0F",
+      "#261118",
+      "#371921",
+      "#4A2029",
+      "#130D14",
+      "#241A24",
+      "#382936",
+      "#0D1412",
+      "#16211E",
+      "#22302B",
+      "#32423B",
+      "#292619",
+      "#4D4730",
+      "#7D857B"
+    ],
+    "color_roles": {
+      "0": "#040305 \u2014 pitch abyssal void / deep cell black",
+      "1": "#0C0609 \u2014 darkest oxblood wall shadow / corroded black iron",
+      "2": "#170A0F \u2014 sadistic dark oxblood-burgundy wall base (NO grey/white!)",
+      "3": "#261118 \u2014 dark bruised-maroon / iron-oxide masonry mid",
+      "4": "#371921 \u2014 lit oxblood-plum brick bevel / oxidized wall edge",
+      "5": "#4A2029 \u2014 faint coagulated seepage / stressed masonry fissure",
+      "6": "#130D14 \u2014 deep bruised-violet shadow / wet bar dark",
+      "7": "#241A24 \u2014 tarnished bruised-plum iron / shadow organic contour",
+      "8": "#382936 \u2014 subtle bruised-flesh ridge (whispered, never loud)",
+      "9": "#0D1412 \u2014 deep cold fog shadow / damp crevice",
+      "10": "#16211E \u2014 low corpse-verdigris fog band (2x2 Bayer-dithered)",
+      "11": "#22302B \u2014 mid drifting fog curl / damp walkable bevel base",
+      "12": "#32423B \u2014 RESERVED walkable stone top rim (cold fog-lit contrast)",
+      "13": "#292619 \u2014 dark olive-bile stain / drain filth",
+      "14": "#4D4730 \u2014 muted calcified chitin / dim deep-cell rib hint",
+      "15": "#7D857B \u2014 1-cell cold wet specular glint (sparse only, V=52%)"
+    },
+    "reserved_walkable_rim": "#32423B",
+    "wet_glint_1px_only": "#7D857B",
+    "exempt_gameplay_accents": {
+      "player_lantern": "#38F5FF",
+      "boss_telegraph": "#A63434"
+    }
+  },
+  "pixel_pipeline": {
+    "primary_tool": "anidoodle pixelArt",
+    "native_room_grid": "320x180",
+    "export_upscale": "4x integer blit (NEAREST)",
+    "final_frame_dimensions": "1280x720",
+    "off_palette_pixels_allowed": 0,
+    "filtering": "nearest",
+    "dither": "2x2 ordered Bayer (corpse-verdigris fog & shadow ramps)",
+    "determinism": "pure in (frame, env), seeded rng() only, zero Math.random/Date/ctx.filter"
+  },
+  "world_architecture": {
+    "target_playtime_minutes": "45-60",
+    "total_rooms": 30,
+    "existing_rooms_upgraded": 16,
+    "new_rooms_added": 14,
+    "wing_count": 4,
+    "seal_count": 3,
+    "seals": [
+      "seal_cistern",
+      "seal_prison",
+      "seal_burrow"
+    ],
+    "rooms": [
+      "R1",
+      "P1",
+      "P2",
+      "R_SCI",
+      "P3",
+      "P4",
+      "P5",
+      "P6",
+      "R8",
+      "P16",
+      "P17",
+      "R16",
+      "P11",
+      "P18",
+      "P19",
+      "P20",
+      "P21",
+      "P10",
+      "P14",
+      "P22",
+      "P23",
+      "P24",
+      "R15",
+      "P9",
+      "P25",
+      "P26",
+      "P27",
+      "R12",
+      "P13",
+      "R17"
+    ],
+    "core_hub": {
+      "name": "Core Hub (feeds Wing 1)",
+      "rooms": [
+        "R1",
+        "P1",
+        "P2",
+        "R_SCI",
+        "P3",
+        "P4",
+        "P5",
+        "P6",
+        "R8"
+      ]
+    },
+    "wings": [
+      {
+        "id": "wing_1_cistern",
+        "name": "Sunken Cistern & Flooded Intake",
+        "includes_core_hub": true,
+        "rooms": [
+          "P16",
+          "P17",
+          "R16"
+        ],
+        "boss": "Sluice Barnacle Matriarch",
+        "breaks_seal": "seal_cistern"
+      },
+      {
+        "id": "wing_2_prison",
+        "name": "Oxblood Detention & Labs",
+        "includes_core_hub": false,
+        "rooms": [
+          "P11",
+          "P18",
+          "P19",
+          "P20",
+          "P21",
+          "P10"
+        ],
+        "boss": "The Flayed Carapace",
+        "breaks_seal": "seal_prison"
+      },
+      {
+        "id": "wing_3_burrow",
+        "name": "Mandatory Septic Burrow",
+        "includes_core_hub": false,
+        "rooms": [
+          "P14",
+          "P22",
+          "P23",
+          "P24",
+          "R15"
+        ],
+        "boss": "The Ossuary Brood-Knot",
+        "breaks_seal": "seal_burrow"
+      },
+      {
+        "id": "wing_4_roost",
+        "name": "Avian Containment Roost",
+        "includes_core_hub": false,
+        "rooms": [
+          "P9",
+          "P25",
+          "P26",
+          "P27",
+          "R12",
+          "P13",
+          "R17"
+        ],
+        "boss": "The Hollow Shoebill (2-phase Souls boss)",
+        "requires_seals": [
+          "seal_cistern",
+          "seal_prison",
+          "seal_burrow"
+        ]
+      }
+    ]
+  },
+  "rejected_references": [
+    {
+      "id": "seed_a_prison_corridor",
+      "file": "seed_a_prison_corridor_1797826376309.jpg",
+      "status": "rejected-discarded",
+      "reason": "Smooth generic AI output; washed grey/bright lighting violates dark oxblood-maroon, restrained gore, and hand-crafted anidoodle 320x180 -> 4x pixelArt mandate."
+    }
+  ],
+  "assets": [
+    {
+      "id": "mural-civic-fresco-weeping",
+      "role": "background mural (R1, P1, P2, P3, P4, P5, P6) replacing 3 hooded humans with dark oxblood gill-slit masonry and subtle bar-recessed cysts",
+      "path": "assets/art/ch01/murals/civic_fresco_weeping.png",
+      "status": "planned",
+      "technical": {
+        "dimensions": "512x384",
+        "native_art_px": "256x192",
+        "upscale": "2x nearest",
+        "alpha": true,
+        "anchor": "bottom-center",
+        "frames": 1,
+        "filtering": "nearest",
+        "max_colors": 16
+      },
+      "visual_locks": [
+        "palette-oxblood-fog-16",
+        "zero-human-silhouettes",
+        "pixel-scale-2",
+        "oxblood-wall-base",
+        "void-shadow-50pct-plus",
+        "restrained-gore"
+      ],
+      "source": {
+        "kind": "anidoodle-pixel-art",
+        "url_or_tool": "anidoodle pixelArt (320x180 pipeline) + Krita",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-21",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase 3A (revised Phase 0 Sadistic Oxblood & Corpse-Fog lock; seed_a_prison_corridor rejected)"
+      },
+      "verification": {
+        "native_scale_reviewed": false,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": false,
+        "approved_by": ""
+      }
+    },
+    {
+      "id": "mural-containment-rib-arch",
+      "role": "hero background mural (R12) replacing 7 hooded human figures with vaulted oxblood-iron containment arch fused with calcified bone ribs and 7 asymmetric non-human ocular calyces behind cracked corpse-fog glass aligned to R12's 7 WatchingEye sockets",
+      "path": "assets/art/ch01/murals/containment_rib_arch.png",
+      "status": "done",
+      "technical": {
+        "dimensions": "960x540",
+        "native_art_px": "480x270",
+        "upscale": "2x nearest",
+        "alpha": true,
+        "anchor": "bottom-center",
+        "frames": 1,
+        "filtering": "nearest",
+        "max_colors": 16,
+        "normal_map_candidate": false
+      },
+      "visual_locks": [
+        "palette-oxblood-fog-16",
+        "zero-human-silhouettes",
+        "pixel-scale-2",
+        "oxblood-wall-base",
+        "restrained-gore"
+      ],
+      "source": {
+        "kind": "procedural-pixel-art",
+        "url_or_tool": "tools/build_phase_d_r12_mural.py (480x270 -> 2x nearest 960x540, <=16 Visual Bible 02 colors)",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-22",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase D non-human bio-horror observation gallery (7 ocular calyces aligned to R12 WatchingEye sockets)"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": true,
+        "technical_checks_passed": true,
+        "approved_by": "phase-d-verified"
+      }
+    },
+    {
+      "id": "mural-crypt-bone-pile",
+      "role": "burrow mound (R15) replacing human skulls/glasses/boot with shadowed matted beast pelts, splintered non-human femurs, dark viscera contours and carrion beetles",
+      "path": "assets/art/ch01/murals/crypt_bone_pile.png",
+      "status": "planned",
+      "technical": {
+        "dimensions": "520x220",
+        "native_art_px": "260x110",
+        "upscale": "2x nearest",
+        "alpha": true,
+        "anchor": "bottom-center",
+        "frames": 1,
+        "filtering": "nearest",
+        "max_colors": 16
+      },
+      "visual_locks": [
+        "palette-oxblood-fog-16",
+        "zero-human-silhouettes",
+        "pixel-scale-2",
+        "restrained-gore"
+      ],
+      "source": {
+        "kind": "anidoodle-pixel-art",
+        "url_or_tool": "anidoodle pixelArt + Krita",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-21",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase 3C"
+      },
+      "verification": {
+        "native_scale_reviewed": false,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": false,
+        "approved_by": ""
+      }
+    },
+    {
+      "id": "mural-false-horizon-shafts",
+      "role": "ending panorama (P13) infinite vertical 2x2 Bayer-dithered oxblood bunker-and-gullet shafts lost in corpse-verdigris fog",
+      "path": "assets/art/ch01/murals/false_horizon_shafts.png",
+      "status": "planned",
+      "technical": {
+        "dimensions": "1280x720",
+        "native_art_px": "640x360",
+        "upscale": "2x nearest",
+        "alpha": false,
+        "anchor": "center",
+        "frames": 1,
+        "filtering": "nearest",
+        "max_colors": 16
+      },
+      "visual_locks": [
+        "palette-oxblood-fog-16",
+        "zero-human-silhouettes",
+        "pixel-scale-2",
+        "void-shadow-50pct-plus",
+        "bayer-2x2-corpse-fog"
+      ],
+      "source": {
+        "kind": "anidoodle-pixel-art",
+        "url_or_tool": "anidoodle pixelArt (320x180 -> 4x integer blit / native 640x360)",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-21",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase 3C"
+      },
+      "verification": {
+        "native_scale_reviewed": false,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": false,
+        "approved_by": ""
+      }
+    },
+    {
+      "id": "mural-lab-dissection-plate",
+      "role": "lab wall chart (R_SCI, P10, P11) replacing human torso with bisected subterranean parasitic larva and spore-lung anatomical plate",
+      "path": "assets/art/ch01/murals/lab_dissection_plate.png",
+      "status": "planned",
+      "technical": {
+        "dimensions": "384x512",
+        "native_art_px": "192x256",
+        "upscale": "2x nearest",
+        "alpha": true,
+        "anchor": "bottom-center",
+        "frames": 1,
+        "filtering": "nearest",
+        "max_colors": 16
+      },
+      "visual_locks": [
+        "palette-oxblood-fog-16",
+        "zero-human-silhouettes",
+        "pixel-scale-2",
+        "restrained-gore"
+      ],
+      "source": {
+        "kind": "anidoodle-pixel-art",
+        "url_or_tool": "anidoodle pixelArt + Krita",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-21",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase 3B"
+      },
+      "verification": {
+        "native_scale_reviewed": false,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": false,
+        "approved_by": ""
+      }
+    },
+    {
+      "id": "mural-lab-portrait-hollow",
+      "role": "lab/prison wall plate (R_SCI, P10, P11) replacing human portrait with bar-crushed dark oxblood alcove / pinned chitin specimen plate",
+      "path": "assets/art/ch01/murals/lab_portrait_hollow.png",
+      "status": "planned",
+      "technical": {
+        "dimensions": "384x512",
+        "native_art_px": "192x256",
+        "upscale": "2x nearest",
+        "alpha": true,
+        "anchor": "bottom-center",
+        "frames": 1,
+        "filtering": "nearest",
+        "max_colors": 16
+      },
+      "visual_locks": [
+        "palette-oxblood-fog-16",
+        "zero-human-silhouettes",
+        "pixel-scale-2",
+        "oxblood-wall-base",
+        "restrained-gore"
+      ],
+      "source": {
+        "kind": "anidoodle-pixel-art",
+        "url_or_tool": "anidoodle pixelArt + Krita",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-21",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase 2 / 3B"
+      },
+      "verification": {
+        "native_scale_reviewed": false,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": false,
+        "approved_by": ""
+      }
+    },
+    {
+      "id": "mural-lab-specimen-portrait",
+      "role": "lab/airlock wall plate (P9, P10, P11) replacing bandaged human head with subtle shadow-recessed calcified pore-nest specimen chart",
+      "path": "assets/art/ch01/murals/lab_specimen_portrait.png",
+      "status": "planned",
+      "technical": {
+        "dimensions": "384x512",
+        "native_art_px": "192x256",
+        "upscale": "2x nearest",
+        "alpha": true,
+        "anchor": "bottom-center",
+        "frames": 1,
+        "filtering": "nearest",
+        "max_colors": 16
+      },
+      "visual_locks": [
+        "palette-oxblood-fog-16",
+        "zero-human-silhouettes",
+        "pixel-scale-2",
+        "restrained-gore"
+      ],
+      "source": {
+        "kind": "anidoodle-pixel-art",
+        "url_or_tool": "anidoodle pixelArt + Krita",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-21",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase 2 / 3B"
+      },
+      "verification": {
+        "native_scale_reviewed": false,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": false,
+        "approved_by": ""
+      }
+    },
+    {
+      "id": "mural-slumped-predecessor",
+      "role": "P13 predecessor landmark replacing seated human corpse with abandoned wide-brim hat and dead twin-lantern half-absorbed in burst chitin cocoon",
+      "path": "assets/art/ch01/murals/slumped_predecessor.png",
+      "status": "planned",
+      "technical": {
+        "dimensions": "180x160",
+        "native_art_px": "90x80",
+        "upscale": "2x nearest",
+        "alpha": true,
+        "anchor": "bottom-center",
+        "frames": 1,
+        "filtering": "nearest",
+        "max_colors": 16
+      },
+      "visual_locks": [
+        "palette-oxblood-fog-16",
+        "zero-human-silhouettes",
+        "pixel-scale-2",
+        "restrained-gore"
+      ],
+      "source": {
+        "kind": "anidoodle-pixel-art",
+        "url_or_tool": "anidoodle pixelArt + Krita",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-21",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase 3C"
+      },
+      "verification": {
+        "native_scale_reviewed": false,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": false,
+        "approved_by": ""
+      }
+    },
+    {
+      "id": "flora-ink-cap-boil",
+      "role": "animated 3-frame dripping ink-cap fungus strip",
+      "path": "assets/art/ch01/flora/ink_cap_boil.png",
+      "status": "planned",
+      "technical": {
+        "dimensions": "576x256",
+        "cell": "192x256",
+        "alpha": true,
+        "anchor": "bottom-center",
+        "frames": 3,
+        "fps": 6,
+        "filtering": "nearest",
+        "max_colors": 16
+      },
+      "visual_locks": [
+        "palette-oxblood-fog-16",
+        "zero-human-silhouettes",
+        "pixel-boil-loop"
+      ],
+      "source": {
+        "kind": "authored-pixel-boil",
+        "url_or_tool": "anidoodle pixelArt / Krita",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-21",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase 3A"
+      },
+      "verification": {
+        "native_scale_reviewed": false,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": false,
+        "approved_by": ""
+      }
+    },
+    {
+      "id": "flora-molar-pitcher-boil",
+      "role": "animated 3-frame calcified tooth-rimmed pitcher plant strip",
+      "path": "assets/art/ch01/flora/molar_pitcher_boil.png",
+      "status": "planned",
+      "technical": {
+        "dimensions": "576x224",
+        "cell": "192x224",
+        "alpha": true,
+        "anchor": "bottom-center",
+        "frames": 3,
+        "fps": 6,
+        "filtering": "nearest",
+        "max_colors": 16
+      },
+      "visual_locks": [
+        "palette-oxblood-fog-16",
+        "zero-human-silhouettes",
+        "pixel-boil-loop"
+      ],
+      "source": {
+        "kind": "authored-pixel-boil",
+        "url_or_tool": "anidoodle pixelArt / Krita",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-21",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase 3C"
+      },
+      "verification": {
+        "native_scale_reviewed": false,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": false,
+        "approved_by": ""
+      }
+    },
+    {
+      "id": "flora-spine-fern-boil",
+      "role": "animated 3-frame barbed spine-fern strip",
+      "path": "assets/art/ch01/flora/spine_fern_boil.png",
+      "status": "planned",
+      "technical": {
+        "dimensions": "576x224",
+        "cell": "192x224",
+        "alpha": true,
+        "anchor": "bottom-center",
+        "frames": 3,
+        "fps": 6,
+        "filtering": "nearest",
+        "max_colors": 16
+      },
+      "visual_locks": [
+        "palette-oxblood-fog-16",
+        "zero-human-silhouettes",
+        "pixel-boil-loop"
+      ],
+      "source": {
+        "kind": "authored-pixel-boil",
+        "url_or_tool": "anidoodle pixelArt / Krita",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-21",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase 3A"
+      },
+      "verification": {
+        "native_scale_reviewed": false,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": false,
+        "approved_by": ""
+      }
+    },
+    {
+      "id": "flora-spore-bladder-boil",
+      "role": "animated 3-frame subtle pulsing spore-bladder cyst strip",
+      "path": "assets/art/ch01/flora/spore_bladder_boil.png",
+      "status": "planned",
+      "technical": {
+        "dimensions": "576x192",
+        "cell": "192x192",
+        "alpha": true,
+        "anchor": "bottom-center",
+        "frames": 3,
+        "fps": 5,
+        "filtering": "nearest",
+        "max_colors": 16
+      },
+      "visual_locks": [
+        "palette-oxblood-fog-16",
+        "zero-human-silhouettes",
+        "pixel-boil-loop",
+        "restrained-gore"
+      ],
+      "source": {
+        "kind": "authored-pixel-boil",
+        "url_or_tool": "anidoodle pixelArt / Krita",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-21",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase 3C"
+      },
+      "verification": {
+        "native_scale_reviewed": false,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": false,
+        "approved_by": ""
+      }
+    },
+    {
+      "id": "lab-containment-plaque",
+      "role": "corroded oxblood-and-verdigris stained containment plaque",
+      "path": "assets/art/ch01/lab/containment_plaque.png",
+      "status": "planned",
+      "technical": {
+        "dimensions": "256x128",
+        "alpha": true,
+        "anchor": "center",
+        "frames": 1,
+        "filtering": "nearest",
+        "max_colors": 16
+      },
+      "visual_locks": [
+        "palette-oxblood-fog-16",
+        "no-generated-text",
+        "pixel-scale-2"
+      ],
+      "source": {
+        "kind": "authored-pixel",
+        "url_or_tool": "anidoodle pixelArt / Krita",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-21",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase 3B"
+      },
+      "verification": {
+        "native_scale_reviewed": false,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": false,
+        "approved_by": ""
+      }
+    },
+    {
+      "id": "lab-specimen-jar-boil",
+      "role": "animated 3-frame dim olive formalin cylinder holding blind worm tangles and gill-fronds",
+      "path": "assets/art/ch01/lab/specimen_jar_boil.png",
+      "status": "planned",
+      "technical": {
+        "dimensions": "384x192",
+        "cell": "128x192",
+        "alpha": true,
+        "anchor": "bottom-center",
+        "frames": 3,
+        "fps": 5,
+        "filtering": "nearest",
+        "max_colors": 16
+      },
+      "visual_locks": [
+        "palette-oxblood-fog-16",
+        "zero-human-silhouettes",
+        "pixel-boil-loop",
+        "restrained-gore"
+      ],
+      "source": {
+        "kind": "authored-pixel-boil",
+        "url_or_tool": "anidoodle pixelArt / Krita",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-21",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase 3B"
+      },
+      "verification": {
+        "native_scale_reviewed": false,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": false,
+        "approved_by": ""
+      }
+    },
+    {
+      "id": "lab-surgical-hooks-boil",
+      "role": "animated 3-frame corroded black-iron chain hooks suspending hollow insectoid molts in shadow",
+      "path": "assets/art/ch01/lab/surgical_hooks_boil.png",
+      "status": "planned",
+      "technical": {
+        "dimensions": "480x256",
+        "cell": "160x256",
+        "alpha": true,
+        "anchor": "top-center",
+        "frames": 3,
+        "fps": 5,
+        "filtering": "nearest",
+        "max_colors": 16
+      },
+      "visual_locks": [
+        "palette-oxblood-fog-16",
+        "zero-human-silhouettes",
+        "pixel-boil-loop",
+        "restrained-gore"
+      ],
+      "source": {
+        "kind": "authored-pixel-boil",
+        "url_or_tool": "anidoodle pixelArt / Krita",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-21",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase 3B"
+      },
+      "verification": {
+        "native_scale_reviewed": false,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": false,
+        "approved_by": ""
+      }
+    },
+    {
+      "id": "eyes-lids-sheet",
+      "role": "horizontal cephalopod/parasitic slit aperture eyelids (replaces human eyes)",
+      "path": "assets/art/ch01/eyes/eye_lids_sheet.png",
+      "status": "planned",
+      "technical": {
+        "dimensions": "288x64",
+        "cell": "96x64",
+        "alpha": true,
+        "anchor": "center",
+        "frames": 3,
+        "filtering": "nearest",
+        "max_colors": 16
+      },
+      "visual_locks": [
+        "palette-oxblood-fog-16",
+        "non-human-cephalopod-aperture"
+      ],
+      "source": {
+        "kind": "authored-pixel",
+        "url_or_tool": "anidoodle pixelArt / Krita",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-21",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase 3C"
+      },
+      "verification": {
+        "native_scale_reviewed": false,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": false,
+        "approved_by": ""
+      }
+    },
+    {
+      "id": "eyes-pupil",
+      "role": "horizontal parasitic slit pupil",
+      "path": "assets/art/ch01/eyes/eye_pupil.png",
+      "status": "planned",
+      "technical": {
+        "dimensions": "32x32",
+        "alpha": true,
+        "anchor": "center",
+        "frames": 1,
+        "filtering": "nearest",
+        "max_colors": 16
+      },
+      "visual_locks": [
+        "palette-oxblood-fog-16",
+        "non-human-cephalopod-aperture"
+      ],
+      "source": {
+        "kind": "authored-pixel",
+        "url_or_tool": "anidoodle pixelArt / Krita",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-21",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase 3C"
+      },
+      "verification": {
+        "native_scale_reviewed": false,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": false,
+        "approved_by": ""
+      }
+    },
+    {
+      "id": "eyes-sclera",
+      "role": "muted olive-chitin wet parasitic slit socket sclera",
+      "path": "assets/art/ch01/eyes/eye_sclera.png",
+      "status": "planned",
+      "technical": {
+        "dimensions": "96x64",
+        "alpha": true,
+        "anchor": "center",
+        "frames": 1,
+        "filtering": "nearest",
+        "max_colors": 16
+      },
+      "visual_locks": [
+        "palette-oxblood-fog-16",
+        "non-human-cephalopod-aperture"
+      ],
+      "source": {
+        "kind": "authored-pixel",
+        "url_or_tool": "anidoodle pixelArt / Krita",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-21",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase 3C"
+      },
+      "verification": {
+        "native_scale_reviewed": false,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": false,
+        "approved_by": ""
+      }
+    },
+    {
+      "id": "props-gear-chains-locked",
+      "role": "dark corroded airlock valve choked by whispered shadowed tendons (locked state); Blender 2D normal-map candidate",
+      "path": "assets/art/ch01/props/gear_chains_locked.png",
+      "status": "planned",
+      "technical": {
+        "dimensions": "256x256",
+        "alpha": true,
+        "anchor": "center",
+        "frames": 1,
+        "filtering": "nearest",
+        "max_colors": 16,
+        "normal_map_candidate": true
+      },
+      "visual_locks": [
+        "palette-oxblood-fog-16",
+        "zero-human-silhouettes",
+        "opengl-plus-y-normal",
+        "restrained-gore"
+      ],
+      "source": {
+        "kind": "blender-baked-and-quantized",
+        "url_or_tool": "blender MCP + texturecraft + anidoodle 16-color oxblood quantizer",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-21",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase 3B"
+      },
+      "verification": {
+        "native_scale_reviewed": false,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": false,
+        "approved_by": ""
+      }
+    },
+    {
+      "id": "props-gear-chains-broken",
+      "role": "dark corroded airlock valve with snapped tendons (unlocked state); Blender 2D normal-map candidate",
+      "path": "assets/art/ch01/props/gear_chains_broken.png",
+      "status": "planned",
+      "technical": {
+        "dimensions": "256x256",
+        "alpha": true,
+        "anchor": "center",
+        "frames": 1,
+        "filtering": "nearest",
+        "max_colors": 16,
+        "normal_map_candidate": true
+      },
+      "visual_locks": [
+        "palette-oxblood-fog-16",
+        "zero-human-silhouettes",
+        "opengl-plus-y-normal",
+        "restrained-gore"
+      ],
+      "source": {
+        "kind": "blender-baked-and-quantized",
+        "url_or_tool": "blender MCP + texturecraft + anidoodle 16-color oxblood quantizer",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-21",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase 3B"
+      },
+      "verification": {
+        "native_scale_reviewed": false,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": false,
+        "approved_by": ""
+      }
+    },
+    {
+      "id": "enemy-hallucination-stings",
+      "role": "low-sanity periphery stings (alpha <= 0.24) replacing screaming human face + ribcage with F0 macro gullet-pores & F1 bursting larvae from split chitin",
+      "path": "assets/art/ch01/enemies/hallucination_stings.png",
+      "status": "planned",
+      "technical": {
+        "dimensions": "512x256",
+        "cell": "256x256",
+        "alpha": true,
+        "anchor": "center",
+        "frames": 2,
+        "filtering": "nearest",
+        "max_colors": 8
+      },
+      "visual_locks": [
+        "palette-oxblood-fog-16",
+        "zero-human-silhouettes",
+        "bayer-2x2-corpse-fog"
+      ],
+      "source": {
+        "kind": "anidoodle-pixel-art",
+        "url_or_tool": "anidoodle pixelArt (exact 16-color PixelDraft)",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-21",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase 3C"
+      },
+      "verification": {
+        "native_scale_reviewed": false,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": false,
+        "approved_by": ""
+      }
+    },
+    {
+      "id": "enemy-husk-crawler-sheet",
+      "role": "dark oxblood-and-chitin pixel-art non-human crawler strip (0-3 scuttle, 4 hurt)",
+      "path": "assets/art/ch01/enemies/husk_crawler_sheet.png",
+      "status": "planned",
+      "technical": {
+        "dimensions": "640x96",
+        "cell": "128x96",
+        "alpha": true,
+        "anchor": "bottom-center",
+        "frames": 5,
+        "fps": 7,
+        "filtering": "nearest",
+        "max_colors": 16
+      },
+      "visual_locks": [
+        "palette-oxblood-fog-16",
+        "zero-human-silhouettes",
+        "7fps-uncanny-stepper"
+      ],
+      "source": {
+        "kind": "authored-pixel",
+        "url_or_tool": "anidoodle pixelArt / Krita",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-21",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase 4"
+      },
+      "verification": {
+        "native_scale_reviewed": false,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": false,
+        "approved_by": ""
+      }
+    },
+    {
+      "id": "enemy-spore-tick-sheet",
+      "role": "bloated parasitic spore tick strip (0-1 skitter, 2 lunge, 3 hurt)",
+      "path": "assets/art/ch01/enemies/spore_tick_sheet.png",
+      "status": "planned",
+      "technical": {
+        "dimensions": "320x64",
+        "cell": "80x64",
+        "alpha": true,
+        "anchor": "bottom-center",
+        "frames": 4,
+        "fps": 7,
+        "filtering": "nearest",
+        "max_colors": 16
+      },
+      "visual_locks": [
+        "palette-oxblood-fog-16",
+        "zero-human-silhouettes",
+        "7fps-uncanny-stepper"
+      ],
+      "source": {
+        "kind": "authored-pixel",
+        "url_or_tool": "anidoodle pixelArt / Krita",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-21",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase 4"
+      },
+      "verification": {
+        "native_scale_reviewed": false,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": false,
+        "approved_by": ""
+      }
+    },
+    {
+      "id": "enemy-weeping-watcher-sheet",
+      "role": "hanging calcified gill-cocoon splitting lengthwise on trigger (zero human silhouette)",
+      "path": "assets/art/ch01/enemies/weeping_watcher_sheet.png",
+      "status": "approved",
+      "technical": {
+        "dimensions": "448x240",
+        "cell": "112x240",
+        "alpha": true,
+        "anchor": "bottom-center",
+        "frames": 4,
+        "fps": 7,
+        "filtering": "nearest",
+        "max_colors": 16
+      },
+      "visual_locks": [
+        "palette-oxblood-fog-16",
+        "zero-human-silhouettes",
+        "7fps-uncanny-stepper",
+        "restrained-gore"
+      ],
+      "source": {
+        "kind": "authored-pixel",
+        "url_or_tool": "tools/build_weeping_watcher_art.py",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-23",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase 4"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": true,
+        "technical_checks_passed": true,
+        "approved_by": "final-production-audit"
+      }
+    },
+    {
+      "id": "enemy-flayed-archivist-sheet",
+      "role": "P10 mini-boss asymmetric splayed multi-ribbed carapace amalgam dragging serrated bone-cleaver",
+      "path": "assets/art/ch01/enemies/flayed_archivist_sheet.png",
+      "status": "planned",
+      "technical": {
+        "dimensions": "1440x240",
+        "cell": "240x240",
+        "alpha": true,
+        "anchor": "bottom-center",
+        "frames": 6,
+        "fps": 7,
+        "filtering": "nearest",
+        "max_colors": 16
+      },
+      "visual_locks": [
+        "palette-oxblood-fog-16",
+        "zero-human-silhouettes",
+        "7fps-uncanny-stepper",
+        "restrained-gore"
+      ],
+      "source": {
+        "kind": "authored-pixel",
+        "url_or_tool": "anidoodle pixelArt / Krita",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-21",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase 4"
+      },
+      "verification": {
+        "native_scale_reviewed": false,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": false,
+        "approved_by": ""
+      }
+    },
+    {
+      "id": "enemy-rat-king-sheet",
+      "role": "R15 optional boss tangled rodent/tendon/chitin horror in deep shadow; Blender 2D normal-map candidate",
+      "path": "assets/art/ch01/enemies/rat_king_sheet.png",
+      "status": "planned",
+      "technical": {
+        "dimensions": "1440x192",
+        "cell": "240x192",
+        "alpha": true,
+        "anchor": "bottom-center",
+        "frames": 6,
+        "fps": 7,
+        "filtering": "nearest",
+        "max_colors": 16,
+        "normal_map_candidate": true
+      },
+      "visual_locks": [
+        "palette-oxblood-fog-16",
+        "zero-human-silhouettes",
+        "opengl-plus-y-normal",
+        "restrained-gore"
+      ],
+      "source": {
+        "kind": "blender-baked-and-quantized",
+        "url_or_tool": "blender MCP + texturecraft + anidoodle 16-color oxblood quantizer",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-21",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase 4"
+      },
+      "verification": {
+        "native_scale_reviewed": false,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": false,
+        "approved_by": ""
+      }
+    },
+    {
+      "id": "boss-shoebill-phase1-sheet",
+      "role": "R12 final boss The Hollow Shoebill Phase 1 (airborne/perched ranged: hover, wing-flare telegraph, quill volley, sonic scream, eagle dive, wing-shatter transition)",
+      "path": "assets/art/ch01/enemies/shoebill_phase1_sheet.png",
+      "status": "verified",
+      "technical": {
+        "dimensions": "2240x280",
+        "cell": "280x280",
+        "alpha": true,
+        "anchor": "bottom-center",
+        "frames": 8,
+        "fps": 7,
+        "filtering": "nearest",
+        "max_colors": 16
+      },
+      "visual_locks": [
+        "palette-oxblood-fog-16",
+        "zero-human-silhouettes",
+        "balaeniceps-rex-reference",
+        "7fps-uncanny-stepper",
+        "boss-telegraph-accent-exempt"
+      ],
+      "source": {
+        "kind": "anidoodle-pixel-art",
+        "url_or_tool": "tools/build_phase4_terrains_and_enemies.py (2x nearest, real Balaeniceps rex study)",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-21",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase 4 Wave 1 (replaces grafted_choir_sheet.png)"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": true,
+        "technical_checks_passed": true,
+        "approved_by": "asset_report.py --max-colors 16 (ok=true, 13 colors incl. alpha, 2240x280)"
+      }
+    },
+    {
+      "id": "boss-shoebill-phase2-sheet",
+      "role": "R12 final boss The Hollow Shoebill Phase 2 (broken left wing dragging: lurch stalk, delayed clog-beak guillotine, snap combo, wing sweep, Demolisher concrete rubble rip/throw, crash/death)",
+      "path": "assets/art/ch01/enemies/shoebill_phase2_sheet.png",
+      "status": "verified",
+      "technical": {
+        "dimensions": "2240x280",
+        "cell": "280x280",
+        "alpha": true,
+        "anchor": "bottom-center",
+        "frames": 8,
+        "fps": 7,
+        "filtering": "nearest",
+        "max_colors": 16
+      },
+      "visual_locks": [
+        "palette-oxblood-fog-16",
+        "zero-human-silhouettes",
+        "balaeniceps-rex-reference",
+        "broken-left-wing",
+        "7fps-uncanny-stepper",
+        "boss-telegraph-accent-exempt"
+      ],
+      "source": {
+        "kind": "anidoodle-pixel-art",
+        "url_or_tool": "tools/build_phase4_terrains_and_enemies.py (2x nearest, real Balaeniceps rex study)",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-21",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase 4 Wave 1 (replaces grafted_choir_sheet.png)"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": true,
+        "technical_checks_passed": true,
+        "approved_by": "asset_report.py --max-colors 16 (ok=true, 13 colors incl. alpha, 2240x280)"
+      }
+    },
+    {
+      "id": "enemy-grafted-choir-legacy",
+      "role": "LEGACY placeholder superseded by HollowShoebillBoss (shoebill_phase1/2_sheet.png) in R12.tscn",
+      "path": "assets/art/ch01/enemies/grafted_choir_sheet.png",
+      "status": "superseded-by-shoebill",
+      "technical": {
+        "dimensions": "1960x260",
+        "cell": "280x260",
+        "alpha": true,
+        "anchor": "bottom-center",
+        "frames": 7,
+        "filtering": "nearest",
+        "max_colors": 24
+      },
+      "visual_locks": [],
+      "source": {
+        "kind": "legacy",
+        "url_or_tool": "tools/build_endgame_art.py",
+        "creator": "the-lost-husk legacy",
+        "created_at": "2026-12-14",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": ""
+      },
+      "verification": {
+        "native_scale_reviewed": false,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": false,
+        "approved_by": ""
+      }
+    },
+    {
+      "id": "player-run-start",
+      "role": "Silksong-style forward crouch lean-in + cloak snap transition strip",
+      "path": "assets/player/run_start.png",
+      "status": "planned",
+      "technical": {
+        "dimensions": "240x80",
+        "cell": "80x80",
+        "alpha": true,
+        "anchor": "bottom-center",
+        "frames": 3,
+        "fps": 14,
+        "filtering": "nearest",
+        "max_colors": 16
+      },
+      "visual_locks": [
+        "matches-assets-player-idle",
+        "cyan-twin-lanterns",
+        "palette-oxblood-fog-16"
+      ],
+      "source": {
+        "kind": "authored-pixel",
+        "url_or_tool": "anidoodle pixelArt / Krita",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-21",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase 1 (exempt #38F5FF lantern accent)"
+      },
+      "verification": {
+        "native_scale_reviewed": false,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": false,
+        "approved_by": ""
+      }
+    },
+    {
+      "id": "player-run-stop",
+      "role": "Silksong-style heel-dig skid brake + cloak momentum overshoot strip",
+      "path": "assets/player/run_stop.png",
+      "status": "planned",
+      "technical": {
+        "dimensions": "240x80",
+        "cell": "80x80",
+        "alpha": true,
+        "anchor": "bottom-center",
+        "frames": 3,
+        "fps": 14,
+        "filtering": "nearest",
+        "max_colors": 16
+      },
+      "visual_locks": [
+        "matches-assets-player-idle",
+        "cyan-twin-lanterns",
+        "palette-oxblood-fog-16"
+      ],
+      "source": {
+        "kind": "authored-pixel",
+        "url_or_tool": "anidoodle pixelArt / Krita",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-21",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase 1 (exempt #38F5FF lantern accent)"
+      },
+      "verification": {
+        "native_scale_reviewed": false,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": false,
+        "approved_by": ""
+      }
+    },
+    {
+      "id": "player-turn",
+      "role": "Silksong-style snappy mid-stride cloak-whip pivot strip",
+      "path": "assets/player/turn.png",
+      "status": "planned",
+      "technical": {
+        "dimensions": "160x80",
+        "cell": "80x80",
+        "alpha": true,
+        "anchor": "bottom-center",
+        "frames": 2,
+        "fps": 16,
+        "filtering": "nearest",
+        "max_colors": 16
+      },
+      "visual_locks": [
+        "matches-assets-player-idle",
+        "cyan-twin-lanterns",
+        "palette-oxblood-fog-16"
+      ],
+      "source": {
+        "kind": "authored-pixel",
+        "url_or_tool": "anidoodle pixelArt / Krita",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-21",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase 1 (exempt #38F5FF lantern accent)"
+      },
+      "verification": {
+        "native_scale_reviewed": false,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": false,
+        "approved_by": ""
+      }
+    },
+    {
+      "id": "player-land",
+      "role": "Silksong-style landing crouch compression + cloak settle strip",
+      "path": "assets/player/land.png",
+      "status": "planned",
+      "technical": {
+        "dimensions": "160x80",
+        "cell": "80x80",
+        "alpha": true,
+        "anchor": "bottom-center",
+        "frames": 2,
+        "fps": 12,
+        "filtering": "nearest",
+        "max_colors": 16
+      },
+      "visual_locks": [
+        "matches-assets-player-idle",
+        "cyan-twin-lanterns",
+        "palette-oxblood-fog-16"
+      ],
+      "source": {
+        "kind": "authored-pixel",
+        "url_or_tool": "anidoodle pixelArt / Krita",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-21",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase 1 (exempt #38F5FF lantern accent)"
+      },
+      "verification": {
+        "native_scale_reviewed": false,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": false,
+        "approved_by": ""
+      }
+    },
+    {
+      "id": "p11-oxblood-corridor-bg",
+      "role": "Phase 2 P11 horizontally tileable dark oxblood & corpse-verdigris detention corridor backdrop",
+      "path": "assets/art/ch01/prison/p11_oxblood_corridor_bg.png",
+      "status": "planned",
+      "technical": {
+        "dimensions": "1280x720",
+        "native_art_px": "320x180",
+        "upscale": "4x nearest",
+        "alpha": false,
+        "anchor": "top-left",
+        "frames": 1,
+        "filtering": "nearest",
+        "tileable_x": true,
+        "max_colors": 16
+      },
+      "visual_locks": [
+        "palette-oxblood-fog-16",
+        "zero-human-silhouettes",
+        "pixel-scale-4",
+        "oxblood-wall-base",
+        "void-shadow-50pct-plus",
+        "bayer-2x2-corpse-fog"
+      ],
+      "source": {
+        "kind": "anidoodle-pixel-art",
+        "url_or_tool": "anidoodle pixelArt (320x180 -> 4x integer blit)",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-21",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase 2 P11 vertical slice"
+      },
+      "verification": {
+        "native_scale_reviewed": false,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": false,
+        "approved_by": ""
+      }
+    },
+    {
+      "id": "p11-specimen-plaque-chitin",
+      "role": "Phase 2 P11 non-human chitin specimen plaque hosting WatchingEye socket at (0, -24)",
+      "path": "assets/art/ch01/prison/p11_specimen_plaque_chitin.png",
+      "status": "planned",
+      "technical": {
+        "dimensions": "256x256",
+        "native_art_px": "64x64",
+        "upscale": "4x nearest",
+        "alpha": true,
+        "anchor": "center",
+        "frames": 1,
+        "filtering": "nearest",
+        "watching_eye_socket": [
+          0,
+          -24
+        ],
+        "max_colors": 16
+      },
+      "visual_locks": [
+        "palette-oxblood-fog-16",
+        "zero-human-silhouettes",
+        "pixel-scale-4",
+        "oxblood-wall-base",
+        "restrained-gore"
+      ],
+      "source": {
+        "kind": "anidoodle-pixel-art",
+        "url_or_tool": "anidoodle pixelArt (64x64 -> 4x integer blit)",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-21",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase 2 P11 vertical slice"
+      },
+      "verification": {
+        "native_scale_reviewed": false,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": false,
+        "approved_by": ""
+      }
+    },
+    {
+      "id": "p11-gill-sac-anomaly",
+      "role": "Phase 2 P11 peripheral gill-sac anomaly strip (RETRACT_ON_WATCH behind cell bars)",
+      "path": "assets/art/ch01/prison/p11_gill_sac_anomaly.png",
+      "status": "planned",
+      "technical": {
+        "dimensions": "384x96",
+        "cell": "96x96",
+        "alpha": true,
+        "anchor": "center",
+        "frames": 4,
+        "fps": 6,
+        "filtering": "nearest",
+        "anomaly_mode": "RETRACT_ON_WATCH",
+        "max_colors": 16
+      },
+      "visual_locks": [
+        "palette-oxblood-fog-16",
+        "zero-human-silhouettes",
+        "anidoodle-loop-seam",
+        "restrained-gore"
+      ],
+      "source": {
+        "kind": "anidoodle-pixel-art",
+        "url_or_tool": "anidoodle pixelArt (exact 16-color PixelDraft)",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-21",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase 2 P11 vertical slice"
+      },
+      "verification": {
+        "native_scale_reviewed": false,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": false,
+        "approved_by": ""
+      }
+    },
+    {
+      "id": "p11-cave-arachnid",
+      "role": "Phase 2 P11 peripheral blind cave-arachnid dart strip (RARE_DART along upper masonry cracks)",
+      "path": "assets/art/ch01/prison/p11_cave_arachnid.png",
+      "status": "planned",
+      "technical": {
+        "dimensions": "256x48",
+        "cell": "64x48",
+        "alpha": true,
+        "anchor": "center",
+        "frames": 4,
+        "fps": 8,
+        "filtering": "nearest",
+        "anomaly_mode": "RARE_DART",
+        "max_colors": 16
+      },
+      "visual_locks": [
+        "palette-oxblood-fog-16",
+        "zero-human-silhouettes",
+        "anidoodle-loop-seam"
+      ],
+      "source": {
+        "kind": "anidoodle-pixel-art",
+        "url_or_tool": "anidoodle pixelArt (exact 16-color PixelDraft)",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-21",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase 2 P11 vertical slice"
+      },
+      "verification": {
+        "native_scale_reviewed": false,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": false,
+        "approved_by": ""
+      }
+    },
+    {
+      "id": "biome-cistern-sluice-bg",
+      "role": "Phase 3 Wing 1 + Core Hub tileable dark oxblood culvert sluice backdrop",
+      "path": "assets/art/ch01/biomes/cistern_sluice_bg.png",
+      "status": "verified",
+      "technical": {
+        "dimensions": "1280x720",
+        "native_art_px": "320x180",
+        "upscale": "4x nearest",
+        "alpha": false,
+        "anchor": "top-left",
+        "frames": 1,
+        "filtering": "nearest",
+        "tileable_x": true,
+        "max_colors": 16
+      },
+      "visual_locks": [
+        "palette-oxblood-fog-16",
+        "zero-human-silhouettes",
+        "pixel-scale-4",
+        "oxblood-wall-base",
+        "void-shadow-50pct-plus",
+        "bayer-2x2-corpse-fog"
+      ],
+      "source": {
+        "kind": "anidoodle-pixel-art",
+        "url_or_tool": "tools/build_phase3_biomes.py (320x180 -> 4x nearest)",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-21",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase 3 Wing 1 + Core Hub"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "asset_report.py --max-colors 16 (13 colors, 70.83% dark, seam_mad=5.34)"
+      }
+    },
+    {
+      "id": "biome-lab-tile-oxblood-bg",
+      "role": "Phase 3 Wing 2 + Lab tileable dark oxblood ceramic autopsy tile backdrop",
+      "path": "assets/art/ch01/biomes/lab_tile_oxblood_bg.png",
+      "status": "verified",
+      "technical": {
+        "dimensions": "1280x720",
+        "native_art_px": "320x180",
+        "upscale": "4x nearest",
+        "alpha": false,
+        "anchor": "top-left",
+        "frames": 1,
+        "filtering": "nearest",
+        "tileable_x": true,
+        "max_colors": 16
+      },
+      "visual_locks": [
+        "palette-oxblood-fog-16",
+        "zero-human-silhouettes",
+        "pixel-scale-4",
+        "oxblood-wall-base",
+        "void-shadow-50pct-plus",
+        "bayer-2x2-corpse-fog"
+      ],
+      "source": {
+        "kind": "anidoodle-pixel-art",
+        "url_or_tool": "tools/build_phase3_biomes.py (320x180 -> 4x nearest)",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-21",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase 3 Wing 2 + Lab"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "asset_report.py --max-colors 16 (15 colors, 64.58% dark, seam_mad=4.57)"
+      }
+    },
+    {
+      "id": "biome-septic-burrow-bg",
+      "role": "Phase 3 Wing 3 tileable dark oxblood clay & calcified baleen rib burrow backdrop",
+      "path": "assets/art/ch01/biomes/septic_burrow_bg.png",
+      "status": "verified",
+      "technical": {
+        "dimensions": "1280x720",
+        "native_art_px": "320x180",
+        "upscale": "4x nearest",
+        "alpha": false,
+        "anchor": "top-left",
+        "frames": 1,
+        "filtering": "nearest",
+        "tileable_x": true,
+        "max_colors": 16
+      },
+      "visual_locks": [
+        "palette-oxblood-fog-16",
+        "zero-human-silhouettes",
+        "pixel-scale-4",
+        "oxblood-wall-base",
+        "void-shadow-50pct-plus",
+        "bayer-2x2-corpse-fog"
+      ],
+      "source": {
+        "kind": "anidoodle-pixel-art",
+        "url_or_tool": "tools/build_phase3_biomes.py (320x180 -> 4x nearest)",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-21",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase 3 Wing 3 Mandatory Septic Burrow"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "asset_report.py --max-colors 16 (14 colors, 69.42% dark, seam_mad=4.75)"
+      }
+    },
+    {
+      "id": "biome-lake-water-bg",
+      "role": "Phase 4 Wing 1 outer Black Lake (P16, P17, R16) tileable flooded horror backdrop",
+      "path": "assets/art/ch01/biomes/lake_water_bg.png",
+      "status": "verified",
+      "technical": {
+        "dimensions": "1280x720",
+        "native_art_px": "320x180",
+        "upscale": "4x nearest",
+        "alpha": false,
+        "anchor": "top-left",
+        "frames": 1,
+        "filtering": "nearest",
+        "tileable_x": true,
+        "max_colors": 16
+      },
+      "visual_locks": [
+        "palette-oxblood-fog-16",
+        "zero-human-silhouettes",
+        "pixel-scale-4",
+        "void-shadow-50pct-plus",
+        "bayer-2x2-corpse-fog"
+      ],
+      "source": {
+        "kind": "anidoodle-pixel-art",
+        "url_or_tool": "tools/build_phase4_terrains_and_enemies.py (320x180 -> 4x nearest)",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-21",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase 4 Wing 1 Black Lake"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": true,
+        "technical_checks_passed": true,
+        "approved_by": "asset_report.py --max-colors 16 (ok=true, 12 colors, 74.37% dark, seam_mad=3.600)"
+      }
+    },
+    {
+      "id": "biome-forest-earth-bg",
+      "role": "Phase 4 Wing 2 outer Tangled Rot-Forest (P18, P19, P20, P21) tileable earth/root horror backdrop",
+      "path": "assets/art/ch01/biomes/forest_earth_bg.png",
+      "status": "verified",
+      "technical": {
+        "dimensions": "1280x720",
+        "native_art_px": "320x180",
+        "upscale": "4x nearest",
+        "alpha": false,
+        "anchor": "top-left",
+        "frames": 1,
+        "filtering": "nearest",
+        "tileable_x": true,
+        "max_colors": 16
+      },
+      "visual_locks": [
+        "palette-oxblood-fog-16",
+        "zero-human-silhouettes",
+        "pixel-scale-4",
+        "void-shadow-50pct-plus",
+        "bayer-2x2-corpse-fog"
+      ],
+      "source": {
+        "kind": "anidoodle-pixel-art",
+        "url_or_tool": "tools/build_phase4_terrains_and_enemies.py (320x180 -> 4x nearest)",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-21",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase 4 Wing 2 Tangled Rot-Forest"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": true,
+        "technical_checks_passed": true,
+        "approved_by": "asset_report.py --max-colors 16 (ok=true, 11 colors, 84.54% dark, seam_mad=5.987)"
+      }
+    },
+    {
+      "id": "biome-ice-glacier-bg",
+      "role": "Phase 4 Wing 3 outer Black-Ice Rift (P22, P23, P24) tileable glacier horror backdrop",
+      "path": "assets/art/ch01/biomes/ice_glacier_bg.png",
+      "status": "verified",
+      "technical": {
+        "dimensions": "1280x720",
+        "native_art_px": "320x180",
+        "upscale": "4x nearest",
+        "alpha": false,
+        "anchor": "top-left",
+        "frames": 1,
+        "filtering": "nearest",
+        "tileable_x": true,
+        "max_colors": 16
+      },
+      "visual_locks": [
+        "palette-oxblood-fog-16",
+        "zero-human-silhouettes",
+        "pixel-scale-4",
+        "void-shadow-50pct-plus",
+        "bayer-2x2-corpse-fog"
+      ],
+      "source": {
+        "kind": "anidoodle-pixel-art",
+        "url_or_tool": "tools/build_phase4_terrains_and_enemies.py (320x180 -> 4x nearest)",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-21",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase 4 Wing 3 Black-Ice Rift"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": true,
+        "technical_checks_passed": true,
+        "approved_by": "asset_report.py --max-colors 16 (ok=true, 8 colors, 58.40% dark, seam_mad=4.302)"
+      }
+    },
+    {
+      "id": "biome-blood-moon-sky-bg",
+      "role": "Phase 4 Wing 4 exterior Blood-Moon parapet/spire sky (P25, P26, P27) before dropping back into underground R12/P13/R17",
+      "path": "assets/art/ch01/biomes/blood_moon_sky_bg.png",
+      "status": "verified",
+      "technical": {
+        "dimensions": "1280x720",
+        "native_art_px": "320x180",
+        "upscale": "4x nearest",
+        "alpha": false,
+        "anchor": "top-left",
+        "frames": 1,
+        "filtering": "nearest",
+        "tileable_x": true,
+        "max_colors": 16
+      },
+      "visual_locks": [
+        "palette-oxblood-fog-16",
+        "zero-human-silhouettes",
+        "pixel-scale-4",
+        "void-shadow-50pct-plus",
+        "blood-moon-accent-exempt"
+      ],
+      "source": {
+        "kind": "anidoodle-pixel-art",
+        "url_or_tool": "tools/build_phase4_terrains_and_enemies.py (320x180 -> 4x nearest)",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-21",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase 4 Wing 4 Blood-Moon Sky"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": true,
+        "technical_checks_passed": true,
+        "approved_by": "asset_report.py --max-colors 16 (ok=true, 8 colors incl. #A63434, 78.58% dark, seam_mad=2.826)"
+      }
+    },
+    {
+      "id": "enemy-undertow-leech-sheet",
+      "role": "Wing 1 water ambush predator (submerged, ripple telegraph, breach lunge, recover/dead)",
+      "path": "assets/art/ch01/enemies/undertow_leech_sheet.png",
+      "status": "verified",
+      "technical": {
+        "dimensions": "640x96",
+        "cell": "128x96",
+        "alpha": true,
+        "anchor": "bottom-center",
+        "frames": 5,
+        "fps": 7,
+        "filtering": "nearest",
+        "max_colors": 16
+      },
+      "visual_locks": [
+        "palette-oxblood-fog-16",
+        "zero-human-silhouettes",
+        "7fps-uncanny-stepper"
+      ],
+      "source": {
+        "kind": "anidoodle-pixel-art",
+        "url_or_tool": "tools/build_phase4_terrains_and_enemies.py (2x nearest)",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-21",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase 4 Wing 1 water enemy"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": true,
+        "technical_checks_passed": true,
+        "approved_by": "asset_report.py --max-colors 16 (ok=true, 12 colors incl. alpha, 640x96)"
+      }
+    },
+    {
+      "id": "enemy-briar-stalker-sheet",
+      "role": "Wing 2 forest/earth root-mimic ambush predator (camouflage, recover, root snare, scythe rush, dead)",
+      "path": "assets/art/ch01/enemies/briar_stalker_sheet.png",
+      "status": "verified",
+      "technical": {
+        "dimensions": "800x128",
+        "cell": "160x128",
+        "alpha": true,
+        "anchor": "bottom-center",
+        "frames": 5,
+        "fps": 7,
+        "filtering": "nearest",
+        "max_colors": 16
+      },
+      "visual_locks": [
+        "palette-oxblood-fog-16",
+        "zero-human-silhouettes",
+        "7fps-uncanny-stepper"
+      ],
+      "source": {
+        "kind": "anidoodle-pixel-art",
+        "url_or_tool": "tools/build_phase4_terrains_and_enemies.py (2x nearest)",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-21",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase 4 Wing 2 forest enemy"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": true,
+        "technical_checks_passed": true,
+        "approved_by": "asset_report.py --max-colors 16 (ok=true, 10 colors incl. alpha, 800x128)"
+      }
+    },
+    {
+      "id": "enemy-rime-skater-sheet",
+      "role": "Wing 3 ice skater with barbed ice-pick forelimbs (stance, glide charge, frost spit, dead)",
+      "path": "assets/art/ch01/enemies/rime_skater_sheet.png",
+      "status": "verified",
+      "technical": {
+        "dimensions": "640x96",
+        "cell": "128x96",
+        "alpha": true,
+        "anchor": "bottom-center",
+        "frames": 5,
+        "fps": 7,
+        "filtering": "nearest",
+        "max_colors": 16
+      },
+      "visual_locks": [
+        "palette-oxblood-fog-16",
+        "zero-human-silhouettes",
+        "7fps-uncanny-stepper"
+      ],
+      "source": {
+        "kind": "anidoodle-pixel-art",
+        "url_or_tool": "tools/build_phase4_terrains_and_enemies.py (2x nearest)",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-21",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase 4 Wing 3 ice enemy"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": true,
+        "technical_checks_passed": true,
+        "approved_by": "asset_report.py --max-colors 16 (ok=true, 8 colors incl. alpha, 640x96)"
+      }
+    },
+    {
+      "id": "enemy-eclipse-wraith-sheet",
+      "role": "Wing 4 flying Blood-Moon sky predator (hover, crimson flare telegraph, crescent swoop, dead)",
+      "path": "assets/art/ch01/enemies/eclipse_wraith_sheet.png",
+      "status": "verified",
+      "technical": {
+        "dimensions": "800x128",
+        "cell": "160x128",
+        "alpha": true,
+        "anchor": "bottom-center",
+        "frames": 5,
+        "fps": 7,
+        "filtering": "nearest",
+        "max_colors": 16
+      },
+      "visual_locks": [
+        "palette-oxblood-fog-16",
+        "zero-human-silhouettes",
+        "7fps-uncanny-stepper",
+        "boss-telegraph-accent-exempt"
+      ],
+      "source": {
+        "kind": "anidoodle-pixel-art",
+        "url_or_tool": "tools/build_phase4_terrains_and_enemies.py (2x nearest)",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-21",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase 4 Wing 4 blood-moon enemy"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": true,
+        "technical_checks_passed": true,
+        "approved_by": "asset_report.py --max-colors 16 (ok=true, 10 colors incl. alpha, 800x128)"
+      }
+    },
+    {
+      "id": "boss-sluice-matriarch-sheet",
+      "role": "R16 Wing 1 boss Sluice Barnacle Matriarch sprite sheet (stalk, telegraph, volley, tide slam, recover/dead)",
+      "path": "assets/art/ch01/enemies/sluice_matriarch_sheet.png",
+      "status": "verified",
+      "technical": {
+        "dimensions": "1440x192",
+        "cell": "240x192",
+        "alpha": true,
+        "anchor": "bottom-center",
+        "frames": 6,
+        "fps": 7,
+        "filtering": "nearest",
+        "max_colors": 16
+      },
+      "visual_locks": [
+        "palette-oxblood-fog-16",
+        "zero-human-silhouettes",
+        "7fps-uncanny-stepper"
+      ],
+      "source": {
+        "kind": "anidoodle-pixel-art",
+        "url_or_tool": "tools/build_phase4_terrains_and_enemies.py (2x nearest)",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-21",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase 4 Wing 1 boss art"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": true,
+        "technical_checks_passed": true,
+        "approved_by": "asset_report.py --max-colors 16 (ok=true, 12 colors incl. alpha, 1440x192)"
+      }
+    },
+    {
+      "id": "boss-shoebill-severed-wing",
+      "role": "R12 persistent SeveredWingDebris prop left on bunker floor after HollowShoebillBoss Phase 1 wing-sever finisher",
+      "path": "assets/art/ch01/enemies/shoebill_severed_wing.png",
+      "status": "verified",
+      "technical": {
+        "dimensions": "160x112",
+        "alpha": true,
+        "anchor": "center",
+        "frames": 1,
+        "filtering": "nearest",
+        "max_colors": 16
+      },
+      "visual_locks": [
+        "palette-oxblood-fog-16",
+        "zero-human-silhouettes"
+      ],
+      "source": {
+        "kind": "anidoodle-pixel-art",
+        "url_or_tool": "tools/build_phase4_terrains_and_enemies.py (2x nearest)",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-21",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase 4 R12 boss debris"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": true,
+        "technical_checks_passed": true,
+        "approved_by": "asset_report.py --max-colors 16 (ok=true, 10 colors incl. alpha, 160x112)"
+      }
+    },
+    {
+      "id": "audio-shoebill-bill-clack",
+      "role": "Dry hollow wooden machine-gun bill clack telegraph + distant P25/P26 blood-moon dread echo",
+      "path": "assets/audio/ch01/foley/shoebill_bill_clack.wav",
+      "status": "verified",
+      "technical": {
+        "duration_s": 0.78,
+        "sample_rate": 44100,
+        "channels": 2,
+        "format": "pcm_s16le",
+        "true_peak_dbtp": -1.99,
+        "lufs": -16.7
+      },
+      "visual_locks": [],
+      "source": {
+        "kind": "earshot-offline",
+        "url_or_tool": "tools/build_phase4_shoebill_audio.py",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-21",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase 4 Wave 1 audio"
+      },
+      "verification": {
+        "native_scale_reviewed": false,
+        "in_engine_reviewed": true,
+        "technical_checks_passed": true,
+        "approved_by": "earshot measure --light (rc=0, 0.780s, TP -2.0 dBTP, -16.7 LUFS, brightness 1005 Hz)"
+      }
+    },
+    {
+      "id": "audio-shoebill-sonic-scream",
+      "role": "HollowShoebillBoss Phase 1 supersonic scream pressure roar",
+      "path": "assets/audio/ch01/psycho/shoebill_sonic_scream.wav",
+      "status": "verified",
+      "technical": {
+        "duration_s": 1.9,
+        "sample_rate": 44100,
+        "channels": 2,
+        "format": "pcm_s16le",
+        "true_peak_dbtp": -5.96,
+        "lufs": -10.8
+      },
+      "visual_locks": [],
+      "source": {
+        "kind": "earshot-offline",
+        "url_or_tool": "tools/build_phase4_shoebill_audio.py",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-21",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase 4 Wave 1 audio"
+      },
+      "verification": {
+        "native_scale_reviewed": false,
+        "in_engine_reviewed": true,
+        "technical_checks_passed": true,
+        "approved_by": "earshot measure --light (rc=0, 1.900s, TP -6.0 dBTP, -10.8 LUFS, brightness 1104 Hz)"
+      }
+    },
+    {
+      "id": "audio-shoebill-wing-sever",
+      "role": "HollowShoebillBoss Phase 1->2 wing-sever finisher bone-snap + tendon tear",
+      "path": "assets/audio/ch01/foley/shoebill_wing_sever.wav",
+      "status": "verified",
+      "technical": {
+        "duration_s": 1.15,
+        "sample_rate": 44100,
+        "channels": 2,
+        "format": "pcm_s16le",
+        "true_peak_dbtp": -1.99,
+        "lufs": -22.8
+      },
+      "visual_locks": [],
+      "source": {
+        "kind": "earshot-offline",
+        "url_or_tool": "tools/build_phase4_shoebill_audio.py",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-21",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase 4 Wave 1 audio"
+      },
+      "verification": {
+        "native_scale_reviewed": false,
+        "in_engine_reviewed": true,
+        "technical_checks_passed": true,
+        "approved_by": "earshot measure --light (rc=0, 1.150s, TP -2.0 dBTP, -22.8 LUFS, brightness 1740 Hz)"
+      }
+    },
+    {
+      "id": "audio-shoebill-rubble-rip",
+      "role": "HollowShoebillBoss Phase 2 Demolisher bunker concrete crack and rubble rip/throw",
+      "path": "assets/audio/ch01/foley/shoebill_rubble_rip.wav",
+      "status": "verified",
+      "technical": {
+        "duration_s": 1.25,
+        "sample_rate": 44100,
+        "channels": 2,
+        "format": "pcm_s16le",
+        "true_peak_dbtp": -1.96,
+        "lufs": -17.7
+      },
+      "visual_locks": [],
+      "source": {
+        "kind": "earshot-offline",
+        "url_or_tool": "tools/build_phase4_shoebill_audio.py",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-21",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase 4 Wave 1 audio"
+      },
+      "verification": {
+        "native_scale_reviewed": false,
+        "in_engine_reviewed": true,
+        "technical_checks_passed": true,
+        "approved_by": "earshot measure --light (rc=0, 1.250s, TP -2.0 dBTP, -17.7 LUFS, brightness 814 Hz)"
+      }
+    },
+    {
+      "id": "audio-ice-crunch-step",
+      "role": "Crisp frozen rime crunch used by icy terrain dead-stops",
+      "path": "assets/audio/ch01/foley/ice_crunch_step.wav",
+      "status": "verified",
+      "technical": {
+        "duration_s": 0.24,
+        "sample_rate": 44100,
+        "channels": 2,
+        "format": "pcm_s16le",
+        "true_peak_dbtp": -5.96
+      },
+      "visual_locks": [],
+      "source": {
+        "kind": "earshot-offline",
+        "url_or_tool": "tools/build_phase4_shoebill_audio.py",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-21",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase 4 Wave 1 audio"
+      },
+      "verification": {
+        "native_scale_reviewed": false,
+        "in_engine_reviewed": true,
+        "technical_checks_passed": true,
+        "approved_by": "earshot measure --light (rc=0, 0.240s, TP -6.0 dBTP, brightness 2783 Hz)"
+      }
+    },
+    {
+      "id": "enemy-roach-sheet",
+      "role": "Sewer roach 5-frame surface-crawler sprite sheet (80x64 cell, 2x nearest)",
+      "path": "assets/art/ch01/enemies/roach_sheet.png",
+      "status": "verified",
+      "technical": {
+        "dimensions": "400x64",
+        "frames": 5,
+        "scale": 2,
+        "filtering": "nearest",
+        "alpha": "binary_0_255",
+        "max_colors": 16,
+        "crimson_exempt": false
+      },
+      "visual_locks": [
+        "zero_human_silhouette",
+        "sadistic_oxblood_16"
+      ],
+      "source": {
+        "kind": "procedural-pixel-art",
+        "url_or_tool": "tools/build_phase_b_underground_enemies.py",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-22",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase B underground enemy roster"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "verify_asset (<=16 colors, binary alpha, nearest)"
+      }
+    },
+    {
+      "id": "enemy-mole-sheet",
+      "role": "Subterranean mole 6-frame burrow/emerge sprite sheet (112x88 cell, 2x nearest)",
+      "path": "assets/art/ch01/enemies/mole_sheet.png",
+      "status": "verified",
+      "technical": {
+        "dimensions": "672x88",
+        "frames": 6,
+        "scale": 2,
+        "filtering": "nearest",
+        "alpha": "binary_0_255",
+        "max_colors": 16,
+        "crimson_exempt": false
+      },
+      "visual_locks": [
+        "zero_human_silhouette",
+        "sadistic_oxblood_16"
+      ],
+      "source": {
+        "kind": "procedural-pixel-art",
+        "url_or_tool": "tools/build_phase_b_underground_enemies.py",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-22",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase B underground enemy roster"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "verify_asset (<=16 colors, binary alpha, nearest)"
+      }
+    },
+    {
+      "id": "enemy-bat-sheet",
+      "role": "Small cave bat 5-frame flyer/dive sprite sheet (64x48 cell, 2x nearest)",
+      "path": "assets/art/ch01/enemies/bat_sheet.png",
+      "status": "verified",
+      "technical": {
+        "dimensions": "320x48",
+        "frames": 5,
+        "scale": 2,
+        "filtering": "nearest",
+        "alpha": "binary_0_255",
+        "max_colors": 16,
+        "crimson_exempt": false
+      },
+      "visual_locks": [
+        "zero_human_silhouette",
+        "sadistic_oxblood_16"
+      ],
+      "source": {
+        "kind": "procedural-pixel-art",
+        "url_or_tool": "tools/build_phase_b_underground_enemies.py",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-22",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase B underground enemy roster"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "verify_asset (<=16 colors, binary alpha, nearest)"
+      }
+    },
+    {
+      "id": "enemy-guard-carapace-sheet",
+      "role": "Non-human collapsed riot-carapace Guard 6-frame sheet (144x144 cell, 2x nearest)",
+      "path": "assets/art/ch01/enemies/guard_carapace_sheet.png",
+      "status": "verified",
+      "technical": {
+        "dimensions": "864x144",
+        "frames": 6,
+        "scale": 2,
+        "filtering": "nearest",
+        "alpha": "binary_0_255",
+        "max_colors": 16,
+        "crimson_exempt": false
+      },
+      "visual_locks": [
+        "zero_human_silhouette",
+        "sadistic_oxblood_16"
+      ],
+      "source": {
+        "kind": "procedural-pixel-art",
+        "url_or_tool": "tools/build_phase_b_underground_enemies.py",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-22",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase B underground enemy roster"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "verify_asset (<=16 colors, binary alpha, nearest)"
+      }
+    },
+    {
+      "id": "enemy-scientist-husk-sheet",
+      "role": "Non-human cracked specimen-vat Scientist 6-frame sheet (128x128 cell, 2x nearest)",
+      "path": "assets/art/ch01/enemies/scientist_husk_sheet.png",
+      "status": "verified",
+      "technical": {
+        "dimensions": "768x128",
+        "frames": 6,
+        "scale": 2,
+        "filtering": "nearest",
+        "alpha": "binary_0_255",
+        "max_colors": 16,
+        "crimson_exempt": false
+      },
+      "visual_locks": [
+        "zero_human_silhouette",
+        "sadistic_oxblood_16"
+      ],
+      "source": {
+        "kind": "procedural-pixel-art",
+        "url_or_tool": "tools/build_phase_b_underground_enemies.py",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-22",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase B underground enemy roster"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "verify_asset (<=16 colors, binary alpha, nearest)"
+      }
+    },
+    {
+      "id": "enemy-regular-rat-sheet",
+      "role": "Cellar rat prey 5-frame sprite sheet (80x56 cell, 2x nearest)",
+      "path": "assets/art/ch01/enemies/regular_rat_sheet.png",
+      "status": "verified",
+      "technical": {
+        "dimensions": "400x56",
+        "frames": 5,
+        "scale": 2,
+        "filtering": "nearest",
+        "alpha": "binary_0_255",
+        "max_colors": 16,
+        "crimson_exempt": false
+      },
+      "visual_locks": [
+        "zero_human_silhouette",
+        "sadistic_oxblood_16"
+      ],
+      "source": {
+        "kind": "procedural-pixel-art",
+        "url_or_tool": "tools/build_phase_b_underground_enemies.py",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-22",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase B underground enemy roster"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "verify_asset (<=16 colors, binary alpha, nearest)"
+      }
+    },
+    {
+      "id": "enemy-apex-rat-sheet",
+      "role": "Cannibal Apex Rat 6-frame sprite sheet (128x88 cell, 2x nearest)",
+      "path": "assets/art/ch01/enemies/apex_rat_sheet.png",
+      "status": "verified",
+      "technical": {
+        "dimensions": "768x88",
+        "frames": 6,
+        "scale": 2,
+        "filtering": "nearest",
+        "alpha": "binary_0_255",
+        "max_colors": 16,
+        "crimson_exempt": false
+      },
+      "visual_locks": [
+        "zero_human_silhouette",
+        "sadistic_oxblood_16"
+      ],
+      "source": {
+        "kind": "procedural-pixel-art",
+        "url_or_tool": "tools/build_phase_b_underground_enemies.py",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-22",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase B underground enemy roster"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "verify_asset (<=16 colors, binary alpha, nearest)"
+      }
+    },
+    {
+      "id": "enemy-phantom-sheet",
+      "role": "Invisible Phantom hunter 5-frame sprite sheet (112x128 cell, 2x nearest)",
+      "path": "assets/art/ch01/enemies/phantom_sheet.png",
+      "status": "verified",
+      "technical": {
+        "dimensions": "560x128",
+        "frames": 5,
+        "scale": 2,
+        "filtering": "nearest",
+        "alpha": "binary_0_255",
+        "max_colors": 16,
+        "crimson_exempt": false
+      },
+      "visual_locks": [
+        "zero_human_silhouette",
+        "sadistic_oxblood_16"
+      ],
+      "source": {
+        "kind": "procedural-pixel-art",
+        "url_or_tool": "tools/build_phase_c_phantom_art.py",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-22",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase C invisible Phantom hunter"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "verify_asset (12 colors, binary alpha, nearest)"
+      }
+    },
+    {
+      "id": "vfx-melee-slash-sheet",
+      "role": "Directional crescent polearm smear arc pointing RIGHT (4 frames, 128x96 cell, 2x nearest)",
+      "path": "assets/art/ch01/vfx/melee_slash_sheet.png",
+      "status": "done",
+      "technical": {
+        "dimensions": "512x96",
+        "native_art_px": "64x48",
+        "upscale": "2x nearest",
+        "alpha": true,
+        "alpha_mode": "binary_0_255",
+        "anchor": "center-left",
+        "frames": 4,
+        "filtering": "nearest",
+        "max_colors": 16,
+        "opaque_rgb_colors": 7
+      },
+      "visual_locks": [
+        "zero-human-silhouettes",
+        "pixel-scale-2",
+        "binary-alpha-0-255",
+        "max-15-opaque-rgb",
+        "palette-visual-bible-02-plus-spectral"
+      ],
+      "source": {
+        "kind": "procedural-pixel-art",
+        "url_or_tool": "tools/build_phase_e_vfx_art.py (2x nearest, Bayer 4x4, 1px #040305 outline)",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-23",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase E combat VFX, parry telegraphs, and zero-text bunker wall stencils"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "asset_report.py PASS (7 opaque RGB / 8 RGBA incl. alpha)"
+      }
+    },
+    {
+      "id": "vfx-pebble-sheet",
+      "role": "Tumbling granite sling pebble, resting pickup w/ cyan glint, boss-returned arterial cracked pebble (4 frames, 32x32 cell, 2x nearest)",
+      "path": "assets/art/ch01/vfx/pebble_sheet.png",
+      "status": "done",
+      "technical": {
+        "dimensions": "128x32",
+        "native_art_px": "16x16",
+        "upscale": "2x nearest",
+        "alpha": true,
+        "alpha_mode": "binary_0_255",
+        "anchor": "center",
+        "frames": 4,
+        "filtering": "nearest",
+        "max_colors": 16,
+        "opaque_rgb_colors": 10
+      },
+      "visual_locks": [
+        "zero-human-silhouettes",
+        "pixel-scale-2",
+        "binary-alpha-0-255",
+        "max-15-opaque-rgb",
+        "palette-visual-bible-02-plus-spectral"
+      ],
+      "source": {
+        "kind": "procedural-pixel-art",
+        "url_or_tool": "tools/build_phase_e_vfx_art.py (2x nearest, Bayer 4x4, 1px #040305 outline)",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-23",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase E combat VFX, parry telegraphs, and zero-text bunker wall stencils"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "asset_report.py PASS (10 opaque RGB / 11 RGBA incl. alpha)"
+      }
+    },
+    {
+      "id": "vfx-pebble-crate-sheet",
+      "role": "Riveted dark-oxblood steel supply crate heaped w/ granite pebbles & opened empty crate (2 frames, 80x64 cell, 2x nearest)",
+      "path": "assets/art/ch01/vfx/pebble_crate_sheet.png",
+      "status": "done",
+      "technical": {
+        "dimensions": "160x64",
+        "native_art_px": "40x32",
+        "upscale": "2x nearest",
+        "alpha": true,
+        "alpha_mode": "binary_0_255",
+        "anchor": "bottom-center",
+        "frames": 2,
+        "filtering": "nearest",
+        "max_colors": 16,
+        "opaque_rgb_colors": 11
+      },
+      "visual_locks": [
+        "zero-human-silhouettes",
+        "pixel-scale-2",
+        "binary-alpha-0-255",
+        "max-15-opaque-rgb",
+        "palette-visual-bible-02"
+      ],
+      "source": {
+        "kind": "procedural-pixel-art",
+        "url_or_tool": "tools/build_phase_e_vfx_art.py (2x nearest, Bayer 4x4, 1px #040305 outline)",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-23",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase E combat VFX, parry telegraphs, and zero-text bunker wall stencils"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "asset_report.py PASS (11 opaque RGB / 12 RGBA incl. alpha)"
+      }
+    },
+    {
+      "id": "vfx-poison-dart-sheet",
+      "role": "Barbed bone-steel bio-syringe needle w/ bubbling verdigris glass ampoule (2 frames, 48x24 cell, 2x nearest)",
+      "path": "assets/art/ch01/vfx/poison_dart_sheet.png",
+      "status": "done",
+      "technical": {
+        "dimensions": "96x24",
+        "native_art_px": "24x12",
+        "upscale": "2x nearest",
+        "alpha": true,
+        "alpha_mode": "binary_0_255",
+        "anchor": "center",
+        "frames": 2,
+        "filtering": "nearest",
+        "max_colors": 16,
+        "opaque_rgb_colors": 9
+      },
+      "visual_locks": [
+        "zero-human-silhouettes",
+        "pixel-scale-2",
+        "binary-alpha-0-255",
+        "max-15-opaque-rgb",
+        "palette-visual-bible-02"
+      ],
+      "source": {
+        "kind": "procedural-pixel-art",
+        "url_or_tool": "tools/build_phase_e_vfx_art.py (2x nearest, Bayer 4x4, 1px #040305 outline)",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-23",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase E combat VFX, parry telegraphs, and zero-text bunker wall stencils"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "asset_report.py PASS (9 opaque RGB / 10 RGBA incl. alpha)"
+      }
+    },
+    {
+      "id": "vfx-rubble-boulder-sheet",
+      "role": "Jagged bunker concrete/oxblood masonry slab pierced by bent rusty rebar rods (4 tumble frames, 96x96 cell, 2x nearest)",
+      "path": "assets/art/ch01/vfx/rubble_boulder_sheet.png",
+      "status": "done",
+      "technical": {
+        "dimensions": "384x96",
+        "native_art_px": "48x48",
+        "upscale": "2x nearest",
+        "alpha": true,
+        "alpha_mode": "binary_0_255",
+        "anchor": "center",
+        "frames": 4,
+        "filtering": "nearest",
+        "max_colors": 16,
+        "opaque_rgb_colors": 11
+      },
+      "visual_locks": [
+        "zero-human-silhouettes",
+        "pixel-scale-2",
+        "binary-alpha-0-255",
+        "max-15-opaque-rgb",
+        "palette-visual-bible-02"
+      ],
+      "source": {
+        "kind": "procedural-pixel-art",
+        "url_or_tool": "tools/build_phase_e_vfx_art.py (2x nearest, Bayer 4x4, 1px #040305 outline)",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-23",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase E combat VFX, parry telegraphs, and zero-text bunker wall stencils"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "asset_report.py PASS (11 opaque RGB / 12 RGBA incl. alpha)"
+      }
+    },
+    {
+      "id": "vfx-beak-shockwave-sheet",
+      "role": "Floor-skimming burst of shattered bunker tiles, bone dust, and arterial ichor ribbons traveling RIGHT (4 frames, 80x64 cell, 2x nearest)",
+      "path": "assets/art/ch01/vfx/beak_shockwave_sheet.png",
+      "status": "done",
+      "technical": {
+        "dimensions": "320x64",
+        "native_art_px": "40x32",
+        "upscale": "2x nearest",
+        "alpha": true,
+        "alpha_mode": "binary_0_255",
+        "anchor": "bottom-left",
+        "frames": 4,
+        "filtering": "nearest",
+        "max_colors": 16,
+        "opaque_rgb_colors": 9
+      },
+      "visual_locks": [
+        "zero-human-silhouettes",
+        "pixel-scale-2",
+        "binary-alpha-0-255",
+        "max-15-opaque-rgb",
+        "palette-visual-bible-02"
+      ],
+      "source": {
+        "kind": "procedural-pixel-art",
+        "url_or_tool": "tools/build_phase_e_vfx_art.py (2x nearest, Bayer 4x4, 1px #040305 outline)",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-23",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase E combat VFX, parry telegraphs, and zero-text bunker wall stencils"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "asset_report.py PASS (9 opaque RGB / 10 RGBA incl. alpha)"
+      }
+    },
+    {
+      "id": "vfx-wing-sever-arc-sheet",
+      "role": "Souls-finisher arterial crescent rend with snapping barbed bone-feather splinters (4 frames, 240x120 cell, 2x nearest)",
+      "path": "assets/art/ch01/vfx/wing_sever_arc_sheet.png",
+      "status": "done",
+      "technical": {
+        "dimensions": "960x120",
+        "native_art_px": "120x60",
+        "upscale": "2x nearest",
+        "alpha": true,
+        "alpha_mode": "binary_0_255",
+        "anchor": "center",
+        "frames": 4,
+        "filtering": "nearest",
+        "max_colors": 16,
+        "opaque_rgb_colors": 7
+      },
+      "visual_locks": [
+        "zero-human-silhouettes",
+        "pixel-scale-2",
+        "binary-alpha-0-255",
+        "max-15-opaque-rgb",
+        "palette-visual-bible-02"
+      ],
+      "source": {
+        "kind": "procedural-pixel-art",
+        "url_or_tool": "tools/build_phase_e_vfx_art.py (2x nearest, Bayer 4x4, 1px #040305 outline)",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-23",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase E combat VFX, parry telegraphs, and zero-text bunker wall stencils"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "asset_report.py PASS (7 opaque RGB / 8 RGBA incl. alpha)"
+      }
+    },
+    {
+      "id": "vfx-eagle-shadow-sheet",
+      "role": "Pulsing prehistoric bird-talon / serrated feathered-wing floor lock-on reticle (4 frames, 192x48 cell, 2x nearest)",
+      "path": "assets/art/ch01/vfx/eagle_shadow_sheet.png",
+      "status": "done",
+      "technical": {
+        "dimensions": "768x48",
+        "native_art_px": "96x24",
+        "upscale": "2x nearest",
+        "alpha": true,
+        "alpha_mode": "binary_0_255",
+        "anchor": "center",
+        "frames": 4,
+        "filtering": "nearest",
+        "max_colors": 16,
+        "opaque_rgb_colors": 7
+      },
+      "visual_locks": [
+        "zero-human-silhouettes",
+        "pixel-scale-2",
+        "binary-alpha-0-255",
+        "max-15-opaque-rgb",
+        "palette-visual-bible-02"
+      ],
+      "source": {
+        "kind": "procedural-pixel-art",
+        "url_or_tool": "tools/build_phase_e_vfx_art.py (2x nearest, Bayer 4x4, 1px #040305 outline)",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-23",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase E combat VFX, parry telegraphs, and zero-text bunker wall stencils"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "asset_report.py PASS (7 opaque RGB / 8 RGBA incl. alpha)"
+      }
+    },
+    {
+      "id": "vfx-debris-chips-sheet",
+      "role": "Four distinct jagged masonry, bone splinter, oxblood chitin, and rebar-mortar debris chunks (4 frames, 24x24 cell, 2x nearest)",
+      "path": "assets/art/ch01/vfx/debris_chips_sheet.png",
+      "status": "done",
+      "technical": {
+        "dimensions": "96x24",
+        "native_art_px": "12x12",
+        "upscale": "2x nearest",
+        "alpha": true,
+        "alpha_mode": "binary_0_255",
+        "anchor": "center",
+        "frames": 4,
+        "filtering": "nearest",
+        "max_colors": 16,
+        "opaque_rgb_colors": 11
+      },
+      "visual_locks": [
+        "zero-human-silhouettes",
+        "pixel-scale-2",
+        "binary-alpha-0-255",
+        "max-15-opaque-rgb",
+        "palette-visual-bible-02"
+      ],
+      "source": {
+        "kind": "procedural-pixel-art",
+        "url_or_tool": "tools/build_phase_e_vfx_art.py (2x nearest, Bayer 4x4, 1px #040305 outline)",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-23",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase E combat VFX, parry telegraphs, and zero-text bunker wall stencils"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "asset_report.py PASS (11 opaque RGB / 12 RGBA incl. alpha)"
+      }
+    },
+    {
+      "id": "vfx-sonic-ring-sheet",
+      "role": "Pixel-dithered arterial sonic distortion shockwave ring expanding/decaying (4 frames, 96x96 cell, 2x nearest)",
+      "path": "assets/art/ch01/vfx/sonic_ring_sheet.png",
+      "status": "done",
+      "technical": {
+        "dimensions": "384x96",
+        "native_art_px": "48x48",
+        "upscale": "2x nearest",
+        "alpha": true,
+        "alpha_mode": "binary_0_255",
+        "anchor": "center",
+        "frames": 4,
+        "filtering": "nearest",
+        "max_colors": 16,
+        "opaque_rgb_colors": 6
+      },
+      "visual_locks": [
+        "zero-human-silhouettes",
+        "pixel-scale-2",
+        "binary-alpha-0-255",
+        "max-15-opaque-rgb",
+        "palette-visual-bible-02"
+      ],
+      "source": {
+        "kind": "procedural-pixel-art",
+        "url_or_tool": "tools/build_phase_e_vfx_art.py (2x nearest, Bayer 4x4, 1px #040305 outline)",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-23",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase E combat VFX, parry telegraphs, and zero-text bunker wall stencils"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "asset_report.py PASS (6 opaque RGB / 7 RGBA incl. alpha)"
+      }
+    },
+    {
+      "id": "vfx-telegraph-glint-sheet",
+      "role": "Combat telegraph glints: f0..3 parryable cyan 4-point star, f4..7 unparryable jagged arterial warning sigil (8 frames, 64x64 cell, 2x nearest)",
+      "path": "assets/art/ch01/vfx/telegraph_glint_sheet.png",
+      "status": "done",
+      "technical": {
+        "dimensions": "512x64",
+        "native_art_px": "32x32",
+        "upscale": "2x nearest",
+        "alpha": true,
+        "alpha_mode": "binary_0_255",
+        "anchor": "center",
+        "frames": 8,
+        "filtering": "nearest",
+        "max_colors": 16,
+        "opaque_rgb_colors": 6
+      },
+      "visual_locks": [
+        "zero-human-silhouettes",
+        "pixel-scale-2",
+        "binary-alpha-0-255",
+        "max-15-opaque-rgb",
+        "palette-visual-bible-02-plus-spectral"
+      ],
+      "source": {
+        "kind": "procedural-pixel-art",
+        "url_or_tool": "tools/build_phase_e_vfx_art.py (2x nearest, Bayer 4x4, 1px #040305 outline)",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-23",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase E combat VFX, parry telegraphs, and zero-text bunker wall stencils"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "asset_report.py PASS (6 opaque RGB / 7 RGBA incl. alpha)"
+      }
+    },
+    {
+      "id": "vfx-hit-sparks-sheet",
+      "role": "Impact sparks: f0..3 ichor/chitin burst, f4..7 parry clang cyan starburst, f8..11 billowing concrete dust plume (12 frames, 64x64 cell, 2x nearest)",
+      "path": "assets/art/ch01/vfx/hit_sparks_sheet.png",
+      "status": "done",
+      "technical": {
+        "dimensions": "768x64",
+        "native_art_px": "32x32",
+        "upscale": "2x nearest",
+        "alpha": true,
+        "alpha_mode": "binary_0_255",
+        "anchor": "center",
+        "frames": 12,
+        "filtering": "nearest",
+        "max_colors": 16,
+        "opaque_rgb_colors": 9
+      },
+      "visual_locks": [
+        "zero-human-silhouettes",
+        "pixel-scale-2",
+        "binary-alpha-0-255",
+        "max-15-opaque-rgb",
+        "palette-visual-bible-02-plus-spectral"
+      ],
+      "source": {
+        "kind": "procedural-pixel-art",
+        "url_or_tool": "tools/build_phase_e_vfx_art.py (2x nearest, Bayer 4x4, 1px #040305 outline)",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-23",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase E combat VFX, parry telegraphs, and zero-text bunker wall stencils"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "asset_report.py PASS (9 opaque RGB / 10 RGBA incl. alpha)"
+      }
+    },
+    {
+      "id": "vfx-stagger-halo-sheet",
+      "role": "Orbiting fractured bone-tooth / cold-cyan vulnerability halo for 1.5x punish window (4 frames, 96x40 cell, 2x nearest)",
+      "path": "assets/art/ch01/vfx/stagger_halo_sheet.png",
+      "status": "done",
+      "technical": {
+        "dimensions": "384x40",
+        "native_art_px": "48x20",
+        "upscale": "2x nearest",
+        "alpha": true,
+        "alpha_mode": "binary_0_255",
+        "anchor": "center",
+        "frames": 4,
+        "filtering": "nearest",
+        "max_colors": 16,
+        "opaque_rgb_colors": 6
+      },
+      "visual_locks": [
+        "zero-human-silhouettes",
+        "pixel-scale-2",
+        "binary-alpha-0-255",
+        "max-15-opaque-rgb",
+        "palette-visual-bible-02-plus-spectral"
+      ],
+      "source": {
+        "kind": "procedural-pixel-art",
+        "url_or_tool": "tools/build_phase_e_vfx_art.py (2x nearest, Bayer 4x4, 1px #040305 outline)",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-23",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase E combat VFX, parry telegraphs, and zero-text bunker wall stencils"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "asset_report.py PASS (6 opaque RGB / 7 RGBA incl. alpha)"
+      }
+    },
+    {
+      "id": "vfx-parry-ward-sheet",
+      "role": "Kinetic steel-cyan parry crescent ward facing RIGHT (f0..1) and converging focus-heal sigil ring (f2..3) (4 frames, 96x96 cell, 2x nearest)",
+      "path": "assets/art/ch01/vfx/parry_ward_sheet.png",
+      "status": "done",
+      "technical": {
+        "dimensions": "384x96",
+        "native_art_px": "48x48",
+        "upscale": "2x nearest",
+        "alpha": true,
+        "alpha_mode": "binary_0_255",
+        "anchor": "center",
+        "frames": 4,
+        "filtering": "nearest",
+        "max_colors": 16,
+        "opaque_rgb_colors": 6
+      },
+      "visual_locks": [
+        "zero-human-silhouettes",
+        "pixel-scale-2",
+        "binary-alpha-0-255",
+        "max-15-opaque-rgb",
+        "palette-visual-bible-02-plus-spectral"
+      ],
+      "source": {
+        "kind": "procedural-pixel-art",
+        "url_or_tool": "tools/build_phase_e_vfx_art.py (2x nearest, Bayer 4x4, 1px #040305 outline)",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-23",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase E combat VFX, parry telegraphs, and zero-text bunker wall stencils"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "asset_report.py PASS (6 opaque RGB / 7 RGBA incl. alpha)"
+      }
+    },
+    {
+      "id": "vfx-signpost-r1-move",
+      "role": "Zero-text etched bunker wall stencil for horizontal movement and step-jump ([A] [D] [W] [_], 2x nearest)",
+      "path": "assets/art/ch01/vfx/signpost_r1_move.png",
+      "status": "done",
+      "technical": {
+        "dimensions": "192x120",
+        "native_art_px": "96x60",
+        "upscale": "2x nearest",
+        "alpha": true,
+        "alpha_mode": "binary_0_255",
+        "anchor": "center",
+        "frames": 1,
+        "filtering": "nearest",
+        "max_colors": 16,
+        "opaque_rgb_colors": 8
+      },
+      "visual_locks": [
+        "zero-human-silhouettes",
+        "pixel-scale-2",
+        "binary-alpha-0-255",
+        "max-15-opaque-rgb",
+        "palette-visual-bible-02"
+      ],
+      "source": {
+        "kind": "procedural-pixel-art",
+        "url_or_tool": "tools/build_phase_e_vfx_art.py (2x nearest, Bayer 4x4, 1px #040305 outline)",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-23",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase E combat VFX, parry telegraphs, and zero-text bunker wall stencils"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "asset_report.py PASS (8 opaque RGB / 9 RGBA incl. alpha)"
+      }
+    },
+    {
+      "id": "vfx-signpost-p1-wallkick",
+      "role": "Zero-text etched bunker wall stencil for vertical wall-kick shaft rebound (2x nearest)",
+      "path": "assets/art/ch01/vfx/signpost_p1_wallkick.png",
+      "status": "done",
+      "technical": {
+        "dimensions": "192x120",
+        "native_art_px": "96x60",
+        "upscale": "2x nearest",
+        "alpha": true,
+        "alpha_mode": "binary_0_255",
+        "anchor": "center",
+        "frames": 1,
+        "filtering": "nearest",
+        "max_colors": 16,
+        "opaque_rgb_colors": 9
+      },
+      "visual_locks": [
+        "zero-human-silhouettes",
+        "pixel-scale-2",
+        "binary-alpha-0-255",
+        "max-15-opaque-rgb",
+        "palette-visual-bible-02"
+      ],
+      "source": {
+        "kind": "procedural-pixel-art",
+        "url_or_tool": "tools/build_phase_e_vfx_art.py (2x nearest, Bayer 4x4, 1px #040305 outline)",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-23",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase E combat VFX, parry telegraphs, and zero-text bunker wall stencils"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "asset_report.py PASS (9 opaque RGB / 10 RGBA incl. alpha)"
+      }
+    },
+    {
+      "id": "vfx-signpost-p2-combat",
+      "role": "Zero-text etched bunker wall stencil for polearm carapace slash and cyan 4-point parry deflection (2x nearest)",
+      "path": "assets/art/ch01/vfx/signpost_p2_combat.png",
+      "status": "done",
+      "technical": {
+        "dimensions": "192x120",
+        "native_art_px": "96x60",
+        "upscale": "2x nearest",
+        "alpha": true,
+        "alpha_mode": "binary_0_255",
+        "anchor": "center",
+        "frames": 1,
+        "filtering": "nearest",
+        "max_colors": 16,
+        "opaque_rgb_colors": 12
+      },
+      "visual_locks": [
+        "zero-human-silhouettes",
+        "pixel-scale-2",
+        "binary-alpha-0-255",
+        "max-15-opaque-rgb",
+        "palette-visual-bible-02-plus-spectral"
+      ],
+      "source": {
+        "kind": "procedural-pixel-art",
+        "url_or_tool": "tools/build_phase_e_vfx_art.py (2x nearest, Bayer 4x4, 1px #040305 outline)",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-23",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase E combat VFX, parry telegraphs, and zero-text bunker wall stencils"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "asset_report.py PASS (12 opaque RGB / 13 RGBA incl. alpha)"
+      }
+    },
+    {
+      "id": "mv-roach-vent-grate",
+      "role": "Riveted dark-oxblood iron bulkhead with notched 42px floor crawl duct opening and verdigris vent slats (2x nearest)",
+      "path": "assets/art/ch01/metroidvania/roach_vent_grate.png",
+      "status": "done",
+      "technical": {
+        "dimensions": "96x112",
+        "native_art_px": "48x56",
+        "upscale": "2x nearest",
+        "alpha": true,
+        "alpha_mode": "binary_0_255",
+        "anchor": "center",
+        "frames": 1,
+        "filtering": "nearest",
+        "max_colors": 16,
+        "opaque_rgb_colors": 15
+      },
+      "visual_locks": [
+        "zero-human-silhouettes",
+        "pixel-scale-2",
+        "binary-alpha-0-255",
+        "max-15-opaque-rgb",
+        "palette-visual-bible-02"
+      ],
+      "source": {
+        "kind": "procedural-pixel-art",
+        "url_or_tool": "tools/build_phase_f_mv_art.py (2x nearest, Bayer 4x4, 1px #040305 outline)",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-23",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase F Metroidvania props, biome hazards, and decorative trim tiles atlas"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "build_phase_f_mv_art.py PASS (15 opaque RGB / 16 RGBA incl. alpha)"
+      }
+    },
+    {
+      "id": "mv-mole-burrow-seam-sheet",
+      "role": "3-frame compacted bone-earth floor seam: intact / hairline fractured / burrowed dark hollow opening (2x nearest)",
+      "path": "assets/art/ch01/metroidvania/mole_burrow_seam_sheet.png",
+      "status": "done",
+      "technical": {
+        "dimensions": "384x64",
+        "native_art_px": "192x32",
+        "upscale": "2x nearest",
+        "alpha": true,
+        "alpha_mode": "binary_0_255",
+        "anchor": "bottom-center",
+        "frames": 3,
+        "filtering": "nearest",
+        "max_colors": 16,
+        "opaque_rgb_colors": 12
+      },
+      "visual_locks": [
+        "zero-human-silhouettes",
+        "pixel-scale-2",
+        "binary-alpha-0-255",
+        "max-15-opaque-rgb",
+        "palette-visual-bible-02"
+      ],
+      "source": {
+        "kind": "procedural-pixel-art",
+        "url_or_tool": "tools/build_phase_f_mv_art.py (2x nearest, Bayer 4x4, 1px #040305 outline)",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-23",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase F Metroidvania props, biome hazards, and decorative trim tiles atlas"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "build_phase_f_mv_art.py PASS (12 opaque RGB / 13 RGBA incl. alpha)"
+      }
+    },
+    {
+      "id": "mv-bat-sonar-ceiling-sheet",
+      "role": "3-frame hollow-masonry false ceiling: solid / #38F5FF acoustic resonance fractures / phased-open ghostly outline (2x nearest)",
+      "path": "assets/art/ch01/metroidvania/bat_sonar_ceiling_sheet.png",
+      "status": "done",
+      "technical": {
+        "dimensions": "384x64",
+        "native_art_px": "192x32",
+        "upscale": "2x nearest",
+        "alpha": true,
+        "alpha_mode": "binary_0_255",
+        "anchor": "center",
+        "frames": 3,
+        "filtering": "nearest",
+        "max_colors": 16,
+        "opaque_rgb_colors": 15
+      },
+      "visual_locks": [
+        "zero-human-silhouettes",
+        "pixel-scale-2",
+        "binary-alpha-0-255",
+        "max-15-opaque-rgb",
+        "palette-visual-bible-02-plus-spectral"
+      ],
+      "source": {
+        "kind": "procedural-pixel-art",
+        "url_or_tool": "tools/build_phase_f_mv_art.py (2x nearest, Bayer 4x4, 1px #040305 outline)",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-23",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase F Metroidvania props, biome hazards, and decorative trim tiles atlas"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "build_phase_f_mv_art.py PASS (15 opaque RGB / 16 RGBA incl. alpha)"
+      }
+    },
+    {
+      "id": "mv-updraft-vent-sheet",
+      "role": "4-frame floor bellows iron vent with rising cold verdigris/cyan air ribbons (2x nearest)",
+      "path": "assets/art/ch01/metroidvania/updraft_vent_sheet.png",
+      "status": "done",
+      "technical": {
+        "dimensions": "256x96",
+        "native_art_px": "128x48",
+        "upscale": "2x nearest",
+        "alpha": true,
+        "alpha_mode": "binary_0_255",
+        "anchor": "bottom-center",
+        "frames": 4,
+        "filtering": "nearest",
+        "max_colors": 16,
+        "opaque_rgb_colors": 14
+      },
+      "visual_locks": [
+        "zero-human-silhouettes",
+        "pixel-scale-2",
+        "binary-alpha-0-255",
+        "max-15-opaque-rgb",
+        "palette-visual-bible-02-plus-spectral"
+      ],
+      "source": {
+        "kind": "procedural-pixel-art",
+        "url_or_tool": "tools/build_phase_f_mv_art.py (2x nearest, Bayer 4x4, 1px #040305 outline)",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-23",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase F Metroidvania props, biome hazards, and decorative trim tiles atlas"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "build_phase_f_mv_art.py PASS (14 opaque RGB / 15 RGBA incl. alpha)"
+      }
+    },
+    {
+      "id": "mv-rat-scent-nest-sheet",
+      "role": "4-frame twisted wire-and-bone vermin nest with pulsing arterial/cyan spoor wisps (2x nearest)",
+      "path": "assets/art/ch01/metroidvania/rat_scent_nest_sheet.png",
+      "status": "done",
+      "technical": {
+        "dimensions": "256x64",
+        "native_art_px": "128x32",
+        "upscale": "2x nearest",
+        "alpha": true,
+        "alpha_mode": "binary_0_255",
+        "anchor": "bottom-center",
+        "frames": 4,
+        "filtering": "nearest",
+        "max_colors": 16,
+        "opaque_rgb_colors": 15
+      },
+      "visual_locks": [
+        "zero-human-silhouettes",
+        "pixel-scale-2",
+        "binary-alpha-0-255",
+        "max-15-opaque-rgb",
+        "palette-visual-bible-02-plus-spectral"
+      ],
+      "source": {
+        "kind": "procedural-pixel-art",
+        "url_or_tool": "tools/build_phase_f_mv_art.py (2x nearest, Bayer 4x4, 1px #040305 outline)",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-23",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase F Metroidvania props, biome hazards, and decorative trim tiles atlas"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "build_phase_f_mv_art.py PASS (15 opaque RGB / 16 RGBA incl. alpha)"
+      }
+    },
+    {
+      "id": "mv-crumble-bridge-sheet",
+      "role": "3-frame riveted corroded catwalk grating: intact / cracked sagging / shattered wall bracket stubs (2x nearest)",
+      "path": "assets/art/ch01/metroidvania/crumble_bridge_sheet.png",
+      "status": "done",
+      "technical": {
+        "dimensions": "384x48",
+        "native_art_px": "192x24",
+        "upscale": "2x nearest",
+        "alpha": true,
+        "alpha_mode": "binary_0_255",
+        "anchor": "center",
+        "frames": 3,
+        "filtering": "nearest",
+        "max_colors": 16,
+        "opaque_rgb_colors": 12
+      },
+      "visual_locks": [
+        "zero-human-silhouettes",
+        "pixel-scale-2",
+        "binary-alpha-0-255",
+        "max-15-opaque-rgb",
+        "palette-visual-bible-02"
+      ],
+      "source": {
+        "kind": "procedural-pixel-art",
+        "url_or_tool": "tools/build_phase_f_mv_art.py (2x nearest, Bayer 4x4, 1px #040305 outline)",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-23",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase F Metroidvania props, biome hazards, and decorative trim tiles atlas"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "build_phase_f_mv_art.py PASS (12 opaque RGB / 13 RGBA incl. alpha)"
+      }
+    },
+    {
+      "id": "mv-hidden-cache-sheet",
+      "role": "4-frame sealed specimen casket reliquary: 3 pulsing glowing-seam idle frames + frame 3 opened empty cavity (2x nearest)",
+      "path": "assets/art/ch01/metroidvania/hidden_cache_sheet.png",
+      "status": "done",
+      "technical": {
+        "dimensions": "256x64",
+        "native_art_px": "128x32",
+        "upscale": "2x nearest",
+        "alpha": true,
+        "alpha_mode": "binary_0_255",
+        "anchor": "bottom-center",
+        "frames": 4,
+        "filtering": "nearest",
+        "max_colors": 16,
+        "opaque_rgb_colors": 13
+      },
+      "visual_locks": [
+        "zero-human-silhouettes",
+        "pixel-scale-2",
+        "binary-alpha-0-255",
+        "max-15-opaque-rgb",
+        "palette-visual-bible-02-plus-spectral"
+      ],
+      "source": {
+        "kind": "procedural-pixel-art",
+        "url_or_tool": "tools/build_phase_f_mv_art.py (2x nearest, Bayer 4x4, 1px #040305 outline)",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-23",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase F Metroidvania props, biome hazards, and decorative trim tiles atlas"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "build_phase_f_mv_art.py PASS (13 opaque RGB / 14 RGBA incl. alpha)"
+      }
+    },
+    {
+      "id": "mv-hazard-undertow-jet-sheet",
+      "role": "4-frame submerged iron cistern sluice nozzle cycling murky-teal undertow current ribbons (2x nearest)",
+      "path": "assets/art/ch01/metroidvania/hazard_undertow_jet_sheet.png",
+      "status": "done",
+      "technical": {
+        "dimensions": "256x64",
+        "native_art_px": "128x32",
+        "upscale": "2x nearest",
+        "alpha": true,
+        "alpha_mode": "binary_0_255",
+        "anchor": "left-center",
+        "frames": 4,
+        "filtering": "nearest",
+        "max_colors": 16,
+        "opaque_rgb_colors": 13
+      },
+      "visual_locks": [
+        "zero-human-silhouettes",
+        "pixel-scale-2",
+        "binary-alpha-0-255",
+        "max-15-opaque-rgb",
+        "palette-visual-bible-02-plus-spectral"
+      ],
+      "source": {
+        "kind": "procedural-pixel-art",
+        "url_or_tool": "tools/build_phase_f_mv_art.py (2x nearest, Bayer 4x4, 1px #040305 outline)",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-23",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase F Metroidvania props, biome hazards, and decorative trim tiles atlas"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "build_phase_f_mv_art.py PASS (13 opaque RGB / 14 RGBA incl. alpha)"
+      }
+    },
+    {
+      "id": "mv-hazard-spore-geyser-sheet",
+      "role": "5-frame chitinous floor vent: dormant / arterial telegraph hiss / 3 erupting verdigris spore plume frames (2x nearest)",
+      "path": "assets/art/ch01/metroidvania/hazard_spore_geyser_sheet.png",
+      "status": "done",
+      "technical": {
+        "dimensions": "320x96",
+        "native_art_px": "160x48",
+        "upscale": "2x nearest",
+        "alpha": true,
+        "alpha_mode": "binary_0_255",
+        "anchor": "bottom-center",
+        "frames": 5,
+        "filtering": "nearest",
+        "max_colors": 16,
+        "opaque_rgb_colors": 14
+      },
+      "visual_locks": [
+        "zero-human-silhouettes",
+        "pixel-scale-2",
+        "binary-alpha-0-255",
+        "max-15-opaque-rgb",
+        "palette-visual-bible-02"
+      ],
+      "source": {
+        "kind": "procedural-pixel-art",
+        "url_or_tool": "tools/build_phase_f_mv_art.py (2x nearest, Bayer 4x4, 1px #040305 outline)",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-23",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase F Metroidvania props, biome hazards, and decorative trim tiles atlas"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "build_phase_f_mv_art.py PASS (14 opaque RGB / 15 RGBA incl. alpha)"
+      }
+    },
+    {
+      "id": "mv-hazard-ice-shelf-sheet",
+      "role": "3-frame jagged translucent-slate frost shelf: intact / fractured rime / shattered icicle stubs (2x nearest)",
+      "path": "assets/art/ch01/metroidvania/hazard_ice_shelf_sheet.png",
+      "status": "done",
+      "technical": {
+        "dimensions": "384x48",
+        "native_art_px": "192x24",
+        "upscale": "2x nearest",
+        "alpha": true,
+        "alpha_mode": "binary_0_255",
+        "anchor": "center",
+        "frames": 3,
+        "filtering": "nearest",
+        "max_colors": 16,
+        "opaque_rgb_colors": 8
+      },
+      "visual_locks": [
+        "zero-human-silhouettes",
+        "pixel-scale-2",
+        "binary-alpha-0-255",
+        "max-15-opaque-rgb",
+        "palette-visual-bible-02-plus-spectral"
+      ],
+      "source": {
+        "kind": "procedural-pixel-art",
+        "url_or_tool": "tools/build_phase_f_mv_art.py (2x nearest, Bayer 4x4, 1px #040305 outline)",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-23",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase F Metroidvania props, biome hazards, and decorative trim tiles atlas"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "build_phase_f_mv_art.py PASS (8 opaque RGB / 9 RGBA incl. alpha)"
+      }
+    },
+    {
+      "id": "mv-hazard-eclipse-ward-sheet",
+      "role": "4-frame obsidian-iron non-human monolith lantern pulsing arterial #A63434 eclipse glare (2x nearest)",
+      "path": "assets/art/ch01/metroidvania/hazard_eclipse_ward_sheet.png",
+      "status": "done",
+      "technical": {
+        "dimensions": "256x96",
+        "native_art_px": "128x48",
+        "upscale": "2x nearest",
+        "alpha": true,
+        "alpha_mode": "binary_0_255",
+        "anchor": "bottom-center",
+        "frames": 4,
+        "filtering": "nearest",
+        "max_colors": 16,
+        "opaque_rgb_colors": 9
+      },
+      "visual_locks": [
+        "zero-human-silhouettes",
+        "pixel-scale-2",
+        "binary-alpha-0-255",
+        "max-15-opaque-rgb",
+        "palette-visual-bible-02"
+      ],
+      "source": {
+        "kind": "procedural-pixel-art",
+        "url_or_tool": "tools/build_phase_f_mv_art.py (2x nearest, Bayer 4x4, 1px #040305 outline)",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-23",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase F Metroidvania props, biome hazards, and decorative trim tiles atlas"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "build_phase_f_mv_art.py PASS (9 opaque RGB / 10 RGBA incl. alpha)"
+      }
+    },
+    {
+      "id": "mv-trim-tiles-atlas",
+      "role": "8x4 decorative architectural trim tile atlas (32x32 tiles) for Godot TileMapLayer surface types (2x nearest)",
+      "path": "assets/art/ch01/metroidvania/mv_trim_tiles_atlas.png",
+      "status": "done",
+      "technical": {
+        "dimensions": "256x128",
+        "native_art_px": "128x64",
+        "upscale": "2x nearest",
+        "alpha": true,
+        "alpha_mode": "binary_0_255",
+        "anchor": "top-left",
+        "frames": 32,
+        "filtering": "nearest",
+        "max_colors": 16,
+        "opaque_rgb_colors": 15
+      },
+      "visual_locks": [
+        "zero-human-silhouettes",
+        "pixel-scale-2",
+        "binary-alpha-0-255",
+        "max-15-opaque-rgb",
+        "palette-visual-bible-02"
+      ],
+      "source": {
+        "kind": "procedural-pixel-art",
+        "url_or_tool": "tools/build_phase_f_mv_art.py (2x nearest, Bayer 4x4, 1px #040305 outline)",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-23",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase F Metroidvania props, biome hazards, and decorative trim tiles atlas"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "build_phase_f_mv_art.py PASS (15 opaque RGB / 16 RGBA incl. alpha)"
+      }
+    },
+    {
+      "id": "mural-ending-specimen-plate",
+      "role": "Ending II (the_new_specimen) reveal plate in P13: view from inside R12 bars toward 7 observation slits with broken avian wing and cracked twin-lantern",
+      "path": "assets/art/ch01/murals/ending_specimen_plate.png",
+      "status": "done",
+      "technical": {
+        "dimensions": "1280x720",
+        "native_art_px": "320x180",
+        "upscale": "4x nearest",
+        "alpha": false,
+        "anchor": "full-rect",
+        "frames": 1,
+        "filtering": "nearest",
+        "max_colors": 16
+      },
+      "visual_locks": [
+        "palette-oxblood-fog-16",
+        "zero-human-silhouettes",
+        "pixel-scale-4",
+        "oxblood-wall-base",
+        "void-shadow-50pct-plus",
+        "restrained-gore"
+      ],
+      "source": {
+        "kind": "procedural-pixel-art",
+        "url_or_tool": "tools/build_phase_h_ending_art.py",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-23",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase H Ending II plate"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "phase-h-pipeline"
+      }
+    },
+    {
+      "id": "mural-ending-witness-plate",
+      "role": "Ending III (witness_of_the_cage) reveal plate in P13: cutaway of stacked subterranean oxblood floors under a painted false-horizon dome with extinguished twin-lantern",
+      "path": "assets/art/ch01/murals/ending_witness_plate.png",
+      "status": "done",
+      "technical": {
+        "dimensions": "1280x720",
+        "native_art_px": "320x180",
+        "upscale": "4x nearest",
+        "alpha": false,
+        "anchor": "full-rect",
+        "frames": 1,
+        "filtering": "nearest",
+        "max_colors": 16
+      },
+      "visual_locks": [
+        "palette-oxblood-fog-16",
+        "zero-human-silhouettes",
+        "pixel-scale-4",
+        "oxblood-wall-base",
+        "void-shadow-50pct-plus",
+        "restrained-gore"
+      ],
+      "source": {
+        "kind": "procedural-pixel-art",
+        "url_or_tool": "tools/build_phase_h_ending_art.py",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-23",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase H Ending III plate"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "phase-h-pipeline"
+      }
+    },
+    {
+      "id": "decal-bunker-memory-seepage",
+      "role": "Reactive clinical masonry seepage hairlines and tally grooves decal driven by bunker_memory_wall.gdshader (zero flora, zero human silhouettes)",
+      "path": "assets/art/ch01/murals/bunker_memory_seepage.png",
+      "status": "done",
+      "technical": {
+        "dimensions": "256x256",
+        "native_art_px": "128x128",
+        "upscale": "2x nearest",
+        "alpha": true,
+        "anchor": "center",
+        "frames": 1,
+        "filtering": "nearest",
+        "max_colors": 16
+      },
+      "visual_locks": [
+        "palette-oxblood-fog-16",
+        "zero-human-silhouettes",
+        "zero-flora",
+        "pixel-scale-2",
+        "binary-alpha"
+      ],
+      "source": {
+        "kind": "procedural-pixel-art",
+        "url_or_tool": "tools/build_phase_h_ending_art.py",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-23",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase H reactive bunker seepage decal"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "phase-h-pipeline"
+      }
+    },
+    {
+      "id": "mural-title-ossuary-plate",
+      "role": "Asymmetric title screen backdrop plate: left abyssal shaft negative space and right soaring oxblood gallery with 7 observation slits and abandoned twin-lantern",
+      "path": "assets/art/ch01/murals/title_ossuary_plate.png",
+      "status": "done",
+      "technical": {
+        "dimensions": "1280x720",
+        "native_art_px": "320x180",
+        "upscale": "4x nearest",
+        "alpha": false,
+        "anchor": "full-rect",
+        "frames": 1,
+        "filtering": "nearest",
+        "max_colors": 17
+      },
+      "visual_locks": [
+        "palette-oxblood-fog-16",
+        "zero-human-silhouettes",
+        "pixel-scale-4",
+        "oxblood-wall-base",
+        "void-shadow-60pct-plus",
+        "restrained-gore"
+      ],
+      "source": {
+        "kind": "procedural-pixel-art",
+        "url_or_tool": "tools/build_phase_i_ui_art.py",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-23",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Phase I title ossuary pixel plate"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "phase-i-pipeline"
+      }
+    },
+    {
+      "id": "ui-app-icon-husk",
+      "role": "Retail application icon: ossuary iron containment grate with twin cyan lantern filaments (zero human silhouette)",
+      "path": "assets/art/ch01/icon_husk.png",
+      "status": "approved",
+      "technical": {
+        "dimensions": "256x256",
+        "cell": "256x256",
+        "alpha": true,
+        "anchor": "center",
+        "frames": 1,
+        "fps": 0,
+        "filtering": "nearest",
+        "max_colors": 16
+      },
+      "visual_locks": [
+        "palette-oxblood-fog-16",
+        "zero-human-silhouettes"
+      ],
+      "source": {
+        "kind": "authored-pixel",
+        "url_or_tool": "tools/build_weeping_watcher_art.py",
+        "creator": "the-lost-husk pipeline",
+        "created_at": "2026-12-23",
+        "license": "project-original",
+        "attribution": "",
+        "prompt_or_source_record": "Final Retail Audit"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": true,
+        "technical_checks_passed": true,
+        "approved_by": "final-production-audit"
+      }
+    }
+  ],
+  "movement_plan": {
+    "wall_jump_wa_fix": {
+      "wall_stick_grace_s": 0.1,
+      "wall_coyote_s": 0.12,
+      "jump_buffer_s": 0.1,
+      "kick_lock_s": 0.09
+    },
+    "silksong_transitions": {
+      "strips": [
+        "run_start",
+        "run_stop",
+        "turn",
+        "land"
+      ],
+      "cell": "80x80",
+      "filtering": "nearest",
+      "secondary_motion": "damped lantern swing"
+    }
+  },
+  "audio_plan": {
+    "tool": "/home/dharmishthantal/.local/bin/earshot",
+    "target_loudness_lufs": -24.0,
+    "true_peak_max_dbtp": -1.0,
+    "corridor_room_tone_floor_db": -20.0,
+    "cloak_whooshes": {
+      "jump_swish": "earshot whoosh bank (non-tonal weighted cloth-and-air velocity sweep)",
+      "wall_kick_swish": "shorter tighter cloth snap variant",
+      "turn_whip": "subtle low-gain pivot cloth flick"
+    },
+    "footsteps": {
+      "mix_bed_db": [
+        -24.0,
+        -21.0
+      ],
+      "trigger": "actual walk/run animation contact frames",
+      "surfaces": {
+        "stone": {
+          "rooms": [
+            "R1",
+            "P1",
+            "P2",
+            "P3",
+            "P4"
+          ],
+          "takes": 4
+        },
+        "tile": {
+          "rooms": [
+            "R_SCI",
+            "P10",
+            "P11",
+            "R12"
+          ],
+          "takes": 4
+        },
+        "metal_grate": {
+          "rooms": [
+            "P5",
+            "P9"
+          ],
+          "takes": 4
+        },
+        "wet_sludge": {
+          "rooms": [
+            "R8",
+            "PoisonZone"
+          ],
+          "takes": 4
+        },
+        "organic_rot": {
+          "rooms": [
+            "P14",
+            "R15",
+            "mutated_backtracks"
+          ],
+          "takes": 4
+        }
+      }
+    },
+    "boss_shoebill": {
+      "bill_clack_telegraph": "staccato woody/hollow percussion clatter",
+      "wing_snap_transition": "layered bone crack + damp heavy plummet",
+      "ambient_pre_cue": "distant muffled clacks audible in P9"
+    }
+  },
+  "total_assets": 97
+}

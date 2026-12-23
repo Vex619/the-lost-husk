@@ -1,0 +1,355 @@
+{
+  "metal_steps": {
+    "slug": "metal-footsteps-on-concrete",
+    "title": "Metal footsteps on concrete",
+    "author": "Thimras",
+    "landing_url": "https://opengameart.org/content/metal-footsteps-on-concrete",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "OpenGameArt.org",
+    "downloaded_urls": [
+      "https://opengameart.org/sites/default/files/metal_steps_48k24b.7z"
+    ]
+  },
+  "diff_steps": {
+    "slug": "different-steps-on-wood-stone-leaves-gravel-and-mud",
+    "title": "Different steps on wood, stone, leaves, gravel and mud",
+    "author": "TinyWorlds",
+    "landing_url": "https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "OpenGameArt.org",
+    "downloaded_urls": [
+      "https://opengameart.org/sites/default/files/%5Bkdd%5DDifferentSteps_0.zip"
+    ]
+  },
+  "water_slime": {
+    "slug": "40-cc0-water-splash-slime-sfx",
+    "title": "40 CC0 water / splash / slime SFX",
+    "author": "rubberduck",
+    "landing_url": "https://opengameart.org/content/40-cc0-water-splash-slime-sfx",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "OpenGameArt.org",
+    "downloaded_urls": [
+      "https://opengameart.org/sites/default/files/water-splash-slime-sfx.zip"
+    ]
+  },
+  "swishes": {
+    "slug": "swishes-sound-pack",
+    "title": "Swishes Sound Pack",
+    "author": "artisticdude",
+    "landing_url": "https://opengameart.org/content/swishes-sound-pack",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "OpenGameArt.org",
+    "downloaded_urls": [
+      "https://opengameart.org/sites/default/files/swishes.zip"
+    ]
+  },
+  "air_whoosh": {
+    "slug": "air-whoosh",
+    "title": "Air whoosh",
+    "author": "pyranostudios",
+    "landing_url": "https://opengameart.org/content/air-whoosh",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "OpenGameArt.org",
+    "downloaded_urls": [
+      "https://opengameart.org/sites/default/files/whoosh2_0.wav"
+    ]
+  },
+  "wind_whoosh": {
+    "slug": "wind-whoosh-loop",
+    "title": "wind whoosh loop",
+    "author": "SketchMan3",
+    "landing_url": "https://opengameart.org/content/wind-whoosh-loop",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "OpenGameArt.org",
+    "downloaded_urls": [
+      "https://opengameart.org/sites/default/files/wind%20woosh%20loop.ogg"
+    ]
+  },
+  "break_fall": {
+    "slug": "75-cc0-breaking-falling-hit-sfx",
+    "title": "75 CC0 breaking / falling / hit sfx",
+    "author": "rubberduck",
+    "landing_url": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "OpenGameArt.org",
+    "downloaded_urls": [
+      "https://opengameart.org/sites/default/files/sfx_breaking_and_falling.zip"
+    ]
+  },
+  "rpg_kenney": {
+    "slug": "50-rpg-sound-effects",
+    "title": "50 RPG sound effects",
+    "author": "Kenney",
+    "landing_url": "https://opengameart.org/content/50-rpg-sound-effects",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "OpenGameArt.org",
+    "downloaded_urls": [
+      "https://opengameart.org/sites/default/files/RPGsounds_Kenney.zip"
+    ]
+  },
+  "sword_starninjas": {
+    "slug": "20-sword-sound-effects-attacks-and-clashes",
+    "title": "20 Sword Sound Effects (Attacks and Clashes)",
+    "author": "StarNinjas",
+    "landing_url": "https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "OpenGameArt.org",
+    "downloaded_urls": [
+      "https://opengameart.org/sites/default/files/sword_-_starninjas_1.zip",
+      "https://opengameart.org/sites/default/files/sword_clash_-_starninjas_0.zip"
+    ]
+  },
+  "metal_impact": {
+    "slug": "metal-impact-sounds",
+    "title": "Metal Impact Sounds",
+    "author": "BMacZero",
+    "landing_url": "https://opengameart.org/content/metal-impact-sounds",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "OpenGameArt.org",
+    "downloaded_urls": [
+      "https://opengameart.org/sites/default/files/bing1.wav",
+      "https://opengameart.org/sites/default/files/bong1.wav",
+      "https://opengameart.org/sites/default/files/clink1_0.wav"
+    ]
+  },
+  "drip_loop": {
+    "slug": "dripping-water-loop",
+    "title": "Dripping water loop",
+    "author": "Independent.nu (Submitted by qubodup )",
+    "landing_url": "https://opengameart.org/content/dripping-water-loop",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "OpenGameArt.org",
+    "downloaded_urls": [
+      "https://opengameart.org/sites/default/files/atmosbasement.mp3_.flac"
+    ]
+  },
+  "sonar_ping": {
+    "slug": "sonar-ping",
+    "title": "Sonar Ping",
+    "author": "Spiceman",
+    "landing_url": "https://opengameart.org/content/sonar-ping",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "OpenGameArt.org",
+    "downloaded_urls": [
+      "https://opengameart.org/sites/default/files/sonar_ping_0.mp3"
+    ]
+  },
+  "cave_in": {
+    "slug": "cave-in",
+    "title": "Cave In",
+    "author": "StarNinjas",
+    "landing_url": "https://opengameart.org/content/cave-in",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "OpenGameArt.org",
+    "downloaded_urls": [
+      "https://opengameart.org/sites/default/files/cave_in_-_starninjas_0.ogg"
+    ]
+  },
+  "rock_break": {
+    "slug": "breaking-rock",
+    "title": "Breaking Rock",
+    "author": "themightyglider",
+    "landing_url": "https://opengameart.org/content/breaking-rock",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "OpenGameArt.org",
+    "downloaded_urls": [
+      "https://opengameart.org/sites/default/files/rock_break_0.ogg"
+    ]
+  },
+  "ice_shatter": {
+    "slug": "ice-breakingshattering",
+    "title": "Ice breaking/shattering",
+    "author": "IgnasD",
+    "landing_url": "https://opengameart.org/content/ice-breakingshattering",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "OpenGameArt.org",
+    "downloaded_urls": [
+      "https://opengameart.org/sites/default/files/IceShatters_0.zip"
+    ]
+  },
+  "snow_dry": {
+    "slug": "4-dry-snow-steps",
+    "title": "4 dry snow steps",
+    "author": "qubodup",
+    "landing_url": "https://opengameart.org/content/4-dry-snow-steps",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "OpenGameArt.org",
+    "downloaded_urls": [
+      "https://opengameart.org/sites/default/files/qubodup-snow_steps_dry_0.7z"
+    ]
+  },
+  "steam_hiss": {
+    "slug": "steam-release-sounds",
+    "title": "Steam release sounds",
+    "author": "bart",
+    "landing_url": "https://opengameart.org/content/steam-release-sounds",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "OpenGameArt.org",
+    "downloaded_urls": [
+      "https://opengameart.org/sites/default/files/steam_hisses.zip"
+    ]
+  },
+  "rip_meat": {
+    "slug": "ripping-into-meat",
+    "title": "Ripping Into Meat",
+    "author": "Eldritch Grim",
+    "landing_url": "https://opengameart.org/content/ripping-into-meat",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "OpenGameArt.org",
+    "downloaded_urls": [
+      "https://opengameart.org/sites/default/files/rippingintomeat_0.mp3"
+    ]
+  },
+  "squish": {
+    "slug": "squish-sounds-effects",
+    "title": "Squish Sounds Effects",
+    "author": "EZduzziteh",
+    "landing_url": "https://opengameart.org/content/squish-sounds-effects",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "OpenGameArt.org",
+    "downloaded_urls": [
+      "https://opengameart.org/sites/default/files/squish_01_0.mp3",
+      "https://opengameart.org/sites/default/files/squish_02.mp3",
+      "https://opengameart.org/sites/default/files/squish_03.mp3"
+    ]
+  },
+  "heartbeat": {
+    "slug": "heartbeat-sounds",
+    "title": "Heartbeat sounds",
+    "author": "bart",
+    "landing_url": "https://opengameart.org/content/heartbeat-sounds",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "OpenGameArt.org",
+    "downloaded_urls": [
+      "https://opengameart.org/sites/default/files/heartbeat_slow_0.wav"
+    ]
+  },
+  "dungeon_amb": {
+    "slug": "loopable-dungeon-ambience",
+    "title": "Loopable Dungeon Ambience",
+    "author": "JaggedStone",
+    "landing_url": "https://opengameart.org/content/loopable-dungeon-ambience",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "OpenGameArt.org",
+    "downloaded_urls": [
+      "https://opengameart.org/sites/default/files/dungeon_ambient_1_0.ogg"
+    ]
+  },
+  "ambient_horror": {
+    "slug": "ambient-horror",
+    "title": "Ambient horror",
+    "author": "techiew",
+    "landing_url": "https://opengameart.org/content/ambient-horror",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "OpenGameArt.org",
+    "downloaded_urls": [
+      "https://opengameart.org/sites/default/files/ambient_horror.wav"
+    ]
+  },
+  "river_waves": {
+    "slug": "sea-and-river-wave-sounds",
+    "title": "Sea and river wave sounds",
+    "author": "RandomMind",
+    "landing_url": "https://opengameart.org/content/sea-and-river-wave-sounds",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "OpenGameArt.org",
+    "downloaded_urls": [
+      "https://opengameart.org/sites/default/files/VistulaShort_0.mp3"
+    ]
+  },
+  "creepy_forest": {
+    "slug": "creepy-forest-f",
+    "title": "Creepy Forest (F)",
+    "author": "Augmentality (Brandon Morris) (Submitted by HaelDB )",
+    "landing_url": "https://opengameart.org/content/creepy-forest-f",
+    "license": "OGA-BY 3.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "OpenGameArt.org",
+    "downloaded_urls": [
+      "https://opengameart.org/sites/default/files/forest.ogg"
+    ]
+  },
+  "cold_wind": {
+    "slug": "a-cold-wind",
+    "title": "A Cold Wind",
+    "author": "Umplix",
+    "landing_url": "https://opengameart.org/content/a-cold-wind",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "OpenGameArt.org",
+    "downloaded_urls": [
+      "https://opengameart.org/sites/default/files/a_cold_wind.wav"
+    ]
+  },
+  "winter_wind": {
+    "slug": "winter-wind",
+    "title": "Winter Wind",
+    "author": "wipics",
+    "landing_url": "https://opengameart.org/content/winter-wind",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "OpenGameArt.org",
+    "downloaded_urls": [
+      "https://opengameart.org/sites/default/files/winter-wind_0.mp3"
+    ]
+  },
+  "drone_fx": {
+    "slug": "droning-sound-effects",
+    "title": "Droning Sound Effects",
+    "author": "bretbernhoft",
+    "landing_url": "https://opengameart.org/content/droning-sound-effects",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "OpenGameArt.org",
+    "downloaded_urls": [
+      "https://opengameart.org/sites/default/files/drone53.wav"
+    ]
+  },
+  "sfx_100_v2": {
+    "slug": "100-cc0-sfx-2",
+    "title": "100 CC0 SFX #2",
+    "author": "rubberduck",
+    "landing_url": "https://opengameart.org/content/100-cc0-sfx-2",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "OpenGameArt.org",
+    "downloaded_urls": [
+      "https://opengameart.org/sites/default/files/sfx_100_v2.zip"
+    ]
+  },
+  "sfx_100_v1": {
+    "slug": "100-cc0-sfx",
+    "title": "100 CC0 SFX",
+    "author": "rubberduck",
+    "landing_url": "https://opengameart.org/content/100-cc0-sfx",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "OpenGameArt.org",
+    "downloaded_urls": [
+      "https://opengameart.org/sites/default/files/100-CC0-SFX_0.zip"
+    ]
+  }
+}

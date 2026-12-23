@@ -1,0 +1,117 @@
+{
+  "verified": {
+    "https://opengameart.org/content/100-cc0-sfx-2": {
+      "url": "https://opengameart.org/content/100-cc0-sfx-2",
+      "title": "100 CC0 SFX #2",
+      "author": "geekygnome",
+      "licenses": [],
+      "files": [
+        "https://opengameart.org/sites/default/files/sfx_100_v2.zip"
+      ]
+    },
+    "https://opengameart.org/content/50-rpg-sound-effects": {
+      "url": "https://opengameart.org/content/50-rpg-sound-effects",
+      "title": "50 RPG sound effects",
+      "author": "LunaVR",
+      "licenses": [],
+      "files": [
+        "https://opengameart.org/sites/default/files/RPGsounds_Kenney.zip"
+      ]
+    },
+    "https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud": {
+      "url": "https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud",
+      "title": "Different steps on wood, stone, leaves, gravel and mud",
+      "author": "qubodup",
+      "licenses": [],
+      "files": [
+        "https://opengameart.org/sites/default/files/%5Bkdd%5DDifferentSteps_0.zip"
+      ]
+    },
+    "https://opengameart.org/content/metal-footsteps-on-concrete": {
+      "url": "https://opengameart.org/content/metal-footsteps-on-concrete",
+      "title": "Metal footsteps on concrete",
+      "author": "?",
+      "licenses": [],
+      "files": [
+        "https://opengameart.org/sites/default/files/metal_steps_48k24b.7z"
+      ]
+    }
+  },
+  "searches": {
+    "metal_footstep": [],
+    "water drip cave": [
+      [
+        "Dripping water loop",
+        "https://opengameart.org/content/dripping-water-loop"
+      ]
+    ],
+    "ice snow crack": [
+      [
+        "4 dry snow steps",
+        "https://opengameart.org/content/4-dry-snow-steps"
+      ],
+      [
+        "9 wet snow steps",
+        "https://opengameart.org/content/9-wet-snow-steps"
+      ]
+    ],
+    "steam hiss": [
+      [
+        "Steam release sounds",
+        "https://opengameart.org/content/steam-release-sounds"
+      ]
+    ],
+    "squelch gore flesh": [],
+    "whoosh wind cloth": [],
+    "rock crumble": [],
+    "heartbeat": [
+      [
+        "Heartbeat sounds",
+        "https://opengameart.org/content/heartbeat-sounds"
+      ],
+      [
+        "Heartbeat (single sound)",
+        "https://opengameart.org/content/heartbeat-single-sound"
+      ],
+      [
+        "NHFEA: Sound",
+        "https://opengameart.org/content/nhfea-sound"
+      ]
+    ],
+    "bell gong": [
+      [
+        "100 CC0 SFX",
+        "https://opengameart.org/content/100-cc0-sfx"
+      ]
+    ],
+    "cave water ambience": [
+      [
+        "The Seeing Pool",
+        "https://opengameart.org/content/the-seeing-pool"
+      ]
+    ],
+    "forest wind": [
+      [
+        "Creepy Forest (F)",
+        "https://opengameart.org/content/creepy-forest-f"
+      ]
+    ],
+    "dark horror drone": [
+      [
+        "When the Shadows Gather",
+        "https://opengameart.org/content/when-the-shadows-gather"
+      ],
+      [
+        "Fuhuiyolo",
+        "https://opengameart.org/content/fuhuiyolo"
+      ]
+    ],
+    "cold wind ice": [],
+    "tension pulse dark": [
+      [
+        "Dark Sci-Fi Audio Pack",
+        "https://opengameart.org/content/dark-sci-fi-audio-pack"
+      ]
+    ]
+  }
+}

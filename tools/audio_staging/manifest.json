@@ -1,0 +1,1048 @@
+{
+  "schema": "phase_g_real_audio_v1",
+  "total_outputs": 55,
+  "upgraded_wavs": 40,
+  "new_wavs": 15,
+  "new_loops": 5,
+  "new_sfx": 10,
+  "freesound_recordings": 8,
+  "oga_packs_used": 28,
+  "license_summary": {
+    "cc0_sources": 32,
+    "cc_by_sources": 4
+  },
+  "protected_unchanged": [
+    "assets/audio/ch01/psycho/uncomfortable_beep_pulse.wav",
+    "assets/audio/ch01/ambience/civic_skull_drone.wav",
+    "assets/audio/ch01/ambience/industrial_thought_loop.wav"
+  ],
+  "records": [
+    {
+      "target": "foley/step_stone_01.wav",
+      "kind": "sfx_upgrade",
+      "pack": "freesound:e91fee6d-fb88-4f1a-8c25-5fddb8ea2343",
+      "source_file": "Footsteps Stone (1).wav",
+      "transform": "trim -48dB, HP35, peak -2.5dBTP",
+      "stats": {
+        "dur_s": 0.348,
+        "sample_peak_db": -2.56,
+        "true_peak_dbtp": -2.5,
+        "rms_db": -23.65,
+        "lufs": -70.0,
+        "dc": 1.5e-05,
+        "phase_corr": 1.0,
+        "mono_loss_db": 0.0,
+        "dual_mono_fix": false
+      }
+    },
+    {
+      "target": "foley/step_stone_02.wav",
+      "kind": "sfx_upgrade",
+      "pack": "freesound:fb940a93-dec7-46ea-9fef-e76c7b9901bc",
+      "source_file": "Footsteps Stone (6).wav",
+      "transform": "trim -48dB, HP35, peak -2.5dBTP",
+      "stats": {
+        "dur_s": 0.421,
+        "sample_peak_db": -2.77,
+        "true_peak_dbtp": -2.5,
+        "rms_db": -27.81,
+        "lufs": -24.6,
+        "dc": 1.5e-05,
+        "phase_corr": 1.0,
+        "mono_loss_db": 0.0,
+        "dual_mono_fix": false
+      }
+    },
+    {
+      "target": "foley/step_stone_03.wav",
+      "kind": "sfx_upgrade",
+      "pack": "freesound:6725a0fe-adc1-475b-8f9f-05a1781c7169",
+      "source_file": "Footsteps Stone (11).wav",
+      "transform": "trim -48dB, HP35, peak -2.5dBTP",
+      "stats": {
+        "dur_s": 0.211,
+        "sample_peak_db": -2.53,
+        "true_peak_dbtp": -2.5,
+        "rms_db": -20.95,
+        "lufs": -70.0,
+        "dc": 1.5e-05,
+        "phase_corr": 1.0,
+        "mono_loss_db": 0.0,
+        "dual_mono_fix": false
+      }
+    },
+    {
+      "target": "foley/step_stone_04.wav",
+      "kind": "sfx_upgrade",
+      "pack": "freesound:d9cca11d-6a54-4eca-82d3-e54dd535aadd",
+      "source_file": "Footsteps Stone (8).wav",
+      "transform": "trim -48dB, HP35, peak -2.5dBTP",
+      "stats": {
+        "dur_s": 0.221,
+        "sample_peak_db": -3.32,
+        "true_peak_dbtp": -2.5,
+        "rms_db": -27.27,
+        "lufs": -70.0,
+        "dc": 1.5e-05,
+        "phase_corr": 1.0,
+        "mono_loss_db": 0.0,
+        "dual_mono_fix": false
+      }
+    },
+    {
+      "target": "foley/step_tile_01.wav",
+      "kind": "sfx_upgrade",
+      "pack": "freesound:b45dead0-b4af-4ee5-abe7-169e52b57d1d",
+      "source_file": "Footsteps-Tile-14.wav",
+      "transform": "trim -48dB, HP35, peak -2.5dBTP",
+      "stats": {
+        "dur_s": 0.206,
+        "sample_peak_db": -2.51,
+        "true_peak_dbtp": -2.5,
+        "rms_db": -23.33,
+        "lufs": -70.0,
+        "dc": 1.5e-05,
+        "phase_corr": 1.0,
+        "mono_loss_db": 0.0,
+        "dual_mono_fix": false
+      }
+    },
+    {
+      "target": "foley/step_tile_02.wav",
+      "kind": "sfx_upgrade",
+      "pack": "freesound:3838a738-631c-42ae-bd45-9896573d441c",
+      "source_file": "Footsteps-Tile-09.wav",
+      "transform": "trim -48dB, HP35, peak -2.5dBTP",
+      "stats": {
+        "dur_s": 0.263,
+        "sample_peak_db": -2.53,
+        "true_peak_dbtp": -2.5,
+        "rms_db": -22.8,
+        "lufs": -70.0,
+        "dc": 1.5e-05,
+        "phase_corr": 1.0,
+        "mono_loss_db": 0.0,
+        "dual_mono_fix": false
+      }
+    },
+    {
+      "target": "foley/step_tile_03.wav",
+      "kind": "sfx_upgrade",
+      "pack": "freesound:b6dc7cab-3e40-4843-935a-6757dd7b2a2b",
+      "source_file": "Footsteps-Tile-13.wav",
+      "transform": "trim -48dB, HP35, peak -2.5dBTP",
+      "stats": {
+        "dur_s": 0.331,
+        "sample_peak_db": -2.53,
+        "true_peak_dbtp": -2.5,
+        "rms_db": -23.86,
+        "lufs": -70.0,
+        "dc": 1.5e-05,
+        "phase_corr": 1.0,
+        "mono_loss_db": 0.0,
+        "dual_mono_fix": false
+      }
+    },
+    {
+      "target": "foley/step_tile_04.wav",
+      "kind": "sfx_upgrade",
+      "pack": "freesound:e4b79133-973e-4f70-9e8f-ce6260929d0f",
+      "source_file": "Footsteps-Tile-Stomp-01.wav",
+      "transform": "trim -48dB, HP35, peak -2.5dBTP",
+      "stats": {
+        "dur_s": 0.239,
+        "sample_peak_db": -2.87,
+        "true_peak_dbtp": -2.5,
+        "rms_db": -22.67,
+        "lufs": -70.0,
+        "dc": 1.5e-05,
+        "phase_corr": 1.0,
+        "mono_loss_db": 0.0,
+        "dual_mono_fix": false
+      }
+    },
+    {
+      "target": "foley/step_metal_01.wav",
+      "kind": "sfx_upgrade",
+      "pack": "metal_steps",
+      "source_file": "metal_steps_25.wav",
+      "transform": "HP35, asetrate=44100*0.95,aresample=44100,aecho=0.8:0.45:22:0.18, peak -2.5dBTP",
+      "stats": {
+        "dur_s": 0.29,
+        "sample_peak_db": -2.46,
+        "true_peak_dbtp": -2.5,
+        "rms_db": -29.05,
+        "lufs": -70.0,
+        "dc": 1.4e-05,
+        "phase_corr": 1.0,
+        "mono_loss_db": 0.0,
+        "dual_mono_fix": false
+      }
+    },
+    {
+      "target": "foley/step_metal_02.wav",
+      "kind": "sfx_upgrade",
+      "pack": "metal_steps",
+      "source_file": "metal_steps_24.wav",
+      "transform": "HP35, asetrate=44100*0.92,aresample=44100,aecho=0.8:0.45:26:0.20, peak -2.5dBTP",
+      "stats": {
+        "dur_s": 0.269,
+        "sample_peak_db": -2.49,
+        "true_peak_dbtp": -2.5,
+        "rms_db": -27.35,
+        "lufs": -70.0,
+        "dc": 1.4e-05,
+        "phase_corr": 1.0,
+        "mono_loss_db": 0.0,
+        "dual_mono_fix": false
+      }
+    },
+    {
+      "target": "foley/step_metal_03.wav",
+      "kind": "sfx_upgrade",
+      "pack": "metal_steps",
+      "source_file": "metal_steps_09.wav",
+      "transform": "HP35, asetrate=44100*0.90,aresample=44100,aecho=0.8:0.45:28:0.22, peak -2.5dBTP",
+      "stats": {
+        "dur_s": 0.27,
+        "sample_peak_db": -2.49,
+        "true_peak_dbtp": -2.5,
+        "rms_db": -27.64,
+        "lufs": -70.0,
+        "dc": 1.6e-05,
+        "phase_corr": 1.0,
+        "mono_loss_db": 0.0,
+        "dual_mono_fix": false
+      }
+    },
+    {
+      "target": "foley/step_metal_04.wav",
+      "kind": "sfx_upgrade",
+      "pack": "metal_steps",
+      "source_file": "metal_steps_11.wav",
+      "transform": "HP35, asetrate=44100*0.88,aresample=44100,aecho=0.8:0.45:30:0.22, peak -2.5dBTP",
+      "stats": {
+        "dur_s": 0.258,
+        "sample_peak_db": -2.54,
+        "true_peak_dbtp": -2.5,
+        "rms_db": -28.54,
+        "lufs": -70.0,
+        "dc": 1.6e-05,
+        "phase_corr": 1.0,
+        "mono_loss_db": 0.0,
+        "dual_mono_fix": false
+      }
+    },
+    {
+      "target": "foley/step_wet_01.wav",
+      "kind": "sfx_upgrade",
+      "pack": "sfx_100_v2",
+      "source_file": "sfx100v2_footstep_wet_01.ogg",
+      "transform": "HP35, natural, peak -2.5dBTP",
+      "stats": {
+        "dur_s": 0.245,
+        "sample_peak_db": -3.2,
+        "true_peak_dbtp": -2.5,
+        "rms_db": -23.76,
+        "lufs": -70.0,
+        "dc": 1.5e-05,
+        "phase_corr": 1.0,
+        "mono_loss_db": 0.0,
+        "dual_mono_fix": false
+      }
+    },
+    {
+      "target": "foley/step_wet_02.wav",
+      "kind": "sfx_upgrade",
+      "pack": "sfx_100_v2",
+      "source_file": "sfx100v2_footstep_wet_02.ogg",
+      "transform": "HP35, natural, peak -2.5dBTP",
+      "stats": {
+        "dur_s": 0.356,
+        "sample_peak_db": -2.55,
+        "true_peak_dbtp": -2.5,
+        "rms_db": -22.29,
+        "lufs": -70.0,
+        "dc": 1.6e-05,
+        "phase_corr": 1.0,
+        "mono_loss_db": 0.0,
+        "dual_mono_fix": false
+      }
+    },
+    {
+      "target": "foley/step_wet_03.wav",
+      "kind": "sfx_upgrade",
+      "pack": "sfx_100_v2",
+      "source_file": "sfx100v2_footstep_wet_03.ogg",
+      "transform": "HP35, natural, peak -2.5dBTP",
+      "stats": {
+        "dur_s": 0.342,
+        "sample_peak_db": -2.61,
+        "true_peak_dbtp": -2.5,
+        "rms_db": -24.17,
+        "lufs": -70.0,
+        "dc": 1.5e-05,
+        "phase_corr": 1.0,
+        "mono_loss_db": 0.0,
+        "dual_mono_fix": false
+      }
+    },
+    {
+      "target": "foley/step_wet_04.wav",
+      "kind": "sfx_upgrade",
+      "pack": "water_slime",
+      "source_file": "splash_10.ogg",
+      "transform": "HP35, lowpass=f=3200, peak -2.5dBTP",
+      "stats": {
+        "dur_s": 0.252,
+        "sample_peak_db": -2.46,
+        "true_peak_dbtp": -2.5,
+        "rms_db": -24.95,
+        "lufs": -70.0,
+        "dc": 1.6e-05,
+        "phase_corr": 1.0,
+        "mono_loss_db": 0.0,
+        "dual_mono_fix": false
+      }
+    },
+    {
+      "target": "foley/step_rot_01.wav",
+      "kind": "sfx_upgrade",
+      "pack": "diff_steps",
+      "source_file": "mud02.ogg",
+      "transform": "HP35, lowpass=f=2800, peak -2.5dBTP",
+      "stats": {
+        "dur_s": 0.193,
+        "sample_peak_db": -2.52,
+        "true_peak_dbtp": -2.5,
+        "rms_db": -24.49,
+        "lufs": -70.0,
+        "dc": 1.5e-05,
+        "phase_corr": 0.86,
+        "mono_loss_db": 0.32,
+        "dual_mono_fix": false
+      }
+    },
+    {
+      "target": "foley/step_rot_02.wav",
+      "kind": "sfx_upgrade",
+      "pack": "water_slime",
+      "source_file": "slime_12.ogg",
+      "transform": "HP35, lowpass=f=2400, peak -2.5dBTP",
+      "stats": {
+        "dur_s": 0.217,
+        "sample_peak_db": -2.52,
+        "true_peak_dbtp": -2.5,
+        "rms_db": -29.49,
+        "lufs": -70.0,
+        "dc": 1.6e-05,
+        "phase_corr": 1.0,
+        "mono_loss_db": 0.0,
+        "dual_mono_fix": false
+      }
+    },
+    {
+      "target": "foley/step_rot_03.wav",
+      "kind": "sfx_upgrade",
+      "pack": "water_slime",
+      "source_file": "slime_06.ogg",
+      "transform": "HP35, asetrate=44100*0.95,aresample=44100,lowpass=f=2200, peak -2.5dBTP",
+      "stats": {
+        "dur_s": 0.42,
+        "sample_peak_db": -2.52,
+        "true_peak_dbtp": -2.5,
+        "rms_db": -27.74,
+        "lufs": -23.9,
+        "dc": 1.5e-05,
+        "phase_corr": 1.0,
+        "mono_loss_db": 0.0,
+        "dual_mono_fix": false
+      }
+    },
+    {
+      "target": "foley/step_rot_04.wav",
+      "kind": "sfx_upgrade",
+      "pack": "diff_steps",
+      "source_file": "leaves01.ogg",
+      "transform": "HP35, lowpass=f=2600, peak -2.5dBTP",
+      "stats": {
+        "dur_s": 0.376,
+        "sample_peak_db": -2.65,
+        "true_peak_dbtp": -2.5,
+        "rms_db": -26.17,
+        "lufs": -70.0,
+        "dc": 1.5e-05,
+        "phase_corr": 0.987,
+        "mono_loss_db": 0.03,
+        "dual_mono_fix": false
+      }
+    },
+    {
+      "target": "foley/jump_swish.wav",
+      "kind": "sfx_upgrade",
+      "pack": "rpg_kenney",
+      "source_file": "OGG/cloth2.ogg",
+      "transform": "broadband cloth gate: highpass=f=200,lowpass=f=1650:poles=2, peak -2.5dBTP",
+      "stats": {
+        "dur_s": 0.31,
+        "sample_peak_db": -2.46,
+        "true_peak_dbtp": -2.5,
+        "rms_db": -24.91,
+        "lufs": -70.0,
+        "dc": 1.5e-05,
+        "phase_corr": 0.82,
+        "mono_loss_db": 0.46,
+        "dual_mono_fix": false,
+        "swish_gate": {
+          "dur": 0.31,
+          "hi_ratio": 0.0007,
+          "peak_bin_share": 0.0582,
+          "inband_flatness": 0.336,
+          "cent_hz": 1011.9
+        }
+      }
+    },
+    {
+      "target": "foley/wall_kick_swish.wav",
+      "kind": "sfx_upgrade",
+      "pack": "swishes",
+      "source_file": "swishes/swish-8.wav",
+      "transform": "HP35, asetrate=44100*0.92,aresample=44100,lowpass=f=3200,aecho=0.8:0.35:18:0.15, peak -2.5dBTP",
+      "stats": {
+        "dur_s": 0.228,
+        "sample_peak_db": -2.53,
+        "true_peak_dbtp": -2.5,
+        "rms_db": -17.31,
+        "lufs": -70.0,
+        "dc": 1.6e-05,
+        "phase_corr": 0.999,
+        "mono_loss_db": 0.0,
+        "dual_mono_fix": false
+      }
+    },
+    {
+      "target": "foley/turn_whip.wav",
+      "kind": "sfx_upgrade",
+      "pack": "swishes",
+      "source_file": "swishes/swish-4.wav",
+      "transform": "HP35, asetrate=44100*0.90,aresample=44100,aecho=0.8:0.3:16:0.14, peak -2.5dBTP",
+      "stats": {
+        "dur_s": 0.227,
+        "sample_peak_db": -2.56,
+        "true_peak_dbtp": -2.5,
+        "rms_db": -18.53,
+        "lufs": -70.0,
+        "dc": 1.3e-05,
+        "phase_corr": 0.998,
+        "mono_loss_db": 0.01,
+        "dual_mono_fix": false
+      }
+    },
+    {
+      "target": "foley/door_fade_whoosh.wav",
+      "kind": "sfx_upgrade",
+      "pack": "air_whoosh",
+      "source_file": "whoosh2_0.wav",
+      "transform": "onset slice (47132, 106667), HP35+LP3200, peak -2.5dBTP",
+      "stats": {
+        "dur_s": 1.35,
+        "sample_peak_db": -2.5,
+        "true_peak_dbtp": -2.5,
+        "rms_db": -17.86,
+        "lufs": -14.3,
+        "dc": 1.5e-05,
+        "phase_corr": 0.42,
+        "mono_loss_db": 1.49,
+        "dual_mono_fix": false
+      }
+    },
+    {
+      "target": "foley/land_soft.wav",
+      "kind": "sfx_upgrade",
+      "pack": "rpg_kenney",
+      "source_file": "OGG/dropLeather.ogg",
+      "transform": "HP35, lowpass=f=2800, peak -2.5dBTP",
+      "stats": {
+        "dur_s": 0.332,
+        "sample_peak_db": -2.48,
+        "true_peak_dbtp": -2.5,
+        "rms_db": -18.31,
+        "lufs": -70.0,
+        "dc": 1.5e-05,
+        "phase_corr": 1.0,
+        "mono_loss_db": 0.0,
+        "dual_mono_fix": true
+      }
+    },
+    {
+      "target": "foley/land_heavy.wav",
+      "kind": "sfx_upgrade",
+      "pack": "break_fall",
+      "source_file": "bfh1_hit_01.ogg",
+      "transform": "HP35, equalizer=f=90:t=q:w=1.1:g=3.0, peak -2.5dBTP",
+      "stats": {
+        "dur_s": 0.496,
+        "sample_peak_db": -2.55,
+        "true_peak_dbtp": -2.5,
+        "rms_db": -26.06,
+        "lufs": -20.2,
+        "dc": 1.5e-05,
+        "phase_corr": 1.0,
+        "mono_loss_db": 0.0,
+        "dual_mono_fix": false
+      }
+    },
+    {
+      "target": "foley/bulkhead_slam.wav",
+      "kind": "sfx_upgrade",
+      "pack": "sfx_100_v1",
+      "source_file": "door_close_02.ogg",
+      "transform": "HP35, asetrate=44100*0.85,aresample=44100,equalizer=f=85:t=q:w=1.0:g=3.5, peak -2.5dBTP",
+      "stats": {
+        "dur_s": 0.891,
+        "sample_peak_db": -2.54,
+        "true_peak_dbtp": -2.5,
+        "rms_db": -24.45,
+        "lufs": -21.6,
+        "dc": 1.5e-05,
+        "phase_corr": 1.0,
+        "mono_loss_db": 0.0,
+        "dual_mono_fix": false
+      }
+    },
+    {
+      "target": "foley/flesh_impact.wav",
+      "kind": "sfx_upgrade",
+      "pack": "break_fall",
+      "source_file": "bfh1_hit_03.ogg",
+      "transform": "HP35, lowpass=f=2600,equalizer=f=130:t=q:w=1.2:g=2.5, peak -2.5dBTP",
+      "stats": {
+        "dur_s": 0.231,
+        "sample_peak_db": -2.5,
+        "true_peak_dbtp": -2.5,
+        "rms_db": -23.71,
+        "lufs": -70.0,
+        "dc": 1.5e-05,
+        "phase_corr": 0.982,
+        "mono_loss_db": 0.04,
+        "dual_mono_fix": false
+      }
+    },
+    {
+      "target": "foley/melee_slash.wav",
+      "kind": "sfx_upgrade",
+      "pack": "sword_starninjas",
+      "source_file": "sword - StarNinjas/sword.3.ogg",
+      "transform": "HP35, natural, peak -2.5dBTP",
+      "stats": {
+        "dur_s": 0.623,
+        "sample_peak_db": -2.55,
+        "true_peak_dbtp": -2.5,
+        "rms_db": -24.87,
+        "lufs": -17.1,
+        "dc": 1.5e-05,
+        "phase_corr": 0.892,
+        "mono_loss_db": 0.24,
+        "dual_mono_fix": false
+      }
+    },
+    {
+      "target": "foley/parry_clang_impact.wav",
+      "kind": "sfx_upgrade",
+      "pack": "sword_starninjas",
+      "source_file": "sword_clash.2.ogg",
+      "transform": "HP35, natural, peak -2.5dBTP",
+      "stats": {
+        "dur_s": 0.801,
+        "sample_peak_db": -2.81,
+        "true_peak_dbtp": -2.5,
+        "rms_db": -23.72,
+        "lufs": -17.2,
+        "dc": 1.5e-05,
+        "phase_corr": 1.0,
+        "mono_loss_db": 0.0,
+        "dual_mono_fix": false
+      }
+    },
+    {
+      "target": "foley/pickup_vial_clink.wav",
+      "kind": "sfx_upgrade",
+      "pack": "metal_impact",
+      "source_file": "clink1_0.wav",
+      "transform": "HP35, natural, peak -2.5dBTP",
+      "stats": {
+        "dur_s": 0.311,
+        "sample_peak_db": -2.54,
+        "true_peak_dbtp": -2.5,
+        "rms_db": -21.01,
+        "lufs": -70.0,
+        "dc": 1.5e-05,
+        "phase_corr": 1.0,
+        "mono_loss_db": 0.0,
+        "dual_mono_fix": false
+      }
+    },
+    {
+      "target": "foley/mv_cache_unlock.wav",
+      "kind": "sfx_new",
+      "pack": "sfx_100_v2",
+      "source_file": "sfx100v2_lock_open_01.ogg",
+      "transform": "HP35, natural, peak -2.5dBTP",
+      "stats": {
+        "dur_s": 0.503,
+        "sample_peak_db": -3.21,
+        "true_peak_dbtp": -2.5,
+        "rms_db": -30.92,
+        "lufs": -24.2,
+        "dc": 1.5e-05,
+        "phase_corr": 1.0,
+        "mono_loss_db": 0.0,
+        "dual_mono_fix": false
+      }
+    },
+    {
+      "target": "ambience/wet_drip_01.wav",
+      "kind": "sfx_upgrade",
+      "pack": "drip_loop",
+      "source_file": "atmosbasement.mp3_.flac (slice 1)",
+      "transform": "onset slice (99435, 134715), HP35, natural, peak -2.5dBTP",
+      "stats": {
+        "dur_s": 0.8,
+        "sample_peak_db": -3.52,
+        "true_peak_dbtp": -2.5,
+        "rms_db": -25.42,
+        "lufs": -24.1,
+        "dc": 1.5e-05,
+        "phase_corr": 0.83,
+        "mono_loss_db": 0.39,
+        "dual_mono_fix": false
+      }
+    },
+    {
+      "target": "ambience/wet_drip_02.wav",
+      "kind": "sfx_upgrade",
+      "pack": "drip_loop",
+      "source_file": "atmosbasement.mp3_.flac (slice 2)",
+      "transform": "onset slice (243819, 279099), HP35, asetrate=44100*0.94,aresample=44100, peak -2.5dBTP",
+      "stats": {
+        "dur_s": 0.851,
+        "sample_peak_db": -3.14,
+        "true_peak_dbtp": -2.5,
+        "rms_db": -31.67,
+        "lufs": -30.4,
+        "dc": 1.5e-05,
+        "phase_corr": 0.83,
+        "mono_loss_db": 0.39,
+        "dual_mono_fix": false
+      }
+    },
+    {
+      "target": "foley/mv_sonar_echo.wav",
+      "kind": "sfx_new",
+      "pack": "sonar_ping",
+      "source_file": "sonar_ping_0.mp3",
+      "transform": "HP35, cave aecho, LP3600, peak -2.5dBTP",
+      "stats": {
+        "dur_s": 1.9,
+        "sample_peak_db": -2.48,
+        "true_peak_dbtp": -2.5,
+        "rms_db": -19.86,
+        "lufs": -17.6,
+        "dc": 1.5e-05,
+        "phase_corr": 0.908,
+        "mono_loss_db": 0.21,
+        "dual_mono_fix": false
+      }
+    },
+    {
+      "target": "foley/mv_burrow_breach.wav",
+      "kind": "sfx_new",
+      "pack": "cave_in",
+      "source_file": "cave_in_-_starninjas_0.ogg",
+      "transform": "onset slice (79758, 143703), HP35+sub110, peak -2.5dBTP",
+      "stats": {
+        "dur_s": 1.45,
+        "sample_peak_db": -2.48,
+        "true_peak_dbtp": -2.5,
+        "rms_db": -17.13,
+        "lufs": -14.1,
+        "dc": 1.5e-05,
+        "phase_corr": 1.0,
+        "mono_loss_db": 0.0,
+        "dual_mono_fix": false
+      }
+    },
+    {
+      "target": "foley/mv_bridge_crumble.wav",
+      "kind": "sfx_new",
+      "pack": "break_fall",
+      "source_file": "bfh1_rock_falling_01.ogg",
+      "transform": "HP35, natural rock break/fall, peak -2.5dBTP",
+      "stats": {
+        "dur_s": 0.793,
+        "sample_peak_db": -2.54,
+        "true_peak_dbtp": -2.5,
+        "rms_db": -30.47,
+        "lufs": -22.5,
+        "dc": 1.5e-05,
+        "phase_corr": 1.0,
+        "mono_loss_db": 0.0,
+        "dual_mono_fix": false
+      }
+    },
+    {
+      "target": "foley/shoebill_rubble_rip.wav",
+      "kind": "sfx_upgrade",
+      "pack": "break_fall",
+      "source_file": "bfh1_rock_breaking_01.ogg",
+      "transform": "HP35, natural rock break/fall, peak -2.5dBTP",
+      "stats": {
+        "dur_s": 0.52,
+        "sample_peak_db": -2.49,
+        "true_peak_dbtp": -2.5,
+        "rms_db": -30.12,
+        "lufs": -26.5,
+        "dc": 1.6e-05,
+        "phase_corr": 1.0,
+        "mono_loss_db": 0.0,
+        "dual_mono_fix": false
+      }
+    },
+    {
+      "target": "foley/ice_crunch_step.wav",
+      "kind": "sfx_upgrade",
+      "pack": "snow_dry",
+      "source_file": "snow_step_dry-01.flac",
+      "transform": "HP35, crisp snow/ice crunch, peak -2.5dBTP",
+      "stats": {
+        "dur_s": 0.421,
+        "sample_peak_db": -2.46,
+        "true_peak_dbtp": -2.4,
+        "rms_db": -21.64,
+        "lufs": -19.3,
+        "dc": 1.5e-05,
+        "phase_corr": 0.809,
+        "mono_loss_db": 0.49,
+        "dual_mono_fix": false
+      }
+    },
+    {
+      "target": "foley/mv_hazard_frost.wav",
+      "kind": "sfx_new",
+      "pack": "ice_shatter",
+      "source_file": "LedasLuzta33.ogg",
+      "transform": "HP35, natural ice shatter, peak -2.5dBTP",
+      "stats": {
+        "dur_s": 1.129,
+        "sample_peak_db": -2.61,
+        "true_peak_dbtp": -2.5,
+        "rms_db": -23.28,
+        "lufs": -16.7,
+        "dc": 1.5e-05,
+        "phase_corr": 1.0,
+        "mono_loss_db": 0.0,
+        "dual_mono_fix": false
+      }
+    },
+    {
+      "target": "foley/mv_hazard_spore.wav",
+      "kind": "sfx_new",
+      "pack": "steam_hiss",
+      "source_file": "steam hisses - Marker #1.wav",
+      "transform": "HP35+LP4800, peak -2.5dBTP",
+      "stats": {
+        "dur_s": 0.846,
+        "sample_peak_db": -2.49,
+        "true_peak_dbtp": -2.5,
+        "rms_db": -21.17,
+        "lufs": -15.8,
+        "dc": 1.5e-05,
+        "phase_corr": 0.64,
+        "mono_loss_db": 0.93,
+        "dual_mono_fix": false
+      }
+    },
+    {
+      "target": "foley/mv_updraft_gust.wav",
+      "kind": "sfx_new",
+      "pack": "wind_whoosh",
+      "source_file": "wind woosh loop.ogg",
+      "transform": "slice (0, 59535), HP120+LP3200, swell fades, peak -2.5dBTP",
+      "stats": {
+        "dur_s": 1.35,
+        "sample_peak_db": -2.54,
+        "true_peak_dbtp": -2.5,
+        "rms_db": -15.04,
+        "lufs": -12.2,
+        "dc": 1.5e-05,
+        "phase_corr": 0.633,
+        "mono_loss_db": 0.89,
+        "dual_mono_fix": false
+      }
+    },
+    {
+      "target": "foley/mv_hazard_undertow.wav",
+      "kind": "sfx_new",
+      "pack": "water_slime",
+      "source_file": "loop_water_02.ogg",
+      "transform": "slice (0, 59535), HP35, LP2400, rate 0.90 submerged surge, peak -2.5dBTP",
+      "stats": {
+        "dur_s": 1.45,
+        "sample_peak_db": -2.47,
+        "true_peak_dbtp": -2.5,
+        "rms_db": -18.9,
+        "lufs": -16.0,
+        "dc": 1.5e-05,
+        "phase_corr": 1.0,
+        "mono_loss_db": 0.0,
+        "dual_mono_fix": false
+      }
+    },
+    {
+      "target": "foley/mv_shapeshift_morph.wav",
+      "kind": "sfx_new",
+      "pack": "water_slime",
+      "source_file": "slime_03.ogg + squish_02.mp3",
+      "transform": "dual real organic layer, LP3400, peak -2.5dBTP",
+      "stats": {
+        "dur_s": 0.549,
+        "sample_peak_db": -2.49,
+        "true_peak_dbtp": -2.5,
+        "rms_db": -24.95,
+        "lufs": -19.5,
+        "dc": 1.5e-05,
+        "phase_corr": 1.0,
+        "mono_loss_db": 0.0,
+        "dual_mono_fix": false
+      }
+    },
+    {
+      "target": "foley/shoebill_wing_sever.wav",
+      "kind": "sfx_upgrade",
+      "pack": "rip_meat",
+      "source_file": "rippingintomeat_0.mp3",
+      "transform": "onset slice (650894, 703814), HP35, peak -2.5dBTP",
+      "stats": {
+        "dur_s": 1.2,
+        "sample_peak_db": -2.48,
+        "true_peak_dbtp": -2.5,
+        "rms_db": -23.62,
+        "lufs": -22.3,
+        "dc": 1.5e-05,
+        "phase_corr": 1.0,
+        "mono_loss_db": 0.0,
+        "dual_mono_fix": false
+      }
+    },
+    {
+      "target": "psycho/heartbeat_thud.wav",
+      "kind": "sfx_upgrade",
+      "pack": "heartbeat",
+      "source_file": "heartbeat_slow_0.wav",
+      "transform": "HP35+LP450, natural heartbeat, peak -2.5dBTP",
+      "stats": {
+        "dur_s": 1.4,
+        "sample_peak_db": -2.47,
+        "true_peak_dbtp": -2.5,
+        "rms_db": -18.6,
+        "lufs": -18.3,
+        "dc": 1.7e-05,
+        "phase_corr": 1.0,
+        "mono_loss_db": 0.0,
+        "dual_mono_fix": false
+      }
+    },
+    {
+      "target": "ambience/creepy_ambi_groan_01.wav",
+      "kind": "sfx_upgrade",
+      "pack": "drone_fx",
+      "source_file": "drone53.wav (12-15.8s)",
+      "transform": "HP35+LP1800, rate 0.92, swell fades, peak -2.5dBTP",
+      "stats": {
+        "dur_s": 4.13,
+        "sample_peak_db": -2.49,
+        "true_peak_dbtp": -2.5,
+        "rms_db": -13.47,
+        "lufs": -13.3,
+        "dc": 1.5e-05,
+        "phase_corr": 1.0,
+        "mono_loss_db": 0.0,
+        "dual_mono_fix": true
+      }
+    },
+    {
+      "target": "ambience/creepy_ambi_groan_02.wav",
+      "kind": "sfx_upgrade",
+      "pack": "dungeon_amb",
+      "source_file": "dungeon_ambient_1_0.ogg",
+      "transform": "window (1411200, 1596420), LP1600, rate 0.90, peak -2.5dBTP",
+      "stats": {
+        "dur_s": 4.667,
+        "sample_peak_db": -2.53,
+        "true_peak_dbtp": -2.5,
+        "rms_db": -15.87,
+        "lufs": -13.5,
+        "dc": 1.5e-05,
+        "phase_corr": 0.68,
+        "mono_loss_db": 0.76,
+        "dual_mono_fix": false
+      }
+    },
+    {
+      "target": "ambience/cistern_bell.wav",
+      "kind": "sfx_upgrade",
+      "pack": "metal_impact",
+      "source_file": "bong1.wav",
+      "transform": "rate 0.78, cistern aecho, tail pad, peak -2.5dBTP",
+      "stats": {
+        "dur_s": 3.728,
+        "sample_peak_db": -2.52,
+        "true_peak_dbtp": -2.5,
+        "rms_db": -23.65,
+        "lufs": -18.1,
+        "dc": 1.8e-05,
+        "phase_corr": 1.0,
+        "mono_loss_db": 0.0,
+        "dual_mono_fix": false
+      }
+    },
+    {
+      "target": "foley/mv_hazard_eclipse.wav",
+      "kind": "sfx_new",
+      "pack": "ambient_horror",
+      "source_file": "ambient_horror.wav",
+      "transform": "slice (85091, 151241), LP2400, swell fades, peak -2.5dBTP",
+      "stats": {
+        "dur_s": 1.5,
+        "sample_peak_db": -2.47,
+        "true_peak_dbtp": -2.5,
+        "rms_db": -16.91,
+        "lufs": -14.1,
+        "dc": 1.5e-05,
+        "phase_corr": 1.0,
+        "mono_loss_db": 0.0,
+        "dual_mono_fix": true
+      }
+    },
+    {
+      "target": "ambience/biome_lake_ambience.wav",
+      "kind": "loop_new",
+      "pack": "river_waves",
+      "source_file": "VistulaShort_0.mp3",
+      "transform": "HP28, EQ3.2k-2dB, lowpass=f=3800, xfade 1.5s, -22 LUFS",
+      "stats": {
+        "dur_s": 14.0,
+        "sample_peak_db": -11.9,
+        "true_peak_dbtp": -11.9,
+        "rms_db": -25.05,
+        "lufs": -22.0,
+        "dc": 0.000101,
+        "phase_corr": 0.89,
+        "mono_loss_db": 0.25,
+        "dual_mono_fix": false,
+        "extract_window_s": [
+          155.0,
+          170.5
+        ],
+        "seam_jump": 0.0,
+        "seam_rms_diff_db": 1.0
+      }
+    },
+    {
+      "target": "ambience/biome_forest_ambience.wav",
+      "kind": "loop_new",
+      "pack": "forest_amb",
+      "source_file": "Forest_Ambience.mp3",
+      "transform": "HP28, EQ3.2k-2dB, asetrate=44100*0.89,aresample=44100,lowpass=f=3800, xfade 1.5s, -22 LUFS",
+      "stats": {
+        "dur_s": 15.916,
+        "sample_peak_db": -8.0,
+        "true_peak_dbtp": -7.9,
+        "rms_db": -25.21,
+        "lufs": -22.0,
+        "dc": 1.7e-05,
+        "phase_corr": 0.557,
+        "mono_loss_db": 1.09,
+        "dual_mono_fix": false,
+        "extract_window_s": [
+          6.0,
+          21.5
+        ],
+        "seam_jump": 0.0,
+        "seam_rms_diff_db": 1.47
+      }
+    },
+    {
+      "target": "ambience/biome_ice_ambience.wav",
+      "kind": "loop_new",
+      "pack": "cold_wind",
+      "source_file": "a_cold_wind.wav",
+      "transform": "HP28, EQ3.2k-2dB, lowpass=f=4500, xfade 1.5s, -22 LUFS",
+      "stats": {
+        "dur_s": 14.0,
+        "sample_peak_db": -9.04,
+        "true_peak_dbtp": -9.0,
+        "rms_db": -24.47,
+        "lufs": -22.0,
+        "dc": 0.0,
+        "phase_corr": 0.064,
+        "mono_loss_db": 2.74,
+        "dual_mono_fix": false,
+        "extract_window_s": [
+          7.0,
+          22.5
+        ],
+        "seam_jump": 0.0065,
+        "seam_rms_diff_db": 0.61
+      }
+    },
+    {
+      "target": "ambience/biome_bloodmoon_wind.wav",
+      "kind": "loop_new",
+      "pack": "winter_wind",
+      "source_file": "winter-wind_0.mp3",
+      "transform": "HP28, EQ3.2k-2dB, asetrate=44100*0.91,aresample=44100,lowpass=f=3400, xfade 1.5s, -22 LUFS",
+      "stats": {
+        "dur_s": 15.533,
+        "sample_peak_db": -9.91,
+        "true_peak_dbtp": -9.9,
+        "rms_db": -25.09,
+        "lufs": -22.0,
+        "dc": 0.0,
+        "phase_corr": 0.479,
+        "mono_loss_db": 1.31,
+        "dual_mono_fix": false,
+        "extract_window_s": [
+          57.0,
+          72.5
+        ],
+        "seam_jump": 0.00388,
+        "seam_rms_diff_db": 0.02
+      }
+    },
+    {
+      "target": "ambience/tension_pulse_loop.wav",
+      "kind": "loop_new",
+      "pack": "drone_fx",
+      "source_file": "drone53.wav",
+      "transform": "HP28, EQ3.2k-2dB, lowpass=f=2600, xfade 1.5s, -22 LUFS",
+      "stats": {
+        "dur_s": 14.0,
+        "sample_peak_db": -10.48,
+        "true_peak_dbtp": -10.5,
+        "rms_db": -22.58,
+        "lufs": -22.0,
+        "dc": 0.0,
+        "phase_corr": 1.0,
+        "mono_loss_db": 0.0,
+        "dual_mono_fix": true,
+        "extract_window_s": [
+          45.0,
+          60.5
+        ],
+        "seam_jump": 0.00513,
+        "seam_rms_diff_db": 1.31
+      }
+    }
+  ]
+}

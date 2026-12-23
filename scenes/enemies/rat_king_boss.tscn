@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/rat_king_boss.gd" id="1_boss"]
+[ext_resource type="Texture2D" path="res://assets/art/ch01/enemies/rat_king_sheet.png" id="2_tex"]
+[ext_resource type="Script" path="res://scripts/components/uncanny_stepper.gd" id="3_stepper"]
+[ext_resource type="Script" path="res://scripts/resources/enemy_stats.gd" id="4_stats"]
+
+[sub_resource type="Resource" id="Resource_rat_stats"]
+script = ExtResource("4_stats")
+max_hp = 180.0
+move_speed = 145.0
+sanity_reward = 100.0
+telegraph_time = 0.5
+recover_time = 0.8
+step_fps = 7.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rat"]
+size = Vector2(124, 118)
+
+[node name="RatKingBoss" type="CharacterBody2D"]
+script = ExtResource("1_boss")
+stats = SubResource("Resource_rat_stats")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -90)
+texture = ExtResource("2_tex")
+hframes = 6
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -59)
+shape = SubResource("RectangleShape2D_rat")
+
+[node name="UncannyStepper" type="Node" parent="." node_paths=PackedStringArray("target_sprite")]
+script = ExtResource("3_stepper")
+target_sprite = NodePath("../Sprite2D")
+step_fps = 7.0
+jitter_px = 1.6
+dissolve_duration = 0.85
+hit_flash_duration = 0.065

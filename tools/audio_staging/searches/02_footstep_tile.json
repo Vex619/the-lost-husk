@@ -1,0 +1,91 @@
+{
+  "query": "footstep tile",
+  "license_filter": "cc0,by,pdm",
+  "source_filter": "freesound,jamendo",
+  "results": [
+    {
+      "id": "b47481ab-33ec-498e-93eb-aae12d1b631f",
+      "title": "Footsteps-Tile-Stomp-06.wav",
+      "creator": "DWOBoyle",
+      "license": "by",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "freesound",
+      "duration_s": 0.24,
+      "audio_url": "https://cdn.freesound.org/previews/458/458304_2289019-hq.mp3",
+      "landing_url": "https://freesound.org/people/DWOBoyle/sounds/458304",
+      "attribution": "\"Footsteps-Tile-Stomp-06.wav\" by DWOBoyle is licensed under CC BY 4.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/4.0/."
+    },
+    {
+      "id": "b45dead0-b4af-4ee5-abe7-169e52b57d1d",
+      "title": "Footsteps-Tile-14.wav",
+      "creator": "DWOBoyle",
+      "license": "by",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "freesound",
+      "duration_s": 0.21,
+      "audio_url": "https://cdn.freesound.org/previews/458/458339_2289019-hq.mp3",
+      "landing_url": "https://freesound.org/people/DWOBoyle/sounds/458339",
+      "attribution": "\"Footsteps-Tile-14.wav\" by DWOBoyle is licensed under CC BY 4.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/4.0/."
+    },
+    {
+      "id": "eb0af557-7c8c-40fa-9acb-fabb54569d0c",
+      "title": "Footsteps-Tile-Stomp-03.wav",
+      "creator": "DWOBoyle",
+      "license": "by",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "freesound",
+      "duration_s": 0.25,
+      "audio_url": "https://cdn.freesound.org/previews/458/458347_2289019-hq.mp3",
+      "landing_url": "https://freesound.org/people/DWOBoyle/sounds/458347",
+      "attribution": "\"Footsteps-Tile-Stomp-03.wav\" by DWOBoyle is licensed under CC BY 4.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/4.0/."
+    },
+    {
+      "id": "3838a738-631c-42ae-bd45-9896573d441c",
+      "title": "Footsteps-Tile-09.wav",
+      "creator": "DWOBoyle",
+      "license": "by",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "freesound",
+      "duration_s": 0.28,
+      "audio_url": "https://cdn.freesound.org/previews/458/458293_2289019-hq.mp3",
+      "landing_url": "https://freesound.org/people/DWOBoyle/sounds/458293",
+      "attribution": "\"Footsteps-Tile-09.wav\" by DWOBoyle is licensed under CC BY 4.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/4.0/."
+    },
+    {
+      "id": "b6dc7cab-3e40-4843-935a-6757dd7b2a2b",
+      "title": "Footsteps-Tile-13.wav",
+      "creator": "DWOBoyle",
+      "license": "by",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "source": "freesound",
+      "duration_s": 0.37,
+      "audio_url": "https://cdn.freesound.org/previews/458/458340_2289019-hq.mp3",
+      "landing_url": "https://freesound.org/people/DWOBoyle/sounds/458340",
+      "attribution": "\"Footsteps-Tile-13.wav\" by DWOBoyle is licensed under CC BY 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/3.0/."
+    },
+    {
+      "id": "e4b79133-973e-4f70-9e8f-ce6260929d0f",
+      "title": "Footsteps-Tile-Stomp-01.wav",
+      "creator": "DWOBoyle",
+      "license": "by",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "freesound",
+      "duration_s": 0.29,
+      "audio_url": "https://cdn.freesound.org/previews/458/458356_2289019-hq.mp3",
+      "landing_url": "https://freesound.org/people/DWOBoyle/sounds/458356",
+      "attribution": "\"Footsteps-Tile-Stomp-01.wav\" by DWOBoyle is licensed under CC BY 4.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/4.0/."
+    },
+    {
+      "id": "ca86e197-83d8-4fcb-9bb9-477af0547045",
+      "title": "Footsteps-Tile-Jump-02-From.wav",
+      "creator": "DWOBoyle",
+      "license": "by",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "freesound",
+      "duration_s": 0.26,
+      "audio_url": "https://cdn.freesound.org/previews/458/458279_2289019-hq.mp3",
+      "landing_url": "https://freesound.org/people/DWOBoyle/sounds/458279",
+      "attribution": "\"Footsteps-Tile-Jump-02-From.wav\" by DWOBoyle is licensed under CC BY 4.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/4.0/."
+    }
+  ]
+}

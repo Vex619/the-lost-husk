@@ -1,0 +1,252 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/room.gd" id="1_room"]
+[ext_resource type="Script" path="res://scripts/world/greybox_solid.gd" id="2_solid"]
+[ext_resource type="Script" path="res://scripts/world/door_trigger.gd" id="3_door"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="4_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/sanity_overlay.tscn" id="5_overlay"]
+[ext_resource type="PackedScene" path="res://scenes/world/poison_zone.tscn" id="6_poison"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/rime_skater.tscn" id="7_skater"]
+[ext_resource type="Script" path="res://scripts/world/pixel_backdrop.gd" id="pb_backdrop"]
+[ext_resource type="Script" path="res://scripts/world/bunker_atmosphere.gd" id="ba_atmo"]
+[ext_resource type="Script" path="res://scripts/environment/rot_prop.gd" id="rot_prop"]
+[ext_resource type="Script" path="res://scripts/environment/peripheral_anomaly.gd" id="periph_anomaly"]
+[ext_resource type="PackedScene" path="res://scenes/environment/watching_eye.tscn" id="eye_scene"]
+[ext_resource type="PackedScene" path="res://scenes/effects/viscous_drip.tscn" id="fx_drip"]
+[ext_resource type="Texture2D" path="res://assets/art/ch01/biomes/ice_glacier_bg.png" id="tex_bg"]
+[ext_resource type="Texture2D" path="res://assets/art/ch01/prison/p11_gill_sac_anomaly.png" id="tex_gill_sac"]
+[ext_resource type="Script" path="res://scripts/world/crumble_bridge.gd" id="mv_crumble_bridge"]
+[ext_resource type="Script" path="res://scripts/world/biome_hazard.gd" id="mv_biome_hazard"]
+[ext_resource type="Script" path="res://scripts/world/mole_burrow_seam.gd" id="mv_mole_seam"]
+[ext_resource type="Script" path="res://scripts/world/hidden_cache.gd" id="mv_hidden_cache"]
+[ext_resource type="TileSet" path="res://assets/tiles/bunker_mv_tileset.tres" id="mv_tileset"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
+size = Vector2(2200, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ceil"]
+size = Vector2(2200, 160)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
+size = Vector2(80, 240)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_step"]
+size = Vector2(180, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_door"]
+size = Vector2(60, 160)
+
+[node name="Room" type="Node2D" node_paths=PackedStringArray("player", "darkness_rect")]
+script = ExtResource("1_room")
+player = NodePath("Player")
+darkness_rect = NodePath("SanityOverlay/DarknessVignette")
+room_id = &"P22"
+room_size = Vector2(2200, 640)
+base_dread_override = 0.3
+enable_zoom_creep = true
+zoom_creep_max = 1.12
+zoom_creep_rate = 0.65
+tighten_vignette_scale = 0.8
+is_icy_terrain = true
+
+[node name="PixelBackdrop" type="Node2D" parent="."]
+script = ExtResource("pb_backdrop")
+room_size = Vector2(2200, 640)
+theme = &"ice_glacier"
+tiled_bg_texture = ExtResource("tex_bg")
+modulate = Color(1, 1, 1, 1)
+
+[node name="BunkerAtmosphere" type="Node2D" parent="."]
+script = ExtResource("ba_atmo")
+room_size = Vector2(2200, 640)
+shaft_x_positions = PackedFloat32Array(760, 1480)
+shaft_color = Color(0.133, 0.188, 0.169, 0.032)
+fog_alpha = 0.48
+fog_color = Color(0.133, 0.188, 0.169, 1)
+fog_pixel_size = 4.0
+fog_bayer_mode = 2
+fog_step_fps = 6.0
+fog_light_points = PackedVector2Array(760, 520, 1480, 520)
+wet_floor_world_y = 560.0
+wet_strength = 0.44
+
+[node name="HandDrawnArt" type="Node2D" parent="."]
+
+[node name="GulletEye0" parent="HandDrawnArt" instance=ExtResource("eye_scene")]
+z_index = -2
+position = Vector2(460, 320)
+scale = Vector2(0.28, 0.28)
+eye_seed = 2201
+
+[node name="GulletEye1" parent="HandDrawnArt" instance=ExtResource("eye_scene")]
+z_index = -2
+position = Vector2(960, 300)
+scale = Vector2(0.28, 0.28)
+eye_seed = 2202
+
+[node name="GulletEye2" parent="HandDrawnArt" instance=ExtResource("eye_scene")]
+z_index = -2
+position = Vector2(1280, 316)
+scale = Vector2(0.28, 0.28)
+eye_seed = 2203
+
+[node name="GulletEye3" parent="HandDrawnArt" instance=ExtResource("eye_scene")]
+z_index = -2
+position = Vector2(1740, 322)
+scale = Vector2(0.28, 0.28)
+eye_seed = 2204
+
+[node name="RotProps" type="Node2D" parent="."]
+
+[node name="Tendon0" type="Node2D" parent="RotProps"]
+position = Vector2(760, 160)
+z_index = -4
+script = ExtResource("rot_prop")
+kind = 6
+prop_seed = 2210
+prop_scale = 0.9
+
+[node name="Tendon1" type="Node2D" parent="RotProps"]
+position = Vector2(1480, 160)
+z_index = -4
+script = ExtResource("rot_prop")
+kind = 6
+prop_seed = 2211
+prop_scale = 0.9
+
+[node name="Drip0" parent="RotProps" instance=ExtResource("fx_drip")]
+position = Vector2(760, 175)
+
+[node name="Drip1" parent="RotProps" instance=ExtResource("fx_drip")]
+position = Vector2(1480, 175)
+
+[node name="Solids" type="StaticBody2D" parent="."]
+script = ExtResource("2_solid")
+palette_preset = &"oxblood"
+
+[node name="Floor" type="CollisionShape2D" parent="Solids"]
+position = Vector2(1100, 600)
+shape = SubResource("RectangleShape2D_floor")
+
+[node name="Ceiling" type="CollisionShape2D" parent="Solids"]
+position = Vector2(1100, 80)
+shape = SubResource("RectangleShape2D_ceil")
+
+[node name="LeftWall" type="CollisionShape2D" parent="Solids"]
+position = Vector2(40, 280)
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="RightWall" type="CollisionShape2D" parent="Solids"]
+position = Vector2(2160, 280)
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="Step0" type="CollisionShape2D" parent="Solids"]
+position = Vector2(760, 438)
+shape = SubResource("RectangleShape2D_step")
+
+[node name="Step1" type="CollisionShape2D" parent="Solids"]
+position = Vector2(1480, 438)
+shape = SubResource("RectangleShape2D_step")
+
+[node name="PoisonTrench0" parent="." instance=ExtResource("6_poison")]
+position = Vector2(760, 550)
+
+[node name="PoisonTrench1" parent="." instance=ExtResource("6_poison")]
+position = Vector2(1480, 550)
+
+[node name="GillSacA" type="Node2D" parent="."]
+position = Vector2(560, 390)
+z_index = -4
+script = ExtResource("periph_anomaly")
+mode = 0
+texture = ExtResource("tex_gill_sac")
+hframes = 4
+step_fps = 6.0
+watch_distance = 240.0
+
+[node name="GillSacB" type="Node2D" parent="."]
+position = Vector2(1660, 390)
+z_index = -4
+script = ExtResource("periph_anomaly")
+mode = 0
+texture = ExtResource("tex_gill_sac")
+hframes = 4
+step_fps = 6.0
+watch_distance = 240.0
+
+[node name="Skater0" parent="." instance=ExtResource("7_skater")]
+position = Vector2(1040, 559)
+
+[node name="Skater1" parent="." instance=ExtResource("7_skater")]
+position = Vector2(1240, 559)
+
+[node name="Skater2" parent="." instance=ExtResource("7_skater")]
+position = Vector2(1740, 559)
+
+[node name="ToP14" type="Area2D" parent="."]
+position = Vector2(30, 480)
+script = ExtResource("3_door")
+target_scene = "res://scenes/rooms/ch01/P14.tscn"
+target_spawn = &"from_p22"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ToP14"]
+shape = SubResource("RectangleShape2D_door")
+
+[node name="ToP23" type="Area2D" parent="."]
+position = Vector2(2170, 480)
+script = ExtResource("3_door")
+target_scene = "res://scenes/rooms/ch01/P23.tscn"
+target_spawn = &"from_p22"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ToP23"]
+shape = SubResource("RectangleShape2D_door")
+
+[node name="Spawns" type="Node2D" parent="."]
+
+[node name="from_p14" type="Marker2D" parent="Spawns"]
+position = Vector2(180, 559)
+
+[node name="from_p23" type="Marker2D" parent="Spawns"]
+position = Vector2(2020, 559)
+
+[node name="Player" parent="." instance=ExtResource("4_player")]
+position = Vector2(180, 559)
+
+[node name="SanityOverlay" parent="." instance=ExtResource("5_overlay")]
+
+[node name="IceBridge0" type="StaticBody2D" parent="."]
+script = ExtResource("mv_crumble_bridge")
+position = Vector2(1120, 438)
+bridge_width = 180.0
+use_ice_visual = true
+
+[node name="FrostSquallW" type="Area2D" parent="."]
+script = ExtResource("mv_biome_hazard")
+position = Vector2(460, 516)
+hazard_kind = 2
+phase_offset = 0.0
+
+[node name="FrostSquallE" type="Area2D" parent="."]
+script = ExtResource("mv_biome_hazard")
+position = Vector2(1760, 516)
+hazard_kind = 2
+phase_offset = 1.6
+
+[node name="PermafrostSeam" type="StaticBody2D" parent="."]
+script = ExtResource("mv_mole_seam")
+position = Vector2(1120, 560)
+seam_width = 136.0
+seam_height = 44.0
+persistent_flag = &"p22_ice_seam_open"
+
+[node name="HiddenCacheP22" type="Area2D" parent="."]
+script = ExtResource("mv_hidden_cache")
+position = Vector2(1120, 602)
+cache_id = "cache_p22_frost_vault"
+required_flag = &"p22_ice_seam_open"
+
+[node name="MVTrimLayer" type="TileMapLayer" parent="."]
+z_index = -1
+texture_filter = 1
+tile_map_data = PackedByteArray("AAAMABEAAAAAAAMAAAANABEAAAABAAMAAAAOABEAAAACAAMAAAAPABEAAAADAAMAAAAQABEAAAAAAAMAAAARABEAAAABAAMAAAAfAA4AAAAAAAMAAAAgAA4AAAABAAMAAAAgABEAAAAAAAMAAAAhAA4AAAACAAMAAAAhABEAAAABAAMAAAAiAA4AAAADAAMAAAAiABEAAAACAAMAAAAjAA4AAAAAAAMAAAAjABEAAAADAAMAAAAkAA4AAAABAAMAAAAkABEAAAAAAAMAAAAlAA4AAAACAAMAAAAlABEAAAABAAMAAAAmAA4AAAADAAMAAAA0ABEAAAAAAAMAAAA1ABEAAAABAAMAAAA2ABEAAAACAAMAAAA3ABEAAAADAAMAAAA4ABEAAAAAAAMAAAA5ABEAAAABAAMAAAA=")
+tile_set = ExtResource("mv_tileset")

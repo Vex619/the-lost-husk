@@ -1,0 +1,128 @@
+[gd_resource type="AudioBusLayout" format=3 uid="uid://dnifqnvtmnaca"]
+
+[sub_resource type="AudioEffectLimiter" id="AudioEffectLimiter_master"]
+resource_name = "Limiter"
+ceiling_db = -1.5
+threshold_db = -2.0
+
+[sub_resource type="AudioEffectReverb" id="AudioEffectReverb_amb"]
+resource_name = "Reverb"
+room_size = 0.72
+damping = 0.62
+spread = 0.85
+wet = 0.28
+
+[sub_resource type="AudioEffectLowPassFilter" id="AudioEffectLowPassFilter_amb"]
+resource_name = "LowPassFilter"
+cutoff_hz = 18000.0
+resonance = 0.45
+
+[sub_resource type="AudioEffectDistortion" id="AudioEffectDistortion_amb"]
+resource_name = "Distortion"
+
+[sub_resource type="AudioEffectPhaser" id="AudioEffectPhaser_amb"]
+resource_name = "Phaser"
+range_min_hz = 220.0
+range_max_hz = 950.0
+rate_hz = 0.18
+feedback = 0.28
+depth = 0.32
+
+[sub_resource type="AudioEffectReverb" id="AudioEffectReverb_sfx"]
+resource_name = "Reverb"
+room_size = 0.38
+damping = 0.55
+wet = 0.16
+
+[sub_resource type="AudioEffectReverb" id="AudioEffectReverb_voices"]
+resource_name = "Reverb"
+room_size = 0.52
+damping = 0.68
+wet = 0.26
+
+[sub_resource type="AudioEffectEQ6" id="AudioEffectEQ6_voices"]
+resource_name = "EQ6"
+band_db/32_hz = -8.0
+band_db/100_hz = -4.0
+band_db/320_hz = 1.5
+band_db/1000_hz = 2.0
+band_db/3200_hz = -2.5
+band_db/10000_hz = -10.0
+
+[sub_resource type="AudioEffectLowPassFilter" id="AudioEffectLowPassFilter_heart"]
+resource_name = "LowPassFilter"
+cutoff_hz = 240.0
+
+[sub_resource type="AudioEffectDelay" id="AudioEffectDelay_psycho"]
+resource_name = "Delay"
+tap1_delay_ms = 240.0
+tap1_level_db = -14.0
+tap2_delay_ms = 430.0
+tap2_level_db = -20.0
+feedback_active = true
+feedback_delay_ms = 310.0
+feedback_level_db = -18.0
+
+[resource]
+bus/0/effect/0/effect = SubResource("AudioEffectLimiter_master")
+bus/0/effect/0/enabled = true
+bus/1/name = &"Ambience"
+bus/1/solo = false
+bus/1/mute = false
+bus/1/bypass_fx = false
+bus/1/volume_db = 0.0
+bus/1/send = &"AmbienceDuck"
+bus/1/effect/0/effect = SubResource("AudioEffectReverb_amb")
+bus/1/effect/0/enabled = true
+bus/1/effect/1/effect = SubResource("AudioEffectLowPassFilter_amb")
+bus/1/effect/1/enabled = true
+bus/1/effect/2/effect = SubResource("AudioEffectDistortion_amb")
+bus/1/effect/2/enabled = false
+bus/1/effect/3/effect = SubResource("AudioEffectPhaser_amb")
+bus/1/effect/3/enabled = false
+bus/2/name = &"SFX"
+bus/2/solo = false
+bus/2/mute = false
+bus/2/bypass_fx = false
+bus/2/volume_db = 0.0
+bus/2/send = &"Master"
+bus/2/effect/0/effect = SubResource("AudioEffectReverb_sfx")
+bus/2/effect/0/enabled = true
+bus/3/name = &"Voices"
+bus/3/solo = false
+bus/3/mute = false
+bus/3/bypass_fx = false
+bus/3/volume_db = 0.0
+bus/3/send = &"Master"
+bus/3/effect/0/effect = SubResource("AudioEffectReverb_voices")
+bus/3/effect/0/enabled = true
+bus/3/effect/1/effect = SubResource("AudioEffectEQ6_voices")
+bus/3/effect/1/enabled = true
+bus/4/name = &"HeartSub"
+bus/4/solo = false
+bus/4/mute = false
+bus/4/bypass_fx = false
+bus/4/volume_db = 0.0
+bus/4/send = &"Master"
+bus/4/effect/0/effect = SubResource("AudioEffectLowPassFilter_heart")
+bus/4/effect/0/enabled = true
+bus/5/name = &"Psycho"
+bus/5/solo = false
+bus/5/mute = false
+bus/5/bypass_fx = false
+bus/5/volume_db = 0.0
+bus/5/send = &"Master"
+bus/5/effect/0/effect = SubResource("AudioEffectDelay_psycho")
+bus/5/effect/0/enabled = true
+bus/6/name = &"AmbienceDuck"
+bus/6/solo = false
+bus/6/mute = false
+bus/6/bypass_fx = false
+bus/6/volume_db = 0.0
+bus/6/send = &"Master"
+bus/7/name = &"UI"
+bus/7/solo = false
+bus/7/mute = false
+bus/7/bypass_fx = false
+bus/7/volume_db = 0.0
+bus/7/send = &"Master"

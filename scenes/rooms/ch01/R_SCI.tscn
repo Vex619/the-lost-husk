@@ -1,0 +1,318 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/room.gd" id="1_room"]
+
+[ext_resource type="Script" path="res://scripts/world/greybox_solid.gd" id="2_solid"]
+
+[ext_resource type="Script" path="res://scripts/world/door_trigger.gd" id="3_door"]
+
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="4_player"]
+
+[ext_resource type="PackedScene" path="res://scenes/ui/sanity_overlay.tscn" id="5_overlay"]
+
+[ext_resource type="Script" path="res://scripts/world/npc_dialogue.gd" id="7_npc"]
+
+[ext_resource type="Script" path="res://scripts/world/pixel_backdrop.gd" id="pb_backdrop"]
+
+[ext_resource type="Script" path="res://scripts/world/bunker_atmosphere.gd" id="ba_atmo"]
+
+[ext_resource type="Texture2D" path="res://assets/props/npc_scientist.png" id="tex_npc_sci"]
+
+[ext_resource type="Script" path="res://scripts/environment/rot_prop.gd" id="rot_prop"]
+
+[ext_resource type="PackedScene" path="res://scenes/effects/spore_ash.tscn" id="fx_spore"]
+
+
+[ext_resource type="Script" path="res://scripts/resources/dialogue_entry.gd" id="dlg_entry"]
+
+[ext_resource type="Script" path="res://scripts/environment/hand_drawn_prop.gd" id="hd_prop"]
+
+[ext_resource type="Texture2D" path="res://assets/art/ch01/murals/lab_portrait_hollow.png" id="tex_portrait_hollow"]
+
+[ext_resource type="Texture2D" path="res://assets/art/ch01/murals/lab_dissection_plate.png" id="tex_dissection"]
+
+[ext_resource type="Texture2D" path="res://assets/art/ch01/lab/specimen_jar_boil.png" id="tex_jar"]
+
+[ext_resource type="Texture2D" path="res://assets/art/ch01/lab/surgical_hooks_boil.png" id="tex_hooks"]
+
+[ext_resource type="Texture2D" path="res://assets/art/ch01/lab/containment_plaque.png" id="tex_plaque"]
+
+[ext_resource type="Texture2D" path="res://assets/art/ch01/biomes/lab_tile_oxblood_bg.png" id="tex_oxblood_bg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s0"]
+size = Vector2(1440, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s1"]
+size = Vector2(1440, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s2"]
+size = Vector2(80, 560)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s3"]
+size = Vector2(80, 560)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s4"]
+size = Vector2(200, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ToP2"]
+size = Vector2(60, 160)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ToP3"]
+size = Vector2(60, 160)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_npc"]
+size = Vector2(360, 200)
+
+[sub_resource type="Gradient" id="Gradient_npc_glow"]
+colors = PackedColorArray(1, 1, 1, 0.85, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_npc_glow"]
+gradient = SubResource("Gradient_npc_glow")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="Resource" id="DialogueEntry_s0"]
+script = ExtResource("dlg_entry")
+normal_text = "Don't scrape the walls. They remember how to breathe."
+low_sanity_text = "Stop breathing so loud. The walls are counting your ribs."
+
+[sub_resource type="Resource" id="DialogueEntry_s1"]
+script = ExtResource("dlg_entry")
+normal_text = "The city drowned in its own spores years ago... and something still rings the cistern bell in P5."
+low_sanity_text = "The bell in P5 rings once for every name the spores swallowed. Yours is next."
+
+[sub_resource type="Resource" id="DialogueEntry_s2"]
+script = ExtResource("dlg_entry")
+normal_text = "Take the east drop. Whatever stole the Containment override key drags a wet trail through the middle lab."
+low_sanity_text = "Follow the wet trail east. Don't look down when it drags back."
+
+[sub_resource type="Resource" id="DialogueEntry_sm0"]
+script = ExtResource("dlg_entry")
+normal_text = "Stop right there. You smell like guard uniform and boiled glass. Step closer if you want to explain it."
+low_sanity_text = "Your coat is wearing another man's shoulders. Speak before the bell rings."
+
+[sub_resource type="Resource" id="DialogueEntry_sm1"]
+script = ExtResource("dlg_entry")
+normal_text = "R12 stays bolted for a reason. Do not feed it another quiet animal."
+low_sanity_text = "Seven slits above the floor already have your height written down."
+
+[node name="Room" type="Node2D" node_paths=PackedStringArray("player", "darkness_rect")]
+script = ExtResource("1_room")
+player = NodePath("Player")
+darkness_rect = NodePath("SanityOverlay/DarknessVignette")
+room_id = &"R_SCI"
+room_size = Vector2(1440, 800)
+
+[node name="PixelBackdrop" type="Node2D" parent="."]
+script = ExtResource("pb_backdrop")
+room_size = Vector2(1440, 800)
+theme = &"oxblood_lab"
+tiled_bg_texture = ExtResource("tex_oxblood_bg")
+mist_centers = PackedVector2Array(420, 430, 1020, 430)
+lantern_positions = PackedVector2Array(360, 180, 1040, 180)
+modulate = Color(1, 1, 1, 1)
+
+[node name="BunkerAtmosphere" type="Node2D" parent="."]
+script = ExtResource("ba_atmo")
+room_size = Vector2(1440, 800)
+shaft_x_positions = PackedFloat32Array(360, 1020)
+shaft_color = Color(0.133, 0.188, 0.169, 0.036)
+fog_alpha = 0.38
+fog_color = Color(0.133, 0.188, 0.169, 1)
+fog_pixel_size = 4.0
+fog_bayer_mode = 2
+fog_step_fps = 6.0
+fog_light_points = PackedVector2Array(380, 680, 1060, 680)
+wet_floor_world_y = 720.0
+wet_strength = 0.32
+
+[node name="HandDrawnArt" type="Node2D" parent="."]
+
+[node name="LabPortraitHollow" type="Node2D" parent="HandDrawnArt"]
+script = ExtResource("hd_prop")
+position = Vector2(470, 450)
+texture = ExtResource("tex_portrait_hollow")
+layer_preset = -5
+biome_tag = &"clinical_painting"
+prop_scale = Vector2(0.56, 0.56)
+anchor_bottom = false
+eye_sockets = PackedVector2Array(-25, -52, 24, -52)
+eye_scale = 0.145
+eye_seed_base = 901
+
+[node name="LabDissectionPlate" type="Node2D" parent="HandDrawnArt"]
+script = ExtResource("hd_prop")
+position = Vector2(790, 445)
+texture = ExtResource("tex_dissection")
+layer_preset = -5
+biome_tag = &"clinical_painting"
+prop_scale = Vector2(0.5, 0.5)
+anchor_bottom = false
+
+[node name="LabPlaque" type="Node2D" parent="HandDrawnArt"]
+script = ExtResource("hd_prop")
+position = Vector2(1185, 455)
+texture = ExtResource("tex_plaque")
+layer_preset = -5
+biome_tag = &"clinical_lab"
+prop_scale = Vector2(0.66, 0.66)
+anchor_bottom = false
+
+[node name="SurgicalHooksW" type="Node2D" parent="HandDrawnArt"]
+script = ExtResource("hd_prop")
+position = Vector2(285, 173.3)
+texture = ExtResource("tex_hooks")
+hframes = 3
+enable_sway = true
+layer_preset = -3
+biome_tag = &"clinical_lab"
+prop_scale = Vector2(0.76, 0.76)
+anchor_bottom = false
+
+[node name="SurgicalHooksE" type="Node2D" parent="HandDrawnArt"]
+script = ExtResource("hd_prop")
+position = Vector2(960, 168.2)
+texture = ExtResource("tex_hooks")
+hframes = 3
+enable_sway = true
+layer_preset = -3
+biome_tag = &"clinical_lab"
+prop_scale = Vector2(0.72, 0.72)
+anchor_bottom = false
+
+[node name="SpecimenJarA" type="Node2D" parent="HandDrawnArt"]
+script = ExtResource("hd_prop")
+position = Vector2(255, 720)
+texture = ExtResource("tex_jar")
+hframes = 3
+layer_preset = -2
+biome_tag = &"clinical_lab"
+prop_scale = Vector2(0.72, 0.72)
+
+[node name="SpecimenJarB" type="Node2D" parent="HandDrawnArt"]
+script = ExtResource("hd_prop")
+position = Vector2(605, 720)
+texture = ExtResource("tex_jar")
+hframes = 3
+layer_preset = -2
+biome_tag = &"clinical_lab"
+prop_scale = Vector2(0.66, 0.66)
+
+[node name="SpecimenJarC" type="Node2D" parent="HandDrawnArt"]
+script = ExtResource("hd_prop")
+position = Vector2(1215, 720)
+texture = ExtResource("tex_jar")
+hframes = 3
+layer_preset = -2
+biome_tag = &"clinical_lab"
+prop_scale = Vector2(0.74, 0.74)
+
+[node name="RotProps" type="Node2D" parent="."]
+
+[node name="ApothecaryArch" type="Node2D" parent="RotProps"]
+script = ExtResource("rot_prop")
+position = Vector2(1060, 720)
+kind = 3
+prop_seed = 401
+prop_scale = 1.12
+z_index = -2
+
+[node name="SporeAsh" parent="RotProps" instance=ExtResource("fx_spore")]
+position = Vector2(720, 420)
+z_index = 3
+
+[node name="Solids" type="StaticBody2D" parent="."]
+script = ExtResource("2_solid")
+palette_preset = &"oxblood"
+
+[node name="Shape0" type="CollisionShape2D" parent="Solids"]
+position = Vector2(720, 760)
+shape = SubResource("RectangleShape2D_s0")
+
+[node name="Shape1" type="CollisionShape2D" parent="Solids"]
+position = Vector2(720, 40)
+shape = SubResource("RectangleShape2D_s1")
+
+[node name="Shape2" type="CollisionShape2D" parent="Solids"]
+position = Vector2(40, 280)
+shape = SubResource("RectangleShape2D_s2")
+
+[node name="Shape3" type="CollisionShape2D" parent="Solids"]
+position = Vector2(1400, 280)
+shape = SubResource("RectangleShape2D_s3")
+
+[node name="Shape4" type="CollisionShape2D" parent="Solids"]
+position = Vector2(760, 690)
+shape = SubResource("RectangleShape2D_s4")
+
+[node name="ToP2" type="Area2D" parent="."]
+position = Vector2(30, 640)
+script = ExtResource("3_door")
+target_scene = "res://scenes/rooms/ch01/P2.tscn"
+target_spawn = &"from_rsci"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ToP2"]
+shape = SubResource("RectangleShape2D_ToP2")
+
+[node name="ToP3" type="Area2D" parent="."]
+position = Vector2(1410, 640)
+script = ExtResource("3_door")
+target_scene = "res://scenes/rooms/ch01/P3.tscn"
+target_spawn = &"from_rsci"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ToP3"]
+shape = SubResource("RectangleShape2D_ToP3")
+
+[node name="Spawns" type="Node2D" parent="."]
+
+[node name="from_p2" type="Marker2D" parent="Spawns"]
+position = Vector2(200, 719)
+
+[node name="from_p3" type="Marker2D" parent="Spawns"]
+position = Vector2(1260, 719)
+
+[node name="Scientist" type="Area2D" parent="." node_paths=PackedStringArray("label")]
+position = Vector2(1060, 720)
+script = ExtResource("7_npc")
+lines = PackedStringArray("Don't scrape the walls. They remember how to breathe.", "The city drowned in its own spores years ago... and something still rings the cistern bell in P5.", "Take the east drop. Whatever stole the Containment override key drags a wet trail through the middle lab.")
+meet_flag = &"scientist_met"
+label = NodePath("Line")
+dialogue_graph_id = "scientist_rsci"
+interact_hint = "[E] SPEAK"
+entries = Array[ExtResource("dlg_entry")]([SubResource("DialogueEntry_s0"), SubResource("DialogueEntry_s1"), SubResource("DialogueEntry_s2")])
+morality_entries = Array[ExtResource("dlg_entry")]([SubResource("DialogueEntry_sm0"), SubResource("DialogueEntry_sm1")])
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Scientist"]
+position = Vector2(0, -100)
+shape = SubResource("RectangleShape2D_npc")
+
+[node name="Sprite2D" type="Sprite2D" parent="Scientist"]
+texture_filter = 1
+position = Vector2(0, -44)
+scale = Vector2(1.4, 1.4)
+texture = ExtResource("tex_npc_sci")
+
+[node name="NpcLight" type="PointLight2D" parent="Scientist"]
+position = Vector2(36, -34)
+color = Color(0.227, 1, 0.612, 1)
+energy = 1.05
+texture = SubResource("GradientTexture2D_npc_glow")
+texture_scale = 2.6
+
+[node name="Line" type="Label" parent="Scientist"]
+z_index = 5
+offset_left = -340.0
+offset_top = -205.0
+offset_right = 340.0
+offset_bottom = -135.0
+theme_override_colors/font_color = Color(0.76, 0.96, 1, 0.96)
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Player" parent="." instance=ExtResource("4_player")]
+position = Vector2(200, 200)
+
+[node name="SanityOverlay" parent="." instance=ExtResource("5_overlay")]

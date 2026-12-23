@@ -1,0 +1,529 @@
+{
+  "graphs": {
+    "scientist_rsci": {
+      "start": "sci_open",
+      "vars": {
+        "sanity": 100,
+        "human_corpses": 0,
+        "creature_corpses": 0,
+        "shapeshift_count": 0,
+        "seals": 0,
+        "deaths": 0,
+        "sci_confessed_hunger": false,
+        "sci_swore_restraint": false,
+        "sci_asked_origin": false,
+        "scientist_met": false
+      },
+      "nodes": {
+        "sci_open": {
+          "speaker": "SPEAKER_SCIENTIST",
+          "line": "DLG_SCI_OPEN",
+          "set": {
+            "scientist_met": true
+          },
+          "choices": [
+            {
+              "text": "OPT_SCI_SMELL_CORPSES",
+              "to": "sci_blood_notice",
+              "if": "human_corpses >= 2"
+            },
+            {
+              "text": "OPT_SCI_SEALS_MOVED",
+              "to": "sci_seals_notice",
+              "if": "seals >= 1 and human_corpses < 2"
+            },
+            {
+              "text": "OPT_SCI_LOW_SANITY",
+              "to": "sci_low_sanity",
+              "if": "sanity < 40 and human_corpses < 2 and seals < 1"
+            },
+            {
+              "text": "OPT_SCI_ASK_ORIGIN",
+              "to": "sci_origin",
+              "set": {
+                "sci_asked_origin": true
+              }
+            },
+            {
+              "text": "OPT_SCI_COMMIT_RESTRAINT",
+              "to": "sci_restraint",
+              "set": {
+                "sci_swore_restraint": true
+              }
+            },
+            {
+              "text": "OPT_SCI_CONFESS_HUNGER",
+              "to": "sci_hunger",
+              "set": {
+                "sci_confessed_hunger": true
+              }
+            },
+            {
+              "text": "OPT_LEAVE",
+              "to": "sci_end"
+            }
+          ]
+        },
+        "sci_blood_notice": {
+          "speaker": "SPEAKER_SCIENTIST",
+          "line": "DLG_SCI_BLOOD_NOTICE",
+          "next": "sci_blood_followup"
+        },
+        "sci_blood_followup": {
+          "speaker": "SPEAKER_SCIENTIST",
+          "line": "DLG_SCI_BLOOD_FOLLOWUP",
+          "choices": [
+            {
+              "text": "OPT_SCI_CONFESS_HUNGER",
+              "to": "sci_hunger",
+              "set": {
+                "sci_confessed_hunger": true
+              }
+            },
+            {
+              "text": "OPT_SCI_COMMIT_RESTRAINT",
+              "to": "sci_restraint",
+              "set": {
+                "sci_swore_restraint": true
+              }
+            },
+            {
+              "text": "OPT_LEAVE",
+              "to": "sci_end"
+            }
+          ]
+        },
+        "sci_seals_notice": {
+          "speaker": "SPEAKER_SCIENTIST",
+          "line": "DLG_SCI_SEALS_NOTICE",
+          "choices": [
+            {
+              "text": "OPT_SCI_ASK_ORIGIN",
+              "to": "sci_origin",
+              "set": {
+                "sci_asked_origin": true
+              }
+            },
+            {
+              "text": "OPT_SCI_COMMIT_RESTRAINT",
+              "to": "sci_restraint",
+              "set": {
+                "sci_swore_restraint": true
+              }
+            },
+            {
+              "text": "OPT_LEAVE",
+              "to": "sci_end"
+            }
+          ]
+        },
+        "sci_low_sanity": {
+          "speaker": "SPEAKER_SCIENTIST",
+          "line": "DLG_SCI_LOW_SANITY",
+          "next": "sci_origin"
+        },
+        "sci_origin": {
+          "speaker": "SPEAKER_SCIENTIST",
+          "line": "DLG_SCI_ORIGIN",
+          "next": "sci_bell_ground"
+        },
+        "sci_bell_ground": {
+          "speaker": "SPEAKER_SCIENTIST",
+          "line": "DLG_SCI_BELL_GROUND",
+          "choices": [
+            {
+              "text": "OPT_SCI_COMMIT_RESTRAINT",
+              "to": "sci_restraint",
+              "set": {
+                "sci_swore_restraint": true
+              }
+            },
+            {
+              "text": "OPT_SCI_CONFESS_HUNGER",
+              "to": "sci_hunger",
+              "set": {
+                "sci_confessed_hunger": true
+              }
+            },
+            {
+              "text": "OPT_LEAVE",
+              "to": "sci_end"
+            }
+          ]
+        },
+        "sci_restraint": {
+          "speaker": "SPEAKER_SCIENTIST",
+          "line": "DLG_SCI_RESTRAINT",
+          "next": "sci_end"
+        },
+        "sci_hunger": {
+          "speaker": "SPEAKER_SCIENTIST",
+          "line": "DLG_SCI_HUNGER",
+          "next": "sci_end"
+        },
+        "sci_end": {
+          "end": true
+        }
+      }
+    },
+    "voss_p6": {
+      "start": "voss_open",
+      "vars": {
+        "sanity": 100,
+        "has_boss_key": false,
+        "seals": 0,
+        "human_corpses": 0,
+        "rat_king_dead": false,
+        "shapeshift_count": 0,
+        "voss_confronted_dome": false,
+        "voss_embraced_shift": false,
+        "voss_kept_silence": false,
+        "voss_met": false
+      },
+      "nodes": {
+        "voss_open": {
+          "speaker": "SPEAKER_VOSS",
+          "line": "DLG_VOSS_OPEN",
+          "set": {
+            "voss_met": true
+          },
+          "choices": [
+            {
+              "text": "OPT_VOSS_KEY_READY",
+              "to": "voss_has_key",
+              "if": "has_boss_key == true"
+            },
+            {
+              "text": "OPT_VOSS_TWO_SEALS",
+              "to": "voss_shaft_shift",
+              "if": "seals >= 2"
+            },
+            {
+              "text": "OPT_VOSS_RAT_KING",
+              "to": "voss_rat_king",
+              "if": "rat_king_dead == true"
+            },
+            {
+              "text": "OPT_VOSS_HUNGER_HINT",
+              "to": "voss_unsteady",
+              "if": "human_corpses >= 2 or sanity < 40"
+            },
+            {
+              "text": "OPT_VOSS_ASK_DOME",
+              "to": "voss_dome",
+              "set": {
+                "voss_confronted_dome": true
+              }
+            },
+            {
+              "text": "OPT_VOSS_EMBRACE_SHIFT",
+              "to": "voss_shift_line",
+              "set": {
+                "voss_embraced_shift": true
+              }
+            },
+            {
+              "text": "OPT_VOSS_STAY_QUIET",
+              "to": "voss_silence",
+              "set": {
+                "voss_kept_silence": true
+              }
+            }
+          ]
+        },
+        "voss_has_key": {
+          "speaker": "SPEAKER_VOSS",
+          "line": "DLG_VOSS_HAS_KEY",
+          "choices": [
+            {
+              "text": "OPT_VOSS_ASK_DOME",
+              "to": "voss_dome",
+              "set": {
+                "voss_confronted_dome": true
+              }
+            },
+            {
+              "text": "OPT_VOSS_EMBRACE_SHIFT",
+              "to": "voss_shift_line",
+              "set": {
+                "voss_embraced_shift": true
+              }
+            },
+            {
+              "text": "OPT_LEAVE",
+              "to": "voss_end"
+            }
+          ]
+        },
+        "voss_shaft_shift": {
+          "speaker": "SPEAKER_VOSS",
+          "line": "DLG_VOSS_SHAFT_SHIFT",
+          "next": "voss_dome"
+        },
+        "voss_rat_king": {
+          "speaker": "SPEAKER_VOSS",
+          "line": "DLG_VOSS_RAT_KING",
+          "choices": [
+            {
+              "text": "OPT_VOSS_EMBRACE_SHIFT",
+              "to": "voss_shift_line",
+              "set": {
+                "voss_embraced_shift": true
+              }
+            },
+            {
+              "text": "OPT_VOSS_STAY_QUIET",
+              "to": "voss_silence",
+              "set": {
+                "voss_kept_silence": true
+              }
+            }
+          ]
+        },
+        "voss_unsteady": {
+          "speaker": "SPEAKER_VOSS",
+          "line": "DLG_VOSS_UNSTEADY",
+          "choices": [
+            {
+              "text": "OPT_VOSS_EMBRACE_SHIFT",
+              "to": "voss_shift_line",
+              "set": {
+                "voss_embraced_shift": true
+              }
+            },
+            {
+              "text": "OPT_VOSS_ASK_DOME",
+              "to": "voss_dome",
+              "set": {
+                "voss_confronted_dome": true
+              }
+            }
+          ]
+        },
+        "voss_dome": {
+          "speaker": "SPEAKER_VOSS",
+          "line": "DLG_VOSS_DOME",
+          "next": "voss_end"
+        },
+        "voss_shift_line": {
+          "speaker": "SPEAKER_VOSS",
+          "line": "DLG_VOSS_SHIFT_LINE",
+          "next": "voss_end"
+        },
+        "voss_silence": {
+          "speaker": "SPEAKER_VOSS",
+          "line": "DLG_VOSS_SILENCE",
+          "next": "voss_end"
+        },
+        "voss_end": {
+          "end": true
+        }
+      }
+    },
+    "quarantine_log_p21": {
+      "start": "log_boot",
+      "vars": {
+        "human_corpses": 0,
+        "assimilation_pct": 0,
+        "p21_quarantine_log": false,
+        "p21_purged_record": false,
+        "p21_copied_schematic": false
+      },
+      "nodes": {
+        "log_boot": {
+          "speaker": "SPEAKER_LOG_P21",
+          "line": "DLG_LOG_BOOT",
+          "set": {
+            "p21_quarantine_log": true
+          },
+          "next": "log_subjects"
+        },
+        "log_subjects": {
+          "speaker": "SPEAKER_LOG_P21",
+          "line": "DLG_LOG_SUBJECTS",
+          "next": "log_shoebill"
+        },
+        "log_shoebill": {
+          "speaker": "SPEAKER_LOG_P21",
+          "line": "DLG_LOG_SHOEBILL",
+          "choices": [
+            {
+              "text": "OPT_LOG_CHECK_ASSIMILATION",
+              "to": "log_biometrics_high",
+              "if": "human_corpses >= 2 or assimilation_pct >= 30"
+            },
+            {
+              "text": "OPT_LOG_PURGE",
+              "to": "log_purged",
+              "set": {
+                "p21_purged_record": true
+              }
+            },
+            {
+              "text": "OPT_LOG_COPY",
+              "to": "log_copied",
+              "set": {
+                "p21_copied_schematic": true
+              }
+            },
+            {
+              "text": "OPT_CLOSE_TERMINAL",
+              "to": "log_end"
+            }
+          ]
+        },
+        "log_biometrics_high": {
+          "speaker": "SPEAKER_LOG_P21",
+          "line": "DLG_LOG_BIOMETRICS_HIGH",
+          "choices": [
+            {
+              "text": "OPT_LOG_PURGE",
+              "to": "log_purged",
+              "set": {
+                "p21_purged_record": true
+              }
+            },
+            {
+              "text": "OPT_LOG_COPY",
+              "to": "log_copied",
+              "set": {
+                "p21_copied_schematic": true
+              }
+            },
+            {
+              "text": "OPT_CLOSE_TERMINAL",
+              "to": "log_end"
+            }
+          ]
+        },
+        "log_purged": {
+          "speaker": "SPEAKER_LOG_P21",
+          "line": "DLG_LOG_PURGED",
+          "next": "log_end"
+        },
+        "log_copied": {
+          "speaker": "SPEAKER_LOG_P21",
+          "line": "DLG_LOG_COPIED",
+          "next": "log_end"
+        },
+        "log_end": {
+          "end": true
+        }
+      }
+    },
+    "archive_terminal_r17": {
+      "start": "arch_open",
+      "vars": {
+        "assimilation_pct": 0,
+        "human_corpses": 0,
+        "p21_quarantine_log": false,
+        "caches": 0,
+        "deaths": 0,
+        "rat_king_dead": false,
+        "r17_rejected_specimen": false,
+        "true_ending_witnessed": false
+      },
+      "nodes": {
+        "arch_open": {
+          "speaker": "SPEAKER_ARCHIVE_R17",
+          "line": "DLG_ARCH_OPEN",
+          "choices": [
+            {
+              "text": "OPT_ARCH_SCAN_BIOMETRIC",
+              "to": "arch_reject",
+              "if": "assimilation_pct >= 65 or human_corpses >= 4",
+              "set": {
+                "r17_rejected_specimen": true
+              }
+            },
+            {
+              "text": "OPT_ARCH_READ_FLOORPLAN",
+              "to": "arch_floorplan",
+              "if": "assimilation_pct < 65 and human_corpses < 4"
+            },
+            {
+              "text": "OPT_ARCH_CHECK_LEDGER",
+              "to": "arch_ledger",
+              "if": "p21_quarantine_log == true or caches >= 2 or deaths >= 3 or rat_king_dead == true"
+            },
+            {
+              "text": "OPT_CLOSE_TERMINAL",
+              "to": "arch_end"
+            }
+          ]
+        },
+        "arch_reject": {
+          "speaker": "SPEAKER_ARCHIVE_R17",
+          "line": "DLG_ARCH_REJECT",
+          "next": "arch_reject_room"
+        },
+        "arch_reject_room": {
+          "speaker": "SPEAKER_ARCHIVE_R17",
+          "line": "DLG_ARCH_REJECT_ROOM",
+          "next": "arch_end"
+        },
+        "arch_ledger": {
+          "speaker": "SPEAKER_ARCHIVE_R17",
+          "line": "DLG_ARCH_LEDGER",
+          "choices": [
+            {
+              "text": "OPT_ARCH_READ_FLOORPLAN",
+              "to": "arch_floorplan",
+              "if": "assimilation_pct < 65 and human_corpses < 4"
+            },
+            {
+              "text": "OPT_ARCH_SCAN_BIOMETRIC",
+              "to": "arch_reject",
+              "if": "assimilation_pct >= 65 or human_corpses >= 4",
+              "set": {
+                "r17_rejected_specimen": true
+              }
+            },
+            {
+              "text": "OPT_CLOSE_TERMINAL",
+              "to": "arch_end"
+            }
+          ]
+        },
+        "arch_floorplan": {
+          "speaker": "SPEAKER_ARCHIVE_R17",
+          "line": "DLG_ARCH_FLOORPLAN",
+          "next": "arch_decision"
+        },
+        "arch_decision": {
+          "speaker": "SPEAKER_ARCHIVE_R17",
+          "line": "DLG_ARCH_DECISION",
+          "choices": [
+            {
+              "text": "OPT_ARCH_RECORD_WITNESS",
+              "to": "arch_witness_ok",
+              "set": {
+                "true_ending_witnessed": true
+              }
+            },
+            {
+              "text": "OPT_ARCH_WALK_BLIND",
+              "to": "arch_blind_ok",
+              "set": {
+                "true_ending_witnessed": false
+              }
+            }
+          ]
+        },
+        "arch_witness_ok": {
+          "speaker": "SPEAKER_ARCHIVE_R17",
+          "line": "DLG_ARCH_WITNESS_OK",
+          "next": "arch_end"
+        },
+        "arch_blind_ok": {
+          "speaker": "SPEAKER_ARCHIVE_R17",
+          "line": "DLG_ARCH_BLIND_OK",
+          "next": "arch_end"
+        },
+        "arch_end": {
+          "end": true
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,241 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/room.gd" id="1_room"]
+[ext_resource type="Script" path="res://scripts/world/greybox_solid.gd" id="2_solid"]
+[ext_resource type="Script" path="res://scripts/world/door_trigger.gd" id="3_door"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="4_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/sanity_overlay.tscn" id="5_overlay"]
+[ext_resource type="PackedScene" path="res://scenes/world/poison_zone.tscn" id="6_poison"]
+[ext_resource type="PackedScene" path="res://scenes/world/sanity_pickup.tscn" id="7_pickup"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/rime_skater.tscn" id="8_skater"]
+[ext_resource type="Script" path="res://scripts/world/pixel_backdrop.gd" id="pb_backdrop"]
+[ext_resource type="Script" path="res://scripts/world/bunker_atmosphere.gd" id="ba_atmo"]
+[ext_resource type="Script" path="res://scripts/environment/rot_prop.gd" id="rot_prop"]
+[ext_resource type="Script" path="res://scripts/environment/peripheral_anomaly.gd" id="periph_anomaly"]
+[ext_resource type="PackedScene" path="res://scenes/environment/watching_eye.tscn" id="eye_scene"]
+[ext_resource type="Texture2D" path="res://assets/art/ch01/biomes/ice_glacier_bg.png" id="tex_bg"]
+[ext_resource type="Texture2D" path="res://assets/art/ch01/prison/p11_cave_arachnid.png" id="tex_arachnid"]
+[ext_resource type="Script" path="res://scripts/world/vertical_updraft.gd" id="mv_updraft"]
+[ext_resource type="Script" path="res://scripts/world/bat_sonar_ceiling.gd" id="mv_bat_ceiling"]
+[ext_resource type="Script" path="res://scripts/world/hidden_cache.gd" id="mv_hidden_cache"]
+[ext_resource type="Script" path="res://scripts/world/biome_hazard.gd" id="mv_biome_hazard"]
+[ext_resource type="TileSet" path="res://assets/tiles/bunker_mv_tileset.tres" id="mv_tileset"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
+size = Vector2(1440, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ceil"]
+size = Vector2(1440, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l_top"]
+size = Vector2(80, 120)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l_bot"]
+size = Vector2(80, 1080)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r_wall"]
+size = Vector2(80, 1200)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ledge"]
+size = Vector2(360, 36)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_door"]
+size = Vector2(60, 160)
+
+[node name="Room" type="Node2D" node_paths=PackedStringArray("player", "darkness_rect")]
+script = ExtResource("1_room")
+player = NodePath("Player")
+darkness_rect = NodePath("SanityOverlay/DarknessVignette")
+room_id = &"P23"
+room_size = Vector2(1440, 1520)
+base_dread_override = 0.26
+tighten_vignette_scale = 0.82
+is_icy_terrain = true
+
+[node name="PixelBackdrop" type="Node2D" parent="."]
+script = ExtResource("pb_backdrop")
+room_size = Vector2(1440, 1520)
+theme = &"ice_glacier"
+tiled_bg_texture = ExtResource("tex_bg")
+modulate = Color(1, 1, 1, 1)
+
+[node name="BunkerAtmosphere" type="Node2D" parent="."]
+script = ExtResource("ba_atmo")
+room_size = Vector2(1440, 1520)
+shaft_x_positions = PackedFloat32Array(420, 1020)
+shaft_color = Color(0.133, 0.188, 0.169, 0.032)
+fog_alpha = 0.48
+fog_color = Color(0.133, 0.188, 0.169, 1)
+fog_pixel_size = 4.0
+fog_bayer_mode = 2
+fog_step_fps = 6.0
+fog_light_points = PackedVector2Array(420, 1380, 1020, 420)
+wet_floor_world_y = 1440.0
+wet_strength = 0.42
+
+[node name="HandDrawnArt" type="Node2D" parent="."]
+
+[node name="ChimneyEye0" parent="HandDrawnArt" instance=ExtResource("eye_scene")]
+z_index = -2
+position = Vector2(720, 1140)
+scale = Vector2(0.28, 0.28)
+eye_seed = 2301
+
+[node name="ChimneyEye1" parent="HandDrawnArt" instance=ExtResource("eye_scene")]
+z_index = -2
+position = Vector2(720, 620)
+scale = Vector2(0.28, 0.28)
+eye_seed = 2302
+
+[node name="RotProps" type="Node2D" parent="."]
+
+[node name="Tendon0" type="Node2D" parent="RotProps"]
+position = Vector2(460, 80)
+z_index = -1
+script = ExtResource("rot_prop")
+kind = 6
+prop_seed = 2310
+prop_scale = 1.25
+
+[node name="Tendon1" type="Node2D" parent="RotProps"]
+position = Vector2(980, 80)
+z_index = -1
+script = ExtResource("rot_prop")
+kind = 6
+prop_seed = 2311
+prop_scale = 1.25
+
+[node name="Solids" type="StaticBody2D" parent="."]
+script = ExtResource("2_solid")
+palette_preset = &"oxblood"
+
+[node name="Floor" type="CollisionShape2D" parent="Solids"]
+position = Vector2(720, 1480)
+shape = SubResource("RectangleShape2D_floor")
+
+[node name="Ceiling" type="CollisionShape2D" parent="Solids"]
+position = Vector2(720, 40)
+shape = SubResource("RectangleShape2D_ceil")
+
+[node name="LeftWallTop" type="CollisionShape2D" parent="Solids"]
+position = Vector2(40, 140)
+shape = SubResource("RectangleShape2D_l_top")
+
+[node name="LeftWallBot" type="CollisionShape2D" parent="Solids"]
+position = Vector2(40, 900)
+shape = SubResource("RectangleShape2D_l_bot")
+
+[node name="RightWall" type="CollisionShape2D" parent="Solids"]
+position = Vector2(1400, 680)
+shape = SubResource("RectangleShape2D_r_wall")
+
+[node name="Ledge1" type="CollisionShape2D" parent="Solids"]
+position = Vector2(960, 1270)
+shape = SubResource("RectangleShape2D_ledge")
+
+[node name="Ledge2" type="CollisionShape2D" parent="Solids"]
+position = Vector2(480, 1090)
+shape = SubResource("RectangleShape2D_ledge")
+
+[node name="Ledge3" type="CollisionShape2D" parent="Solids"]
+position = Vector2(960, 910)
+shape = SubResource("RectangleShape2D_ledge")
+
+[node name="Ledge4" type="CollisionShape2D" parent="Solids"]
+position = Vector2(480, 730)
+shape = SubResource("RectangleShape2D_ledge")
+
+[node name="Ledge5" type="CollisionShape2D" parent="Solids"]
+position = Vector2(960, 550)
+shape = SubResource("RectangleShape2D_ledge")
+
+[node name="LedgeTop" type="CollisionShape2D" parent="Solids"]
+position = Vector2(340, 380)
+shape = SubResource("RectangleShape2D_ledge")
+
+[node name="PoisonZone" parent="." instance=ExtResource("6_poison")]
+position = Vector2(520, 1430)
+
+[node name="CaveArachnidAnomaly" type="Node2D" parent="."]
+position = Vector2(680, 210)
+z_index = -3
+script = ExtResource("periph_anomaly")
+mode = 1
+texture = ExtResource("tex_arachnid")
+hframes = 4
+step_fps = 8.0
+dart_distance = 180.0
+dart_speed = 210.0
+
+[node name="SanityPickup" parent="." instance=ExtResource("7_pickup")]
+position = Vector2(480, 670)
+pickup_flag = &"pickup_p23_taken"
+pickup_id = "p23_vial"
+
+[node name="Skater0" parent="." instance=ExtResource("8_skater")]
+position = Vector2(960, 1251)
+
+[node name="Skater1" parent="." instance=ExtResource("8_skater")]
+position = Vector2(960, 891)
+
+[node name="Skater2" parent="." instance=ExtResource("8_skater")]
+position = Vector2(980, 1439)
+
+[node name="ToP22" type="Area2D" parent="."]
+position = Vector2(30, 280)
+script = ExtResource("3_door")
+target_scene = "res://scenes/rooms/ch01/P22.tscn"
+target_spawn = &"from_p23"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ToP22"]
+shape = SubResource("RectangleShape2D_door")
+
+[node name="ToP24" type="Area2D" parent="."]
+position = Vector2(1410, 1360)
+script = ExtResource("3_door")
+target_scene = "res://scenes/rooms/ch01/P24.tscn"
+target_spawn = &"from_p23"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ToP24"]
+shape = SubResource("RectangleShape2D_door")
+
+[node name="Spawns" type="Node2D" parent="."]
+
+[node name="from_p22" type="Marker2D" parent="Spawns"]
+position = Vector2(180, 361)
+
+[node name="from_p24" type="Marker2D" parent="Spawns"]
+position = Vector2(1260, 1439)
+
+[node name="Player" parent="." instance=ExtResource("4_player")]
+position = Vector2(180, 361)
+
+[node name="SanityOverlay" parent="." instance=ExtResource("5_overlay")]
+
+[node name="GlacialThermal" type="Area2D" parent="."]
+script = ExtResource("mv_updraft")
+position = Vector2(1260, 1440)
+column_height = 540.0
+
+[node name="IceAcousticShelf" type="StaticBody2D" parent="."]
+script = ExtResource("mv_bat_ceiling")
+position = Vector2(960, 310)
+slab_width = 160.0
+slab_height = 44.0
+persistent_flag = &"p23_ice_belfry_open"
+
+[node name="HiddenCacheP23" type="Area2D" parent="."]
+script = ExtResource("mv_hidden_cache")
+position = Vector2(960, 236)
+cache_id = "cache_p23_spire_cache"
+
+[node name="GlacialGustMid" type="Area2D" parent="."]
+script = ExtResource("mv_biome_hazard")
+position = Vector2(480, 1028)
+hazard_kind = 2
+
+[node name="MVTrimLayer" type="TileMapLayer" parent="."]
+z_index = -1
+texture_filter = 1
+tile_map_data = PackedByteArray("AAAMACIAAAAAAAMAAAANACIAAAABAAMAAAAOACIAAAACAAMAAAAPACIAAAADAAMAAAAQACIAAAAAAAMAAAARACIAAAABAAMAAAASACIAAAACAAMAAAAbAAgAAAAAAAMAAAAcAAgAAAABAAMAAAAdAAgAAAACAAMAAAAeAAgAAAADAAMAAAAfAAgAAAAAAAMAAAAgAAgAAAABAAMAAAAhAAgAAAACAAMAAAAlACwAAAAAAAMAAAAmACwAAAABAAMAAAAnACwAAAACAAMAAAAoACwAAAADAAMAAAApACwAAAAAAAMAAAAqACwAAAABAAMAAAA=")
+tile_set = ExtResource("mv_tileset")

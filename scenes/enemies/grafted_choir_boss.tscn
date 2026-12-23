@@ -1,0 +1,59 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/grafted_choir_boss.gd" id="1_boss"]
+[ext_resource type="Texture2D" path="res://assets/art/ch01/enemies/grafted_choir_sheet.png" id="2_tex"]
+[ext_resource type="Script" path="res://scripts/components/uncanny_stepper.gd" id="3_stepper"]
+[ext_resource type="Script" path="res://scripts/resources/enemy_stats.gd" id="4_stats"]
+
+[sub_resource type="Resource" id="Resource_choir_stats"]
+script = ExtResource("4_stats")
+max_hp = 240.0
+move_speed = 115.0
+sanity_reward = 100.0
+telegraph_time = 0.55
+recover_time = 0.8
+step_fps = 7.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_choir"]
+size = Vector2(118, 200)
+
+[sub_resource type="Gradient" id="Gradient_core"]
+offsets = PackedFloat32Array(0, 0.62, 1)
+colors = PackedColorArray(0.788, 0.212, 0.212, 0.95, 0.561, 0.141, 0.141, 0.35, 0.561, 0.141, 0.141, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_core"]
+gradient = SubResource("Gradient_core")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[node name="GraftedChoirBoss" type="CharacterBody2D"]
+script = ExtResource("1_boss")
+stats = SubResource("Resource_choir_stats")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -122)
+texture = ExtResource("2_tex")
+hframes = 7
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -100)
+shape = SubResource("RectangleShape2D_choir")
+
+[node name="CoreLight" type="PointLight2D" parent="."]
+position = Vector2(0, -126)
+enabled = false
+color = Color(0.788, 0.212, 0.212, 1)
+energy = 1.35
+texture = SubResource("GradientTexture2D_core")
+texture_scale = 1.65
+
+[node name="UncannyStepper" type="Node" parent="." node_paths=PackedStringArray("target_sprite")]
+script = ExtResource("3_stepper")
+target_sprite = NodePath("../Sprite2D")
+step_fps = 7.0
+jitter_px = 1.8
+dissolve_duration = 1.15
+hit_flash_duration = 0.065

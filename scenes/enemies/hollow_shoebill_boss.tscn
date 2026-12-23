@@ -1,0 +1,60 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/hollow_shoebill_boss.gd" id="1_boss"]
+[ext_resource type="Texture2D" path="res://assets/art/ch01/enemies/shoebill_phase1_sheet.png" id="2_tex"]
+[ext_resource type="Script" path="res://scripts/components/uncanny_stepper.gd" id="3_stepper"]
+[ext_resource type="Script" path="res://scripts/resources/enemy_stats.gd" id="4_stats"]
+
+[sub_resource type="Resource" id="Resource_shoebill_stats"]
+script = ExtResource("4_stats")
+max_hp = 220.0
+move_speed = 220.0
+sanity_reward = 100.0
+telegraph_time = 0.56
+recover_time = 0.78
+step_fps = 7.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_shoebill"]
+size = Vector2(132, 188)
+
+[sub_resource type="Gradient" id="Gradient_core"]
+offsets = PackedFloat32Array(0, 0.62, 1)
+colors = PackedColorArray(0.651, 0.204, 0.204, 0.9, 0.412, 0.129, 0.145, 0.32, 0.26, 0.08, 0.09, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_core"]
+gradient = SubResource("Gradient_core")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[node name="HollowShoebillBoss" type="CharacterBody2D"]
+script = ExtResource("1_boss")
+stats = SubResource("Resource_shoebill_stats")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -140)
+texture = ExtResource("2_tex")
+hframes = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -94)
+shape = SubResource("RectangleShape2D_shoebill")
+
+[node name="CoreLight" type="PointLight2D" parent="."]
+position = Vector2(0, -138)
+enabled = false
+color = Color(0.651, 0.204, 0.204, 1)
+energy = 1.4
+texture = SubResource("GradientTexture2D_core")
+texture_scale = 1.85
+
+[node name="UncannyStepper" type="Node" parent="." node_paths=PackedStringArray("target_sprite")]
+script = ExtResource("3_stepper")
+target_sprite = NodePath("../Sprite2D")
+step_fps = 7.0
+jitter_px = 1.6
+dissolve_duration = 1.15
+hit_flash_duration = 0.065

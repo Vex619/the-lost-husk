@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/bat.gd" id="1_bat"]
+[ext_resource type="Texture2D" path="res://assets/art/ch01/enemies/bat_sheet.png" id="2_tex"]
+[ext_resource type="Script" path="res://scripts/components/uncanny_stepper.gd" id="3_stepper"]
+[ext_resource type="Script" path="res://scripts/resources/enemy_stats.gd" id="4_stats"]
+
+[sub_resource type="Resource" id="Resource_bat_stats"]
+script = ExtResource("4_stats")
+max_hp = 35.0
+move_speed = 190.0
+sanity_reward = 12.0
+telegraph_time = 0.35
+recover_time = 0.65
+step_fps = 7.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bat"]
+size = Vector2(36, 28)
+
+[node name="BatEnemy" type="CharacterBody2D"]
+motion_mode = 1
+script = ExtResource("1_bat")
+stats = SubResource("Resource_bat_stats")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("2_tex")
+hframes = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_bat")
+
+[node name="UncannyStepper" type="Node" parent="." node_paths=PackedStringArray("target_sprite")]
+script = ExtResource("3_stepper")
+target_sprite = NodePath("../Sprite2D")
+step_fps = 7.0
+jitter_px = 1.0
+dissolve_duration = 0.55

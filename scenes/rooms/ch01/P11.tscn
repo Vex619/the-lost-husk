@@ -1,0 +1,401 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/room.gd" id="1_room"]
+
+[ext_resource type="Script" path="res://scripts/world/greybox_solid.gd" id="2_solid"]
+
+[ext_resource type="Script" path="res://scripts/world/door_trigger.gd" id="3_door"]
+
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="4_player"]
+
+[ext_resource type="PackedScene" path="res://scenes/ui/sanity_overlay.tscn" id="5_overlay"]
+
+[ext_resource type="PackedScene" path="res://scenes/enemies/mole.tscn" id="6_mole"]
+
+[ext_resource type="PackedScene" path="res://scenes/world/sanity_pickup.tscn" id="7_pickup"]
+
+[ext_resource type="Script" path="res://scripts/world/pixel_backdrop.gd" id="pb_backdrop"]
+
+[ext_resource type="Script" path="res://scripts/world/bunker_atmosphere.gd" id="ba_atmo"]
+
+[ext_resource type="Script" path="res://scripts/environment/rot_prop.gd" id="rot_prop"]
+
+[ext_resource type="PackedScene" path="res://scenes/effects/spore_ash.tscn" id="fx_spore"]
+
+
+[ext_resource type="Script" path="res://scripts/environment/hand_drawn_prop.gd" id="hd_prop"]
+
+[ext_resource type="Texture2D" path="res://assets/art/ch01/prison/p11_oxblood_corridor_bg.png" id="tex_oxblood_bg"]
+
+[ext_resource type="Texture2D" path="res://assets/art/ch01/prison/p11_specimen_plaque_chitin.png" id="tex_plaque_chitin"]
+
+[ext_resource type="Texture2D" path="res://assets/art/ch01/prison/p11_gill_sac_anomaly.png" id="tex_gill_sac"]
+
+[ext_resource type="Texture2D" path="res://assets/art/ch01/prison/p11_cave_arachnid.png" id="tex_cave_arachnid"]
+
+[ext_resource type="Script" path="res://scripts/environment/peripheral_anomaly.gd" id="periph_anomaly"]
+
+[ext_resource type="Texture2D" path="res://assets/art/ch01/lab/specimen_jar_boil.png" id="tex_jar"]
+
+[ext_resource type="Texture2D" path="res://assets/art/ch01/lab/surgical_hooks_boil.png" id="tex_hooks"]
+
+[ext_resource type="Texture2D" path="res://assets/art/ch01/lab/containment_plaque.png" id="tex_plaque"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/weeping_watcher.tscn" id="scene_watcher"]
+[ext_resource type="Script" path="res://scripts/world/perception_secret.gd" id="perc_secret"]
+[ext_resource type="Script" path="res://scripts/world/mole_burrow_seam.gd" id="mv_mole_seam"]
+[ext_resource type="Script" path="res://scripts/world/hidden_cache.gd" id="mv_hidden_cache"]
+[ext_resource type="TileSet" path="res://assets/tiles/bunker_mv_tileset.tres" id="mv_tileset"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
+size = Vector2(2400, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ceil"]
+size = Vector2(2400, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l_wall"]
+size = Vector2(80, 560)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r_wall"]
+size = Vector2(80, 800)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_plat_low"]
+size = Vector2(260, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_plat_high"]
+size = Vector2(280, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_plat_oubliette"]
+size = Vector2(420, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_door"]
+size = Vector2(60, 160)
+
+[node name="Room" type="Node2D" node_paths=PackedStringArray("player", "darkness_rect")]
+script = ExtResource("1_room")
+player = NodePath("Player")
+darkness_rect = NodePath("SanityOverlay/DarknessVignette")
+room_id = &"P11"
+room_size = Vector2(2400, 800)
+enable_zoom_creep = true
+zoom_creep_max = 1.12
+zoom_creep_rate = 0.65
+tighten_vignette_scale = 0.82
+is_haunted_zone = true
+
+[node name="PixelBackdrop" type="Node2D" parent="."]
+script = ExtResource("pb_backdrop")
+room_size = Vector2(2400, 800)
+theme = &"oxblood_prison"
+tiled_bg_texture = ExtResource("tex_oxblood_bg")
+mist_centers = PackedVector2Array(480, 420, 1200, 420, 1920, 420)
+lantern_positions = PackedVector2Array(440, 180, 1200, 180, 1920, 180)
+modulate = Color(1, 1, 1, 1)
+
+[node name="BunkerAtmosphere" type="Node2D" parent="."]
+script = ExtResource("ba_atmo")
+room_size = Vector2(2400, 800)
+shaft_x_positions = PackedFloat32Array(480, 1160, 1880)
+shaft_color = Color(0.133, 0.188, 0.169, 0.032)
+fog_alpha = 0.46
+fog_color = Color(0.133, 0.188, 0.169, 1.0)
+fog_pixel_size = 4.0
+fog_bayer_mode = 2
+fog_step_fps = 6.0
+fog_light_points = PackedVector2Array(480, 680, 1200, 680, 1920, 680)
+wet_floor_world_y = 720.0
+wet_strength = 0.32
+
+[node name="HandDrawnArt" type="Node2D" parent="."]
+
+[node name="NavePortraitA" type="Node2D" parent="HandDrawnArt"]
+script = ExtResource("hd_prop")
+position = Vector2(620, 405)
+texture = ExtResource("tex_plaque_chitin")
+layer_preset = -5
+biome_tag = &"clinical_painting"
+prop_scale = Vector2(0.75, 0.75)
+anchor_bottom = false
+eye_sockets = PackedVector2Array(0, -24)
+eye_scale = 0.16
+eye_seed_base = 1101
+
+[node name="NaveDissection" type="Node2D" parent="HandDrawnArt"]
+script = ExtResource("hd_prop")
+position = Vector2(1160, 385)
+texture = ExtResource("tex_plaque_chitin")
+layer_preset = -5
+biome_tag = &"clinical_painting"
+prop_scale = Vector2(0.75, 0.75)
+anchor_bottom = false
+
+[node name="NavePortraitB" type="Node2D" parent="HandDrawnArt"]
+script = ExtResource("hd_prop")
+position = Vector2(1760, 445)
+texture = ExtResource("tex_plaque_chitin")
+layer_preset = -5
+biome_tag = &"clinical_painting"
+prop_scale = Vector2(0.75, 0.75)
+anchor_bottom = false
+eye_sockets = PackedVector2Array(0, -24)
+eye_scale = 0.16
+eye_seed_base = 1102
+
+[node name="NavePlaque" type="Node2D" parent="HandDrawnArt"]
+script = ExtResource("hd_prop")
+position = Vector2(2120, 480)
+texture = ExtResource("tex_plaque")
+layer_preset = -5
+biome_tag = &"clinical_lab"
+prop_scale = Vector2(0.68, 0.68)
+anchor_bottom = false
+
+[node name="NaveHooksA" type="Node2D" parent="HandDrawnArt"]
+script = ExtResource("hd_prop")
+position = Vector2(480, 175.8)
+texture = ExtResource("tex_hooks")
+hframes = 3
+enable_sway = true
+layer_preset = -3
+biome_tag = &"clinical_lab"
+prop_scale = Vector2(0.78, 0.78)
+anchor_bottom = false
+
+[node name="NaveHooksB" type="Node2D" parent="HandDrawnArt"]
+script = ExtResource("hd_prop")
+position = Vector2(1360, 173.3)
+texture = ExtResource("tex_hooks")
+hframes = 3
+enable_sway = true
+layer_preset = -3
+biome_tag = &"clinical_lab"
+prop_scale = Vector2(0.76, 0.76)
+anchor_bottom = false
+
+[node name="NaveHooksC" type="Node2D" parent="HandDrawnArt"]
+script = ExtResource("hd_prop")
+position = Vector2(1960, 175.8)
+texture = ExtResource("tex_hooks")
+hframes = 3
+enable_sway = true
+layer_preset = -3
+biome_tag = &"clinical_lab"
+prop_scale = Vector2(0.78, 0.78)
+anchor_bottom = false
+
+[node name="NaveJar0" type="Node2D" parent="HandDrawnArt"]
+script = ExtResource("hd_prop")
+position = Vector2(380, 720)
+texture = ExtResource("tex_jar")
+hframes = 3
+layer_preset = -2
+biome_tag = &"clinical_lab"
+prop_scale = Vector2(0.74, 0.74)
+
+[node name="NaveJar1" type="Node2D" parent="HandDrawnArt"]
+script = ExtResource("hd_prop")
+position = Vector2(880, 720)
+texture = ExtResource("tex_jar")
+hframes = 3
+layer_preset = -2
+biome_tag = &"clinical_lab"
+prop_scale = Vector2(0.7, 0.7)
+
+[node name="NaveJar2" type="Node2D" parent="HandDrawnArt"]
+script = ExtResource("hd_prop")
+position = Vector2(1620, 720)
+texture = ExtResource("tex_jar")
+hframes = 3
+layer_preset = -2
+biome_tag = &"clinical_lab"
+prop_scale = Vector2(0.72, 0.72)
+
+[node name="NaveJar3" type="Node2D" parent="HandDrawnArt"]
+script = ExtResource("hd_prop")
+position = Vector2(2060, 720)
+texture = ExtResource("tex_jar")
+hframes = 3
+layer_preset = -2
+biome_tag = &"clinical_lab"
+prop_scale = Vector2(0.74, 0.74)
+
+[node name="RotProps" type="Node2D" parent="."]
+
+[node name="NaveArch0" type="Node2D" parent="RotProps"]
+script = ExtResource("rot_prop")
+position = Vector2(520, 720)
+kind = 3
+prop_seed = 1101
+prop_scale = 1.1
+z_index = -2
+
+[node name="NaveArch1" type="Node2D" parent="RotProps"]
+script = ExtResource("rot_prop")
+position = Vector2(1160, 720)
+kind = 3
+prop_seed = 1102
+prop_scale = 1.1
+z_index = -2
+
+[node name="NaveArch2" type="Node2D" parent="RotProps"]
+script = ExtResource("rot_prop")
+position = Vector2(1840, 720)
+kind = 3
+prop_seed = 1103
+prop_scale = 1.1
+z_index = -2
+
+[node name="SporeAshWest" parent="RotProps" instance=ExtResource("fx_spore")]
+position = Vector2(760, 420)
+z_index = 3
+
+[node name="SporeAshEast" parent="RotProps" instance=ExtResource("fx_spore")]
+position = Vector2(1840, 420)
+z_index = 3
+
+[node name="Solids" type="StaticBody2D" parent="."]
+script = ExtResource("2_solid")
+palette_preset = &"oxblood"
+
+[node name="Floor" type="CollisionShape2D" parent="Solids"]
+position = Vector2(1200, 760)
+shape = SubResource("RectangleShape2D_floor")
+
+[node name="Ceiling" type="CollisionShape2D" parent="Solids"]
+position = Vector2(1200, 40)
+shape = SubResource("RectangleShape2D_ceil")
+
+[node name="LeftWall" type="CollisionShape2D" parent="Solids"]
+position = Vector2(40, 280)
+shape = SubResource("RectangleShape2D_l_wall")
+
+[node name="RightWall" type="CollisionShape2D" parent="Solids"]
+position = Vector2(2360, 400)
+shape = SubResource("RectangleShape2D_r_wall")
+
+[node name="StepLow" type="CollisionShape2D" parent="Solids"]
+position = Vector2(1140, 590)
+shape = SubResource("RectangleShape2D_plat_low")
+
+[node name="PickupPlat" type="CollisionShape2D" parent="Solids"]
+position = Vector2(1460, 450)
+shape = SubResource("RectangleShape2D_plat_high")
+
+[node name="OublietteLedge" type="CollisionShape2D" parent="Solids"]
+position = Vector2(2040, 450)
+shape = SubResource("RectangleShape2D_plat_oubliette")
+
+[node name="WeepingWatcher" parent="." instance=ExtResource("scene_watcher")]
+position = Vector2(980, 720)
+seed_offset = 1103
+
+[node name="GillSacAnomaly" type="Node2D" parent="."]
+position = Vector2(760, 520)
+z_index = -4
+script = ExtResource("periph_anomaly")
+mode = 0
+texture = ExtResource("tex_gill_sac")
+hframes = 4
+step_fps = 6.0
+watch_distance = 240.0
+
+[node name="CaveArachnidAnomaly" type="Node2D" parent="."]
+position = Vector2(1580, 170)
+z_index = -3
+script = ExtResource("periph_anomaly")
+mode = 1
+texture = ExtResource("tex_cave_arachnid")
+hframes = 4
+step_fps = 8.0
+dart_distance = 180.0
+dart_speed = 210.0
+
+[node name="Mole0" parent="." instance=ExtResource("6_mole")]
+position = Vector2(680, 719)
+territory_min_x = 420.0
+territory_max_x = 960.0
+
+[node name="Mole1" parent="." instance=ExtResource("6_mole")]
+position = Vector2(1240, 719)
+territory_min_x = 980.0
+territory_max_x = 1540.0
+
+[node name="Mole2" parent="." instance=ExtResource("6_mole")]
+position = Vector2(1800, 719)
+territory_min_x = 1560.0
+territory_max_x = 2120.0
+
+[node name="SanityPickup" parent="." instance=ExtResource("7_pickup")]
+position = Vector2(1460, 390)
+pickup_flag = &"pickup_p11_taken"
+pickup_id = "p11_vial"
+
+[node name="ToP5" type="Area2D" parent="."]
+position = Vector2(30, 640)
+script = ExtResource("3_door")
+target_scene = "res://scenes/rooms/ch01/P5.tscn"
+target_spawn = &"from_p11"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ToP5"]
+shape = SubResource("RectangleShape2D_door")
+
+[node name="ToP13" type="Area2D" parent="."]
+position = Vector2(2310, 640)
+script = ExtResource("3_door")
+target_scene = "res://scenes/rooms/ch01/P13.tscn"
+target_spawn = &"from_p11"
+locked_flag = &"r12_boss_dead"
+locked_message = "BOLTED FROM CONTAINMENT SIDE"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ToP13"]
+shape = SubResource("RectangleShape2D_door")
+
+[node name="ToP18" type="Area2D" parent="."]
+position = Vector2(2240, 350)
+script = ExtResource("3_door")
+target_scene = "res://scenes/rooms/ch01/P18.tscn"
+target_spawn = &"from_p11"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ToP18"]
+shape = SubResource("RectangleShape2D_door")
+
+[node name="Spawns" type="Node2D" parent="."]
+
+[node name="from_p5" type="Marker2D" parent="Spawns"]
+position = Vector2(180, 719)
+
+[node name="from_p13" type="Marker2D" parent="Spawns"]
+position = Vector2(2160, 719)
+
+[node name="from_p18" type="Marker2D" parent="Spawns"]
+position = Vector2(1920, 429)
+
+[node name="BuriedSecret" type="Node2D" parent="."]
+position = Vector2(1460, 719)
+script = ExtResource("perc_secret")
+secret_kind = &"buried_secret"
+hint_label = "WEAK FLOOR POCKET"
+
+[node name="Player" parent="." instance=ExtResource("4_player")]
+position = Vector2(180, 719)
+
+[node name="SanityOverlay" parent="." instance=ExtResource("5_overlay")]
+
+[node name="SubFloorSeam" type="StaticBody2D" parent="."]
+script = ExtResource("mv_mole_seam")
+position = Vector2(1460, 720)
+seam_width = 140.0
+seam_height = 44.0
+persistent_flag = &"p11_mole_seam_open"
+
+[node name="HiddenCacheP11" type="Area2D" parent="."]
+script = ExtResource("mv_hidden_cache")
+position = Vector2(1460, 764)
+cache_id = "cache_p11_subfloor"
+required_flag = &"p11_mole_seam_open"
+
+[node name="MVTrimLayer" type="TileMapLayer" parent="."]
+modulate = Color(0.36, 0.34, 0.36, 0.82)
+z_index = -1
+texture_filter = 1
+tile_map_data = PackedByteArray("AAAIABUAAAAEAAEAAAAJABUAAAAFAAEAAAAKABUAAAAGAAEAAAALABUAAAAHAAEAAAAMABUAAAAEAAEAAAANABUAAAAFAAEAAAAOABUAAAAGAAEAAAAPABUAAAAHAAEAAAAQABUAAAAEAAEAAAARABUAAAAFAAEAAAASABUAAAAGAAEAAAATABUAAAAHAAEAAAAUABUAAAAEAAEAAAAqABUAAAAEAAEAAAArABUAAAAFAAEAAAArABYAAAAEAAEAAAAsABUAAAAGAAEAAAAsABYAAAAFAAEAAAAtABUAAAAHAAEAAAAtABYAAAAGAAEAAAAuABUAAAAEAAEAAAAuABYAAAAHAAEAAAAvABUAAAAFAAEAAAAvABYAAAAEAAEAAAAwABUAAAAGAAEAAAAwABYAAAAFAAEAAAAxABUAAAAHAAEAAAA2ABUAAAAEAAEAAAA3ABUAAAAFAAEAAAA4ABUAAAAGAAEAAAA5ABUAAAAHAAEAAAA6ABUAAAAEAAEAAAA7ABUAAAAFAAEAAAA8ABUAAAAGAAEAAAA9ABUAAAAHAAEAAAA+ABUAAAAEAAEAAAA/ABUAAAAFAAEAAABAABUAAAAGAAEAAABBABUAAAAHAAEAAABCABUAAAAEAAEAAAA=")
+tile_set = ExtResource("mv_tileset")

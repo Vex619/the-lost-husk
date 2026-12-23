@@ -1,0 +1,259 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/room.gd" id="1_room"]
+[ext_resource type="Script" path="res://scripts/world/greybox_solid.gd" id="2_solid"]
+[ext_resource type="Script" path="res://scripts/world/door_trigger.gd" id="3_door"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="4_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/sanity_overlay.tscn" id="5_overlay"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/hollow_shoebill_boss.tscn" id="6_boss"]
+[ext_resource type="Script" path="res://scripts/world/bunker_atmosphere.gd" id="7_atmo"]
+[ext_resource type="Script" path="res://scripts/world/pixel_backdrop.gd" id="pb_backdrop"]
+[ext_resource type="Script" path="res://scripts/environment/rot_prop.gd" id="rot_prop"]
+[ext_resource type="PackedScene" path="res://scenes/effects/spore_ash.tscn" id="fx_spore"]
+[ext_resource type="Script" path="res://scripts/environment/hand_drawn_prop.gd" id="hd_prop"]
+[ext_resource type="Texture2D" path="res://assets/art/ch01/murals/containment_rib_arch.png" id="tex_arch"]
+[ext_resource type="Texture2D" path="res://assets/art/ch01/lab/specimen_jar_boil.png" id="tex_jar"]
+[ext_resource type="Texture2D" path="res://assets/art/ch01/lab/surgical_hooks_boil.png" id="tex_hooks"]
+[ext_resource type="Texture2D" path="res://assets/art/ch01/lab/containment_plaque.png" id="tex_plaque"]
+[ext_resource type="Texture2D" path="res://assets/art/ch01/biomes/lab_tile_oxblood_bg.png" id="tex_bg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
+size = Vector2(2000, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ceil"]
+size = Vector2(2000, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
+size = Vector2(80, 640)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ledge"]
+size = Vector2(260, 36)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_door"]
+size = Vector2(60, 160)
+
+[node name="Room" type="Node2D" node_paths=PackedStringArray("player", "darkness_rect")]
+script = ExtResource("1_room")
+player = NodePath("Player")
+darkness_rect = NodePath("SanityOverlay/DarknessVignette")
+room_id = &"R12"
+room_size = Vector2(2000, 880)
+tighten_vignette_scale = 0.88
+
+[node name="PixelBackdrop" type="Node2D" parent="."]
+script = ExtResource("pb_backdrop")
+room_size = Vector2(2000, 880)
+tighten_vignette_scale = 0.88
+theme = &"oxblood_lab"
+tiled_bg_texture = ExtResource("tex_bg")
+mist_centers = PackedVector2Array(520, 420, 1000, 380, 1480, 420)
+lantern_positions = PackedVector2Array(420, 190, 1000, 180, 1580, 190)
+modulate = Color(1, 1, 1, 1)
+
+[node name="BunkerAtmosphere" type="Node2D" parent="."]
+script = ExtResource("7_atmo")
+room_size = Vector2(2000, 880)
+tighten_vignette_scale = 0.88
+shaft_x_positions = PackedFloat32Array(440, 1000, 1560)
+shaft_color = Color(0.133, 0.188, 0.169, 0.036)
+fog_alpha = 0.44
+fog_color = Color(0.133, 0.188, 0.169, 1)
+fog_pixel_size = 4.0
+fog_bayer_mode = 2
+fog_step_fps = 6.0
+fog_light_points = PackedVector2Array(440, 740, 1000, 740, 1560, 740)
+wet_floor_world_y = 800.0
+wet_strength = 0.38
+
+[node name="HandDrawnArt" type="Node2D" parent="."]
+
+[node name="ContainmentRibArch" type="Node2D" parent="HandDrawnArt"]
+position = Vector2(1000, 800)
+script = ExtResource("hd_prop")
+texture = ExtResource("tex_arch")
+layer_preset = -7
+prop_scale = Vector2(1.30, 1.30)
+biome_tag = &"lab"
+eye_sockets = PackedVector2Array(-270, -102, -180, -102, -90, -102, 0, -102, 90, -102, 180, -102, 270, -102)
+eye_scale = 0.145
+eye_seed_base = 1201
+
+[node name="ContainmentPlaqueW" type="Node2D" parent="HandDrawnArt"]
+position = Vector2(220, 540)
+script = ExtResource("hd_prop")
+texture = ExtResource("tex_plaque")
+layer_preset = -5
+prop_scale = Vector2(0.75, 0.75)
+biome_tag = &"lab"
+
+[node name="ContainmentPlaqueE" type="Node2D" parent="HandDrawnArt"]
+position = Vector2(1780, 540)
+script = ExtResource("hd_prop")
+texture = ExtResource("tex_plaque")
+layer_preset = -5
+prop_scale = Vector2(0.75, 0.75)
+biome_tag = &"lab"
+
+[node name="AmpHooksW" type="Node2D" parent="HandDrawnArt"]
+position = Vector2(360, 183.5)
+script = ExtResource("hd_prop")
+texture = ExtResource("tex_hooks")
+hframes = 3
+layer_preset = -3
+enable_sway = true
+sway_amp = 2.4
+prop_scale = Vector2(0.84, 0.84)
+biome_tag = &"lab"
+anchor_bottom = false
+
+[node name="AmpHooksC" type="Node2D" parent="HandDrawnArt"]
+position = Vector2(1000, 188.6)
+script = ExtResource("hd_prop")
+texture = ExtResource("tex_hooks")
+hframes = 3
+layer_preset = -3
+enable_sway = true
+sway_amp = 2.0
+prop_scale = Vector2(0.88, 0.88)
+biome_tag = &"lab"
+anchor_bottom = false
+
+[node name="AmpHooksE" type="Node2D" parent="HandDrawnArt"]
+position = Vector2(1640, 183.5)
+script = ExtResource("hd_prop")
+texture = ExtResource("tex_hooks")
+hframes = 3
+layer_preset = -3
+enable_sway = true
+sway_amp = 2.4
+prop_scale = Vector2(0.84, 0.84)
+biome_tag = &"lab"
+anchor_bottom = false
+
+[node name="SpecimenTank0" type="Node2D" parent="HandDrawnArt"]
+position = Vector2(270, 800)
+script = ExtResource("hd_prop")
+texture = ExtResource("tex_jar")
+hframes = 3
+layer_preset = -2
+prop_scale = Vector2(0.72, 0.72)
+biome_tag = &"lab"
+
+[node name="SpecimenTank1" type="Node2D" parent="HandDrawnArt"]
+position = Vector2(540, 800)
+script = ExtResource("hd_prop")
+texture = ExtResource("tex_jar")
+hframes = 3
+layer_preset = -2
+prop_scale = Vector2(0.68, 0.68)
+biome_tag = &"lab"
+
+[node name="SpecimenTank2" type="Node2D" parent="HandDrawnArt"]
+position = Vector2(1460, 800)
+script = ExtResource("hd_prop")
+texture = ExtResource("tex_jar")
+hframes = 3
+layer_preset = -2
+prop_scale = Vector2(0.68, 0.68)
+biome_tag = &"lab"
+
+[node name="SpecimenTank3" type="Node2D" parent="HandDrawnArt"]
+position = Vector2(1730, 800)
+script = ExtResource("hd_prop")
+texture = ExtResource("tex_jar")
+hframes = 3
+layer_preset = -2
+prop_scale = Vector2(0.72, 0.72)
+biome_tag = &"lab"
+
+[node name="RotProps" type="Node2D" parent="."]
+
+[node name="AmpArchW" type="Node2D" parent="RotProps"]
+position = Vector2(360, 800)
+z_index = -5
+script = ExtResource("rot_prop")
+kind = 3
+prop_seed = 1210
+prop_scale = 1.2
+sway_amp = 0.0
+
+[node name="AmpArchE" type="Node2D" parent="RotProps"]
+position = Vector2(1640, 800)
+z_index = -5
+script = ExtResource("rot_prop")
+kind = 3
+prop_seed = 1211
+prop_scale = 1.2
+sway_amp = 0.0
+
+[node name="SporeAshAmp" parent="RotProps" instance=ExtResource("fx_spore")]
+position = Vector2(1000, 480)
+
+[node name="Solids" type="StaticBody2D" parent="."]
+script = ExtResource("2_solid")
+palette_preset = &"oxblood"
+
+[node name="Floor" type="CollisionShape2D" parent="Solids"]
+position = Vector2(1000, 840)
+shape = SubResource("RectangleShape2D_floor")
+
+[node name="Ceiling" type="CollisionShape2D" parent="Solids"]
+position = Vector2(1000, 40)
+shape = SubResource("RectangleShape2D_ceil")
+
+[node name="LeftWall" type="CollisionShape2D" parent="Solids"]
+position = Vector2(40, 320)
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="RightWall" type="CollisionShape2D" parent="Solids"]
+position = Vector2(1960, 320)
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="EvadeLedgeL" type="CollisionShape2D" parent="Solids"]
+position = Vector2(540, 622)
+shape = SubResource("RectangleShape2D_ledge")
+
+[node name="EvadeLedgeR" type="CollisionShape2D" parent="Solids"]
+position = Vector2(1460, 622)
+shape = SubResource("RectangleShape2D_ledge")
+
+[node name="ToP27" type="Area2D" parent="."]
+position = Vector2(30, 720)
+script = ExtResource("3_door")
+target_scene = "res://scenes/rooms/ch01/P27.tscn"
+target_spawn = &"from_r12"
+locked_message = "CONTAINMENT LOCKED -- HOLLOW SHOEBILL ACTIVE"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ToP27"]
+shape = SubResource("RectangleShape2D_door")
+
+[node name="ToP13" type="Area2D" parent="."]
+position = Vector2(1970, 720)
+script = ExtResource("3_door")
+target_scene = "res://scenes/rooms/ch01/P13.tscn"
+target_spawn = &"from_r12"
+locked_flag = &"r12_boss_dead"
+locked_message = "CONTAINMENT LOCKED -- HOLLOW SHOEBILL ACTIVE"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ToP13"]
+shape = SubResource("RectangleShape2D_door")
+
+[node name="HollowShoebillBoss" parent="." node_paths=PackedStringArray("exit_doors") instance=ExtResource("6_boss")]
+position = Vector2(1320, 420)
+exit_doors = [NodePath("../ToP27"), NodePath("../ToP13")]
+
+[node name="Spawns" type="Node2D" parent="."]
+
+[node name="from_p9" type="Marker2D" parent="Spawns"]
+position = Vector2(180, 799)
+
+[node name="from_p27" type="Marker2D" parent="Spawns"]
+position = Vector2(180, 799)
+
+[node name="from_p13" type="Marker2D" parent="Spawns"]
+position = Vector2(1820, 799)
+
+[node name="Player" parent="." instance=ExtResource("4_player")]
+position = Vector2(180, 799)
+
+[node name="SanityOverlay" parent="." instance=ExtResource("5_overlay")]

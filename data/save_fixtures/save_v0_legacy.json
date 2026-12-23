@@ -1,0 +1,21 @@
+{
+	"hearts": 4,
+	"max_hearts": 5,
+	"sanity": 72.5,
+	"max_sanity": 100.0,
+	"pebbles": 5,
+	"pebble_box_collected": true,
+	"checkpoint_room": "res://scenes/rooms/ch01/P5.tscn",
+	"checkpoint_spawn": "checkpoint",
+	"death_count": 2,
+	"p4_shortcut_open": true,
+	"seal_cistern": true,
+	"flags": {
+		"p4_shortcut_open": true,
+		"seal_cistern": true,
+		"scientist_met": true
+	},
+	"pickup_ids_taken": {
+		"p4_vial": true
+	}
+}

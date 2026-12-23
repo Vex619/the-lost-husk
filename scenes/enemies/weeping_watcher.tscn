@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/weeping_watcher.gd" id="1_watcher"]
+[ext_resource type="Texture2D" path="res://assets/art/ch01/enemies/weeping_watcher_sheet.png" id="2_tex"]
+[ext_resource type="Script" path="res://scripts/components/uncanny_stepper.gd" id="3_stepper"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_watcher"]
+size = Vector2(96, 224)
+
+[node name="WeepingWatcher" type="Node2D"]
+z_index = -1
+script = ExtResource("1_watcher")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -116)
+texture = ExtResource("2_tex")
+hframes = 4
+
+[node name="WatchSensor" type="Area2D" parent="."]
+position = Vector2(0, -112)
+monitoring = true
+monitorable = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WatchSensor"]
+shape = SubResource("RectangleShape2D_watcher")
+
+[node name="UncannyStepper" type="Node" parent="." node_paths=PackedStringArray("target_sprite")]
+script = ExtResource("3_stepper")
+target_sprite = NodePath("../Sprite2D")
+step_fps = 4.0
+jitter_px = 0.8
+dissolve_duration = 0.55

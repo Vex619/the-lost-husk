@@ -1,0 +1,8 @@
+stone_01.mp3: "Footsteps Stone (1).wav" by Wdomino is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.
+stone_02.mp3: "Footsteps Stone (6).wav" by Wdomino is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.
+stone_03.mp3: "Footsteps Stone (11).wav" by Wdomino is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.
+stone_04.mp3: "Footsteps Stone (8).wav" by Wdomino is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.
+tile_01.mp3: "Footsteps-Tile-14.wav" by DWOBoyle is licensed under CC BY 4.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/4.0/.
+tile_02.mp3: "Footsteps-Tile-09.wav" by DWOBoyle is licensed under CC BY 4.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/4.0/.
+tile_03.mp3: "Footsteps-Tile-13.wav" by DWOBoyle is licensed under CC BY 3.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/3.0/.
+tile_04.mp3: "Footsteps-Tile-Stomp-01.wav" by DWOBoyle is licensed under CC BY 4.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/4.0/.

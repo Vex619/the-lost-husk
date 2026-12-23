@@ -1,0 +1,8 @@
+{
+	"version": 99,
+	"saved_at_unix": 1999999999,
+	"hearts": 5,
+	"max_hearts": 5,
+	"sanity": 100.0,
+	"checkpoint_room": "res://scenes/rooms/ch01/R1.tscn"
+}

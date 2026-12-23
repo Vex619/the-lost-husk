@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://shaders/sanity_darkness.gdshader" id="1_darkness_shader"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_darkness"]
+resource_local_to_scene = true
+shader = ExtResource("1_darkness_shader")
+shader_parameter/sanity = 1.0
+shader_parameter/player_screen_pos = Vector2(0.5, 0.5)
+shader_parameter/min_radius = 0.14
+shader_parameter/max_radius = 0.72
+shader_parameter/edge_softness = 0.28
+shader_parameter/darkness_color = Color(0.02, 0.02, 0.03, 0.96)
+shader_parameter/toxic_tint = Color(0.227, 1, 0.612, 1)
+shader_parameter/toxic_edge_strength = 0.28
+
+[node name="SanityOverlay" type="CanvasLayer"]
+layer = 10
+
+[node name="DarknessVignette" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_darkness")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)

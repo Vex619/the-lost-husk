@@ -1,0 +1,19 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Exported binaries
+/build/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Local assistant workspace files
+BOOTSTRAP.md
+IDENTITY.md
+SOUL.md
+USER.md
+hello_openclaw.txt
+.agents/
+

@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/guard_enemy.gd" id="1_guard"]
+[ext_resource type="Texture2D" path="res://assets/art/ch01/enemies/guard_carapace_sheet.png" id="2_tex"]
+[ext_resource type="Script" path="res://scripts/components/uncanny_stepper.gd" id="3_stepper"]
+[ext_resource type="Script" path="res://scripts/resources/enemy_stats.gd" id="4_stats"]
+
+[sub_resource type="Resource" id="Resource_guard_stats"]
+script = ExtResource("4_stats")
+max_hp = 110.0
+move_speed = 165.0
+sanity_reward = 20.0
+telegraph_time = 0.5
+recover_time = 0.72
+step_fps = 7.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_guard"]
+size = Vector2(68, 112)
+
+[node name="GuardEnemy" type="CharacterBody2D"]
+script = ExtResource("1_guard")
+stats = SubResource("Resource_guard_stats")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -66)
+texture = ExtResource("2_tex")
+hframes = 6
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -56)
+shape = SubResource("RectangleShape2D_guard")
+
+[node name="UncannyStepper" type="Node" parent="." node_paths=PackedStringArray("target_sprite")]
+script = ExtResource("3_stepper")
+target_sprite = NodePath("../Sprite2D")
+step_fps = 7.0
+jitter_px = 1.4
+dissolve_duration = 0.55

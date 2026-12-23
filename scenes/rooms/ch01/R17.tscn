@@ -1,0 +1,144 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/room.gd" id="1_room"]
+[ext_resource type="Script" path="res://scripts/world/greybox_solid.gd" id="2_solid"]
+[ext_resource type="Script" path="res://scripts/world/door_trigger.gd" id="3_door"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="4_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/sanity_overlay.tscn" id="5_overlay"]
+[ext_resource type="PackedScene" path="res://scenes/world/gear_switch.tscn" id="6_gear"]
+[ext_resource type="Script" path="res://scripts/world/pixel_backdrop.gd" id="pb_backdrop"]
+[ext_resource type="Script" path="res://scripts/world/bunker_atmosphere.gd" id="ba_atmo"]
+[ext_resource type="Script" path="res://scripts/environment/rot_prop.gd" id="rot_prop"]
+[ext_resource type="PackedScene" path="res://scenes/environment/watching_eye.tscn" id="eye_scene"]
+[ext_resource type="Texture2D" path="res://assets/art/ch01/prison/p11_oxblood_corridor_bg.png" id="tex_bg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
+size = Vector2(1600, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ceil"]
+size = Vector2(1600, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l_wall"]
+size = Vector2(80, 560)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r_wall"]
+size = Vector2(80, 800)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_door"]
+size = Vector2(60, 160)
+
+[node name="Room" type="Node2D" node_paths=PackedStringArray("player", "darkness_rect")]
+script = ExtResource("1_room")
+player = NodePath("Player")
+darkness_rect = NodePath("SanityOverlay/DarknessVignette")
+room_id = &"R17"
+room_size = Vector2(1600, 800)
+base_dread_override = 0.28
+tighten_vignette_scale = 0.78
+
+[node name="PixelBackdrop" type="Node2D" parent="."]
+script = ExtResource("pb_backdrop")
+room_size = Vector2(1600, 800)
+theme = &"oxblood_prison"
+tiled_bg_texture = ExtResource("tex_bg")
+modulate = Color(1, 1, 1, 1)
+
+[node name="BunkerAtmosphere" type="Node2D" parent="."]
+script = ExtResource("ba_atmo")
+room_size = Vector2(1600, 800)
+shaft_x_positions = PackedFloat32Array(520, 1080)
+shaft_color = Color(0.133, 0.188, 0.169, 0.032)
+fog_alpha = 0.46
+fog_color = Color(0.133, 0.188, 0.169, 1)
+fog_pixel_size = 4.0
+fog_bayer_mode = 2
+fog_step_fps = 6.0
+fog_light_points = PackedVector2Array(520, 680, 1080, 680)
+wet_floor_world_y = 720.0
+wet_strength = 0.36
+
+[node name="HandDrawnArt" type="Node2D" parent="."]
+
+[node name="VaultEye0" parent="HandDrawnArt" instance=ExtResource("eye_scene")]
+z_index = -4
+position = Vector2(480, 390)
+scale = Vector2(0.28, 0.28)
+eye_seed = 1751
+
+[node name="VaultEye1" parent="HandDrawnArt" instance=ExtResource("eye_scene")]
+z_index = -4
+position = Vector2(800, 340)
+scale = Vector2(0.28, 0.28)
+eye_seed = 1752
+
+[node name="VaultEye2" parent="HandDrawnArt" instance=ExtResource("eye_scene")]
+z_index = -4
+position = Vector2(1120, 390)
+scale = Vector2(0.28, 0.28)
+eye_seed = 1753
+
+[node name="RotProps" type="Node2D" parent="."]
+
+[node name="VaultArchW" type="Node2D" parent="RotProps"]
+position = Vector2(520, 720)
+z_index = -2
+script = ExtResource("rot_prop")
+kind = 3
+prop_seed = 1760
+prop_scale = 1.15
+
+[node name="VaultArchE" type="Node2D" parent="RotProps"]
+position = Vector2(1080, 720)
+z_index = -2
+script = ExtResource("rot_prop")
+kind = 3
+prop_seed = 1761
+prop_scale = 1.15
+
+[node name="Solids" type="StaticBody2D" parent="."]
+script = ExtResource("2_solid")
+palette_preset = &"oxblood"
+
+[node name="Floor" type="CollisionShape2D" parent="Solids"]
+position = Vector2(800, 760)
+shape = SubResource("RectangleShape2D_floor")
+
+[node name="Ceiling" type="CollisionShape2D" parent="Solids"]
+position = Vector2(800, 40)
+shape = SubResource("RectangleShape2D_ceil")
+
+[node name="LeftWall" type="CollisionShape2D" parent="Solids"]
+position = Vector2(40, 280)
+shape = SubResource("RectangleShape2D_l_wall")
+
+[node name="RightWall" type="CollisionShape2D" parent="Solids"]
+position = Vector2(1560, 400)
+shape = SubResource("RectangleShape2D_r_wall")
+
+[node name="ArchiveTerminal" parent="." instance=ExtResource("6_gear")]
+position = Vector2(1180, 720)
+switch_flag = &"true_ending_witnessed"
+trigger_by_shard = false
+trigger_by_player = true
+unlocked_prompt = "ARCHIVE SEAL: THE SKY ABOVE WAS ONLY THE ROOF OF A LARGER CAGE."
+dialogue_graph_id = "archive_terminal_r17"
+interact_hint = "[E] ACCESS ARCHIVE"
+
+[node name="ToP13" type="Area2D" parent="."]
+position = Vector2(30, 640)
+script = ExtResource("3_door")
+target_scene = "res://scenes/rooms/ch01/P13.tscn"
+target_spawn = &"from_r17"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ToP13"]
+shape = SubResource("RectangleShape2D_door")
+
+[node name="Spawns" type="Node2D" parent="."]
+
+[node name="from_p13" type="Marker2D" parent="Spawns"]
+position = Vector2(180, 719)
+
+[node name="Player" parent="." instance=ExtResource("4_player")]
+position = Vector2(180, 719)
+
+[node name="SanityOverlay" parent="." instance=ExtResource("5_overlay")]

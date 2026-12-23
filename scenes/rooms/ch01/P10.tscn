@@ -1,0 +1,296 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/room.gd" id="1_room"]
+[ext_resource type="Script" path="res://scripts/world/greybox_solid.gd" id="2_solid"]
+[ext_resource type="Script" path="res://scripts/world/door_trigger.gd" id="3_door"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="4_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/sanity_overlay.tscn" id="5_overlay"]
+[ext_resource type="PackedScene" path="res://scenes/world/poison_zone.tscn" id="6_poison"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/guard_enemy.tscn" id="7_guard"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/scientist_enemy.tscn" id="7_sci"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/roach.tscn" id="7_roach"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/bat.tscn" id="7_bat"]
+[ext_resource type="PackedScene" path="res://scenes/world/pebble_supply_box.tscn" id="7_pebble_box"]
+[ext_resource type="Script" path="res://scripts/world/bunker_atmosphere.gd" id="8_atmo"]
+[ext_resource type="Script" path="res://scripts/world/pixel_backdrop.gd" id="pb_backdrop"]
+[ext_resource type="Script" path="res://scripts/environment/rot_prop.gd" id="rot_prop"]
+[ext_resource type="PackedScene" path="res://scenes/effects/spore_ash.tscn" id="fx_spore"]
+[ext_resource type="Script" path="res://scripts/environment/hand_drawn_prop.gd" id="hd_prop"]
+[ext_resource type="Texture2D" path="res://assets/art/ch01/murals/lab_portrait_hollow.png" id="tex_portrait_hollow"]
+[ext_resource type="Texture2D" path="res://assets/art/ch01/murals/lab_dissection_plate.png" id="tex_dissection"]
+[ext_resource type="Texture2D" path="res://assets/art/ch01/murals/lab_specimen_portrait.png" id="tex_portrait_spec"]
+[ext_resource type="Texture2D" path="res://assets/art/ch01/lab/specimen_jar_boil.png" id="tex_jar"]
+[ext_resource type="Texture2D" path="res://assets/art/ch01/lab/surgical_hooks_boil.png" id="tex_hooks"]
+[ext_resource type="Texture2D" path="res://assets/art/ch01/lab/containment_plaque.png" id="tex_plaque"]
+[ext_resource type="Texture2D" path="res://assets/art/ch01/biomes/lab_tile_oxblood_bg.png" id="tex_oxblood_bg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
+size = Vector2(1800, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ceil"]
+size = Vector2(1800, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l_wall"]
+size = Vector2(80, 560)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r_wall"]
+size = Vector2(80, 560)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ledge"]
+size = Vector2(260, 36)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_door"]
+size = Vector2(60, 160)
+
+[node name="Room" type="Node2D" node_paths=PackedStringArray("player", "darkness_rect")]
+script = ExtResource("1_room")
+player = NodePath("Player")
+darkness_rect = NodePath("SanityOverlay/DarknessVignette")
+room_id = &"P10"
+room_size = Vector2(1800, 800)
+
+[node name="PixelBackdrop" type="Node2D" parent="."]
+script = ExtResource("pb_backdrop")
+room_size = Vector2(1800, 800)
+theme = &"oxblood_lab"
+tiled_bg_texture = ExtResource("tex_oxblood_bg")
+mist_centers = PackedVector2Array(480, 400, 900, 380, 1340, 400)
+lantern_positions = PackedVector2Array(360, 175, 900, 175, 1440, 175)
+modulate = Color(1, 1, 1, 1)
+
+[node name="BunkerAtmosphere" type="Node2D" parent="."]
+script = ExtResource("8_atmo")
+room_size = Vector2(1800, 800)
+shaft_x_positions = PackedFloat32Array(380, 900, 1420)
+shaft_color = Color(0.133, 0.188, 0.169, 0.036)
+fog_alpha = 0.42
+fog_color = Color(0.133, 0.188, 0.169, 1)
+fog_pixel_size = 4.0
+fog_bayer_mode = 2
+fog_step_fps = 6.0
+fog_light_points = PackedVector2Array(380, 680, 900, 680, 1420, 680)
+wet_floor_world_y = 720.0
+wet_strength = 0.36
+
+[node name="HandDrawnArt" type="Node2D" parent="."]
+
+[node name="VivisectionPlaque" type="Node2D" parent="HandDrawnArt"]
+position = Vector2(210, 465)
+script = ExtResource("hd_prop")
+texture = ExtResource("tex_plaque")
+layer_preset = -5
+prop_scale = Vector2(0.75, 0.75)
+biome_tag = &"lab"
+
+[node name="VivisectionPortraitW" type="Node2D" parent="HandDrawnArt"]
+position = Vector2(520, 330)
+script = ExtResource("hd_prop")
+texture = ExtResource("tex_portrait_hollow")
+layer_preset = -7
+prop_scale = Vector2(0.72, 0.72)
+biome_tag = &"lab"
+anchor_bottom = false
+eye_sockets = PackedVector2Array(-14, -22, 14, -22)
+eye_scale = 0.26
+
+[node name="VivisectionDissection" type="Node2D" parent="HandDrawnArt"]
+position = Vector2(900, 325)
+script = ExtResource("hd_prop")
+texture = ExtResource("tex_dissection")
+layer_preset = -7
+prop_scale = Vector2(0.76, 0.76)
+biome_tag = &"lab"
+anchor_bottom = false
+
+[node name="VivisectionPortraitE" type="Node2D" parent="HandDrawnArt"]
+position = Vector2(1280, 330)
+script = ExtResource("hd_prop")
+texture = ExtResource("tex_portrait_spec")
+layer_preset = -7
+prop_scale = Vector2(0.72, 0.72)
+biome_tag = &"lab"
+anchor_bottom = false
+eye_sockets = PackedVector2Array(-13, -24, 13, -24)
+eye_scale = 0.24
+
+[node name="VivisectionHooksL" type="Node2D" parent="HandDrawnArt"]
+position = Vector2(360, 181)
+script = ExtResource("hd_prop")
+texture = ExtResource("tex_hooks")
+hframes = 3
+layer_preset = -3
+enable_sway = true
+sway_amp = 2.6
+prop_scale = Vector2(0.82, 0.82)
+biome_tag = &"lab"
+anchor_bottom = false
+
+[node name="VivisectionHooksC" type="Node2D" parent="HandDrawnArt"]
+position = Vector2(900, 186.1)
+script = ExtResource("hd_prop")
+texture = ExtResource("tex_hooks")
+hframes = 3
+layer_preset = -3
+enable_sway = true
+sway_amp = 2.2
+prop_scale = Vector2(0.86, 0.86)
+biome_tag = &"lab"
+anchor_bottom = false
+
+[node name="VivisectionHooksR" type="Node2D" parent="HandDrawnArt"]
+position = Vector2(1460, 181)
+script = ExtResource("hd_prop")
+texture = ExtResource("tex_hooks")
+hframes = 3
+layer_preset = -3
+enable_sway = true
+sway_amp = 2.8
+prop_scale = Vector2(0.82, 0.82)
+biome_tag = &"lab"
+anchor_bottom = false
+
+[node name="VivisectionJar0" type="Node2D" parent="HandDrawnArt"]
+position = Vector2(310, 668)
+script = ExtResource("hd_prop")
+texture = ExtResource("tex_jar")
+hframes = 3
+layer_preset = -2
+prop_scale = Vector2(0.68, 0.68)
+biome_tag = &"lab"
+
+[node name="VivisectionJar1" type="Node2D" parent="HandDrawnArt"]
+position = Vector2(620, 668)
+script = ExtResource("hd_prop")
+texture = ExtResource("tex_jar")
+hframes = 3
+layer_preset = -2
+prop_scale = Vector2(0.64, 0.64)
+biome_tag = &"lab"
+
+[node name="VivisectionJar2" type="Node2D" parent="HandDrawnArt"]
+position = Vector2(1200, 668)
+script = ExtResource("hd_prop")
+texture = ExtResource("tex_jar")
+hframes = 3
+layer_preset = -2
+prop_scale = Vector2(0.64, 0.64)
+biome_tag = &"lab"
+
+[node name="VivisectionJar3" type="Node2D" parent="HandDrawnArt"]
+position = Vector2(1590, 668)
+script = ExtResource("hd_prop")
+texture = ExtResource("tex_jar")
+hframes = 3
+layer_preset = -2
+prop_scale = Vector2(0.70, 0.70)
+biome_tag = &"lab"
+
+[node name="RotProps" type="Node2D" parent="."]
+
+[node name="LabArchW" type="Node2D" parent="RotProps"]
+position = Vector2(460, 720)
+z_index = -5
+script = ExtResource("rot_prop")
+kind = 3
+prop_seed = 1001
+prop_scale = 1.15
+sway_amp = 0.0
+
+[node name="LabArchE" type="Node2D" parent="RotProps"]
+position = Vector2(1340, 720)
+z_index = -5
+script = ExtResource("rot_prop")
+kind = 3
+prop_seed = 1002
+prop_scale = 1.15
+sway_amp = 0.0
+
+[node name="SporeAshArena" parent="RotProps" instance=ExtResource("fx_spore")]
+position = Vector2(900, 420)
+
+[node name="Solids" type="StaticBody2D" parent="."]
+script = ExtResource("2_solid")
+palette_preset = &"oxblood"
+
+[node name="Floor" type="CollisionShape2D" parent="Solids"]
+position = Vector2(900, 760)
+shape = SubResource("RectangleShape2D_floor")
+
+[node name="Ceiling" type="CollisionShape2D" parent="Solids"]
+position = Vector2(900, 40)
+shape = SubResource("RectangleShape2D_ceil")
+
+[node name="LeftWall" type="CollisionShape2D" parent="Solids"]
+position = Vector2(40, 280)
+shape = SubResource("RectangleShape2D_l_wall")
+
+[node name="RightWall" type="CollisionShape2D" parent="Solids"]
+position = Vector2(1760, 280)
+shape = SubResource("RectangleShape2D_r_wall")
+
+[node name="EvadeLedgeL" type="CollisionShape2D" parent="Solids"]
+position = Vector2(520, 540)
+shape = SubResource("RectangleShape2D_ledge")
+
+[node name="EvadeLedgeR" type="CollisionShape2D" parent="Solids"]
+position = Vector2(1280, 540)
+shape = SubResource("RectangleShape2D_ledge")
+
+[node name="PoisonZone" parent="." instance=ExtResource("6_poison")]
+position = Vector2(900, 710)
+
+[node name="ToP5" type="Area2D" parent="."]
+position = Vector2(30, 640)
+script = ExtResource("3_door")
+target_scene = "res://scenes/rooms/ch01/P5.tscn"
+target_spawn = &"from_p10"
+locked_message = "CONTAINMENT BARS ENGAGED"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ToP5"]
+shape = SubResource("RectangleShape2D_door")
+
+[node name="ToP20" type="Area2D" parent="."]
+position = Vector2(1770, 640)
+script = ExtResource("3_door")
+target_scene = "res://scenes/rooms/ch01/P20.tscn"
+target_spawn = &"from_p10"
+locked_message = "CONTAINMENT BARS ENGAGED"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ToP20"]
+shape = SubResource("RectangleShape2D_door")
+
+[node name="GuardMiniBoss" parent="." node_paths=PackedStringArray("exit_door", "secondary_exit_door") instance=ExtResource("7_guard")]
+position = Vector2(1320, 719)
+max_health = 160.0
+is_miniboss = true
+exit_door = NodePath("../ToP5")
+secondary_exit_door = NodePath("../ToP20")
+
+[node name="ScientistLab" parent="." instance=ExtResource("7_sci")]
+position = Vector2(520, 521)
+
+[node name="RoachLab" parent="." instance=ExtResource("7_roach")]
+position = Vector2(1280, 521)
+
+[node name="BatLab" parent="." instance=ExtResource("7_bat")]
+position = Vector2(960, 250)
+min_y = 120.0
+max_y = 460.0
+rng_seed = 1001
+
+[node name="PebbleSupplyBox" parent="." instance=ExtResource("7_pebble_box")]
+position = Vector2(1500, 720)
+pebble_grant = 8
+
+[node name="Spawns" type="Node2D" parent="."]
+
+[node name="from_p5" type="Marker2D" parent="Spawns"]
+position = Vector2(180, 719)
+
+[node name="from_p20" type="Marker2D" parent="Spawns"]
+position = Vector2(1620, 719)
+
+[node name="Player" parent="." instance=ExtResource("4_player")]
+position = Vector2(180, 719)
+
+[node name="SanityOverlay" parent="." instance=ExtResource("5_overlay")]

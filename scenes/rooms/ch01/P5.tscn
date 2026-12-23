@@ -1,0 +1,573 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/room.gd" id="1_room"]
+
+[ext_resource type="Script" path="res://scripts/world/greybox_solid.gd" id="2_solid"]
+
+[ext_resource type="Script" path="res://scripts/world/door_trigger.gd" id="3_door"]
+
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="4_player"]
+
+[ext_resource type="PackedScene" path="res://scenes/ui/sanity_overlay.tscn" id="5_overlay"]
+
+[ext_resource type="PackedScene" path="res://scenes/world/rest_checkpoint.tscn" id="6_rest"]
+
+[ext_resource type="Script" path="res://scripts/world/bunker_atmosphere.gd" id="7_atmo"]
+
+[ext_resource type="Script" path="res://scripts/world/pixel_backdrop.gd" id="pb_backdrop"]
+
+[ext_resource type="Texture2D" path="res://assets/props/door_arch_locked.png" id="tex_grate_locked"]
+
+[ext_resource type="Script" path="res://scripts/environment/rot_prop.gd" id="rot_prop"]
+
+[ext_resource type="PackedScene" path="res://scenes/effects/spore_ash.tscn" id="fx_spore"]
+
+[ext_resource type="PackedScene" path="res://scenes/effects/viscous_drip.tscn" id="fx_drip"]
+
+[ext_resource type="Script" path="res://scripts/environment/hand_drawn_prop.gd" id="hd_prop"]
+
+[ext_resource type="PackedScene" path="res://scenes/environment/watching_eye.tscn" id="eye_scene"]
+
+[ext_resource type="Texture2D" path="res://assets/art/ch01/murals/civic_fresco_weeping.png" id="tex_fresco"]
+
+[ext_resource type="Texture2D" path="res://assets/art/ch01/flora/ink_cap_boil.png" id="tex_ink_cap"]
+
+[ext_resource type="Texture2D" path="res://assets/art/ch01/flora/spine_fern_boil.png" id="tex_spine_fern"]
+
+[ext_resource type="Texture2D" path="res://assets/art/ch01/biomes/cistern_sluice_bg.png" id="tex_oxblood_bg"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/roach.tscn" id="scene_roach"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/bat.tscn" id="scene_bat"]
+[ext_resource type="Script" path="res://scripts/world/perception_secret.gd" id="perc_secret"]
+[ext_resource type="Script" path="res://scripts/world/bat_sonar_ceiling.gd" id="mv_bat_ceiling"]
+[ext_resource type="Script" path="res://scripts/world/hidden_cache.gd" id="mv_hidden_cache"]
+[ext_resource type="Script" path="res://scripts/world/vertical_updraft.gd" id="mv_updraft"]
+[ext_resource type="TileSet" path="res://assets/tiles/bunker_mv_tileset.tres" id="mv_tileset"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
+size = Vector2(1600, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ceil"]
+size = Vector2(1600, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l_top"]
+size = Vector2(80, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l_mid1"]
+size = Vector2(80, 480)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l_low"]
+size = Vector2(80, 1200)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r_top"]
+size = Vector2(80, 720)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r_mid"]
+size = Vector2(80, 480)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r_low"]
+size = Vector2(80, 720)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tier1"]
+size = Vector2(560, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_step"]
+size = Vector2(300, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tier2"]
+size = Vector2(1440, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tier3"]
+size = Vector2(460, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_door"]
+size = Vector2(60, 160)
+
+[node name="Room" type="Node2D" node_paths=PackedStringArray("player", "darkness_rect")]
+script = ExtResource("1_room")
+player = NodePath("Player")
+darkness_rect = NodePath("SanityOverlay/DarknessVignette")
+room_id = &"P5"
+room_size = Vector2(1600, 2400)
+
+[node name="PixelBackdrop" type="Node2D" parent="."]
+script = ExtResource("pb_backdrop")
+room_size = Vector2(1600, 2400)
+theme = &"oxblood_cistern"
+tiled_bg_texture = ExtResource("tex_oxblood_bg")
+mist_centers = PackedVector2Array(520, 380, 800, 920, 1040, 1520, 800, 2060)
+lantern_positions = PackedVector2Array(440, 190, 1180, 740, 440, 1340, 1160, 1960)
+modulate = Color(1, 1, 1, 1)
+
+[node name="BunkerAtmosphere" type="Node2D" parent="."]
+script = ExtResource("7_atmo")
+room_size = Vector2(1600, 2400)
+shaft_x_positions = PackedFloat32Array(340, 800, 1260)
+shaft_color = Color(0.133, 0.188, 0.169, 0.036)
+fog_alpha = 0.36
+fog_color = Color(0.133, 0.188, 0.169, 1)
+fog_pixel_size = 4.0
+fog_bayer_mode = 2
+fog_step_fps = 6.0
+fog_light_points = PackedVector2Array(800, 940, 800, 2240)
+wet_floor_world_y = 2320.0
+wet_strength = 0.34
+
+[node name="HandDrawnArt" type="Node2D" parent="."]
+
+[node name="TowerFrescoShrine" type="Node2D" parent="HandDrawnArt"]
+script = ExtResource("hd_prop")
+position = Vector2(560, 780)
+texture = ExtResource("tex_fresco")
+layer_preset = -7
+biome_tag = &"civic"
+prop_scale = Vector2(0.8, 0.8)
+anchor_bottom = false
+tint = Color(0.84, 0.88, 0.86, 0.84)
+eye_sockets = PackedVector2Array(0, -48)
+eye_scale = 0.22
+eye_seed_base = 601
+
+[node name="TowerFrescoLower" type="Node2D" parent="HandDrawnArt"]
+script = ExtResource("hd_prop")
+position = Vector2(820, 1980)
+texture = ExtResource("tex_fresco")
+layer_preset = -7
+biome_tag = &"civic"
+prop_scale = Vector2(0.84, 0.84)
+anchor_bottom = false
+tint = Color(0.76, 0.80, 0.78, 0.78)
+
+[node name="HubCapHandW" type="Node2D" parent="HandDrawnArt"]
+script = ExtResource("hd_prop")
+position = Vector2(290, 960)
+texture = ExtResource("tex_ink_cap")
+hframes = 3
+enable_sway = true
+layer_preset = -2
+biome_tag = &"civic"
+prop_scale = Vector2(0.64, 0.64)
+
+[node name="HubCapHandE" type="Node2D" parent="HandDrawnArt"]
+script = ExtResource("hd_prop")
+position = Vector2(1240, 960)
+texture = ExtResource("tex_ink_cap")
+hframes = 3
+enable_sway = true
+layer_preset = -2
+biome_tag = &"civic"
+prop_scale = Vector2(0.6, 0.6)
+
+[node name="HubFernL" type="Node2D" parent="HandDrawnArt"]
+script = ExtResource("hd_prop")
+position = Vector2(645, 960)
+texture = ExtResource("tex_spine_fern")
+hframes = 3
+enable_sway = true
+layer_preset = -2
+biome_tag = &"civic"
+prop_scale = Vector2(0.46, 0.46)
+
+[node name="HubFernR" type="Node2D" parent="HandDrawnArt"]
+script = ExtResource("hd_prop")
+position = Vector2(955, 960)
+texture = ExtResource("tex_spine_fern")
+hframes = 3
+enable_sway = true
+layer_preset = -2
+biome_tag = &"civic"
+prop_scale = Vector2(0.48, 0.48)
+
+[node name="HubCapBotHand" type="Node2D" parent="HandDrawnArt"]
+script = ExtResource("hd_prop")
+position = Vector2(480, 2320)
+texture = ExtResource("tex_ink_cap")
+hframes = 3
+enable_sway = true
+layer_preset = -2
+biome_tag = &"civic"
+prop_scale = Vector2(0.68, 0.68)
+
+[node name="CisternEyeTop" parent="HandDrawnArt" instance=ExtResource("eye_scene")]
+z_index = -4
+position = Vector2(1040, 820)
+scale = Vector2(0.28, 0.28)
+eye_seed = 602
+
+[node name="RotProps" type="Node2D" parent="."]
+
+[node name="TowerArchTop" type="Node2D" parent="RotProps"]
+script = ExtResource("rot_prop")
+position = Vector2(420, 320)
+kind = 3
+prop_seed = 701
+prop_scale = 0.95
+z_index = -2
+
+[node name="TowerArchShrine" type="Node2D" parent="RotProps"]
+script = ExtResource("rot_prop")
+position = Vector2(800, 960)
+kind = 3
+prop_seed = 702
+prop_scale = 1.18
+z_index = -2
+
+[node name="TowerArchEast" type="Node2D" parent="RotProps"]
+script = ExtResource("rot_prop")
+position = Vector2(1240, 960)
+kind = 3
+prop_seed = 703
+prop_scale = 1.0
+z_index = -2
+
+[node name="TowerArchLower" type="Node2D" parent="RotProps"]
+script = ExtResource("rot_prop")
+position = Vector2(1320, 1600)
+kind = 3
+prop_seed = 704
+prop_scale = 0.98
+z_index = -2
+
+[node name="CryptGrateArch" type="Node2D" parent="RotProps"]
+script = ExtResource("rot_prop")
+position = Vector2(800, 2320)
+kind = 3
+prop_seed = 705
+prop_scale = 1.1
+z_index = -2
+
+[node name="CryptGrateBars" type="Node2D" parent="RotProps"]
+z_index = -1
+
+[node name="Bar0" type="Polygon2D" parent="RotProps/CryptGrateBars"]
+color = Color(0, 0, 0, 0.95)
+polygon = PackedVector2Array(742, 2165, 749, 2165, 749, 2320, 742, 2320)
+
+[node name="Bar1" type="Polygon2D" parent="RotProps/CryptGrateBars"]
+color = Color(0, 0, 0, 0.95)
+polygon = PackedVector2Array(768, 2165, 775, 2165, 775, 2320, 768, 2320)
+
+[node name="Bar2" type="Polygon2D" parent="RotProps/CryptGrateBars"]
+color = Color(0, 0, 0, 0.95)
+polygon = PackedVector2Array(794, 2165, 801, 2165, 801, 2320, 794, 2320)
+
+[node name="Bar3" type="Polygon2D" parent="RotProps/CryptGrateBars"]
+color = Color(0, 0, 0, 0.95)
+polygon = PackedVector2Array(820, 2165, 827, 2165, 827, 2320, 820, 2320)
+
+[node name="Bar4" type="Polygon2D" parent="RotProps/CryptGrateBars"]
+color = Color(0, 0, 0, 0.95)
+polygon = PackedVector2Array(846, 2165, 853, 2165, 853, 2320, 846, 2320)
+
+[node name="TowerTendon0" type="Node2D" parent="RotProps"]
+script = ExtResource("rot_prop")
+position = Vector2(420, 80)
+kind = 6
+prop_seed = 710
+prop_scale = 1.25
+z_index = -1
+
+[node name="TowerTendon1" type="Node2D" parent="RotProps"]
+script = ExtResource("rot_prop")
+position = Vector2(1160, 80)
+kind = 6
+prop_seed = 711
+prop_scale = 1.35
+z_index = -1
+
+[node name="TowerTendon2" type="Node2D" parent="RotProps"]
+script = ExtResource("rot_prop")
+position = Vector2(520, 980)
+kind = 6
+prop_seed = 712
+prop_scale = 1.2
+z_index = -1
+
+[node name="TowerTendon3" type="Node2D" parent="RotProps"]
+script = ExtResource("rot_prop")
+position = Vector2(1080, 980)
+kind = 6
+prop_seed = 713
+prop_scale = 1.3
+z_index = -1
+
+[node name="TowerTendonFg0" type="Node2D" parent="RotProps"]
+script = ExtResource("rot_prop")
+position = Vector2(240, 80)
+kind = 6
+prop_seed = 714
+prop_scale = 1.4
+z_index = 7
+foreground_silhouette = true
+
+[node name="TowerTendonFg1" type="Node2D" parent="RotProps"]
+script = ExtResource("rot_prop")
+position = Vector2(1360, 80)
+kind = 6
+prop_seed = 715
+prop_scale = 1.4
+z_index = 7
+foreground_silhouette = true
+
+[node name="SporeAshUpper" parent="RotProps" instance=ExtResource("fx_spore")]
+position = Vector2(800, 740)
+z_index = 3
+
+[node name="SporeAshLower" parent="RotProps" instance=ExtResource("fx_spore")]
+position = Vector2(800, 1840)
+z_index = 3
+
+[node name="ViscousDripA" parent="RotProps" instance=ExtResource("fx_drip")]
+position = Vector2(280, 820)
+z_index = 2
+
+[node name="ViscousDripB" parent="RotProps" instance=ExtResource("fx_drip")]
+position = Vector2(480, 2170)
+z_index = 2
+
+[node name="BurrowGrate" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(800, 2248)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("tex_grate_locked")
+
+[node name="Solids" type="StaticBody2D" parent="."]
+script = ExtResource("2_solid")
+palette_preset = &"oxblood"
+
+[node name="Floor" type="CollisionShape2D" parent="Solids"]
+position = Vector2(800, 2360)
+shape = SubResource("RectangleShape2D_floor")
+
+[node name="Ceiling" type="CollisionShape2D" parent="Solids"]
+position = Vector2(800, 40)
+shape = SubResource("RectangleShape2D_ceil")
+
+[node name="LeftTop" type="CollisionShape2D" parent="Solids"]
+position = Vector2(40, 120)
+shape = SubResource("RectangleShape2D_l_top")
+
+[node name="LeftMid" type="CollisionShape2D" parent="Solids"]
+position = Vector2(40, 560)
+shape = SubResource("RectangleShape2D_l_mid1")
+
+[node name="LeftLow" type="CollisionShape2D" parent="Solids"]
+position = Vector2(40, 1560)
+shape = SubResource("RectangleShape2D_l_low")
+
+[node name="RightTop" type="CollisionShape2D" parent="Solids"]
+position = Vector2(1560, 440)
+shape = SubResource("RectangleShape2D_r_top")
+
+[node name="RightMid" type="CollisionShape2D" parent="Solids"]
+position = Vector2(1560, 1200)
+shape = SubResource("RectangleShape2D_r_mid")
+
+[node name="RightLow" type="CollisionShape2D" parent="Solids"]
+position = Vector2(1560, 1960)
+shape = SubResource("RectangleShape2D_r_low")
+
+[node name="Tier1P6Ledge" type="CollisionShape2D" parent="Solids"]
+position = Vector2(360, 340)
+shape = SubResource("RectangleShape2D_tier1")
+
+[node name="Step1A" type="CollisionShape2D" parent="Solids"]
+position = Vector2(760, 490)
+shape = SubResource("RectangleShape2D_step")
+
+[node name="Step1B" type="CollisionShape2D" parent="Solids"]
+position = Vector2(1080, 650)
+shape = SubResource("RectangleShape2D_step")
+
+[node name="Step1C" type="CollisionShape2D" parent="Solids"]
+position = Vector2(540, 810)
+shape = SubResource("RectangleShape2D_step")
+
+[node name="Tier2HubFloor" type="CollisionShape2D" parent="Solids"]
+position = Vector2(800, 980)
+shape = SubResource("RectangleShape2D_tier2")
+
+[node name="Step2A" type="CollisionShape2D" parent="Solids"]
+position = Vector2(560, 1140)
+shape = SubResource("RectangleShape2D_step")
+
+[node name="Step2B" type="CollisionShape2D" parent="Solids"]
+position = Vector2(920, 1300)
+shape = SubResource("RectangleShape2D_step")
+
+[node name="Step2C" type="CollisionShape2D" parent="Solids"]
+position = Vector2(780, 1460)
+shape = SubResource("RectangleShape2D_step")
+
+[node name="Tier3P11Ledge" type="CollisionShape2D" parent="Solids"]
+position = Vector2(1330, 1620)
+shape = SubResource("RectangleShape2D_tier3")
+
+[node name="Step3A" type="CollisionShape2D" parent="Solids"]
+position = Vector2(920, 1790)
+shape = SubResource("RectangleShape2D_step")
+
+[node name="Step3B" type="CollisionShape2D" parent="Solids"]
+position = Vector2(560, 1970)
+shape = SubResource("RectangleShape2D_step")
+
+[node name="Step3C" type="CollisionShape2D" parent="Solids"]
+position = Vector2(900, 2150)
+shape = SubResource("RectangleShape2D_step")
+
+[node name="RestCheckpoint" parent="." instance=ExtResource("6_rest")]
+position = Vector2(800, 960)
+
+[node name="RoachUpper" parent="." instance=ExtResource("scene_roach")]
+position = Vector2(1080, 629)
+
+[node name="RoachMid" parent="." instance=ExtResource("scene_roach")]
+position = Vector2(920, 1279)
+
+[node name="RoachLower" parent="." instance=ExtResource("scene_roach")]
+position = Vector2(560, 1949)
+
+[node name="BatUpper" parent="." instance=ExtResource("scene_bat")]
+position = Vector2(860, 420)
+min_y = 140.0
+max_y = 840.0
+rng_seed = 501
+
+[node name="BatMid" parent="." instance=ExtResource("scene_bat")]
+position = Vector2(720, 1260)
+min_y = 1040.0
+max_y = 1560.0
+rng_seed = 502
+
+[node name="BatLower" parent="." instance=ExtResource("scene_bat")]
+position = Vector2(800, 1860)
+min_y = 1640.0
+max_y = 2240.0
+rng_seed = 503
+
+[node name="ToP6" type="Area2D" parent="."]
+position = Vector2(30, 240)
+script = ExtResource("3_door")
+target_scene = "res://scenes/rooms/ch01/P6.tscn"
+target_spawn = &"from_p5"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ToP6"]
+shape = SubResource("RectangleShape2D_door")
+
+[node name="ToP3" type="Area2D" parent="."]
+position = Vector2(30, 880)
+script = ExtResource("3_door")
+target_scene = "res://scenes/rooms/ch01/P3.tscn"
+target_spawn = &"from_p5"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ToP3"]
+shape = SubResource("RectangleShape2D_door")
+
+[node name="ToR16" type="Area2D" parent="."]
+position = Vector2(30, 2240)
+script = ExtResource("3_door")
+target_scene = "res://scenes/rooms/ch01/R16.tscn"
+target_spawn = &"from_p5"
+locked_flag = &"seal_cistern"
+locked_message = "CISTERN DRAIN -- SEALED FROM FLOODED SIDE"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ToR16"]
+shape = SubResource("RectangleShape2D_door")
+
+[node name="ToP10" type="Area2D" parent="."]
+position = Vector2(1570, 880)
+script = ExtResource("3_door")
+target_scene = "res://scenes/rooms/ch01/P10.tscn"
+target_spawn = &"from_p5"
+locked_flag = &"p10_miniboss_dead"
+locked_message = "DETENTION CHUTE -- SEALED FROM LAB SIDE"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ToP10"]
+shape = SubResource("RectangleShape2D_door")
+
+[node name="ToP11" type="Area2D" parent="."]
+position = Vector2(1570, 1520)
+script = ExtResource("3_door")
+target_scene = "res://scenes/rooms/ch01/P11.tscn"
+target_spawn = &"from_p5"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ToP11"]
+shape = SubResource("RectangleShape2D_door")
+
+[node name="ToP14" type="Area2D" parent="."]
+position = Vector2(800, 2240)
+script = ExtResource("3_door")
+target_scene = "res://scenes/rooms/ch01/P14.tscn"
+target_spawn = &"from_p5"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ToP14"]
+shape = SubResource("RectangleShape2D_door")
+
+[node name="Spawns" type="Node2D" parent="."]
+
+[node name="from_p14" type="Marker2D" parent="Spawns"]
+position = Vector2(640, 2319)
+
+[node name="from_p3" type="Marker2D" parent="Spawns"]
+position = Vector2(180, 959)
+
+[node name="checkpoint" type="Marker2D" parent="Spawns"]
+position = Vector2(750, 959)
+
+[node name="from_p6" type="Marker2D" parent="Spawns"]
+position = Vector2(180, 319)
+
+[node name="from_p10" type="Marker2D" parent="Spawns"]
+position = Vector2(1420, 959)
+
+[node name="from_p11" type="Marker2D" parent="Spawns"]
+position = Vector2(1420, 1599)
+
+[node name="from_r16" type="Marker2D" parent="Spawns"]
+position = Vector2(180, 2319)
+
+[node name="from_r15" type="Marker2D" parent="Spawns"]
+position = Vector2(960, 2319)
+
+[node name="BurrowStubLabel" type="Label" parent="."]
+offset_left = 560.0
+offset_top = 2100.0
+offset_right = 1040.0
+offset_bottom = 2130.0
+theme_override_colors/font_color = Color(0.302, 0.278, 0.188, 0.82)
+text = "SEPTIC BURROW -- SEAL III"
+horizontal_alignment = 1
+
+[node name="SoundEcho" type="Node2D" parent="."]
+position = Vector2(800, 640)
+script = ExtResource("perc_secret")
+secret_kind = &"sound_object"
+hint_label = "HOLLOW SHAFT ECHO"
+
+[node name="Player" parent="." instance=ExtResource("4_player")]
+position = Vector2(180, 959)
+
+[node name="SanityOverlay" parent="." instance=ExtResource("5_overlay")]
+
+[node name="SonarVaultSlab" type="StaticBody2D" parent="."]
+script = ExtResource("mv_bat_ceiling")
+position = Vector2(1320, 260)
+slab_width = 160.0
+slab_height = 44.0
+persistent_flag = &"p5_sonar_vault_open"
+
+[node name="HiddenCacheP5" type="Area2D" parent="."]
+script = ExtResource("mv_hidden_cache")
+position = Vector2(1380, 196)
+cache_id = "cache_p5_bat_belfry"
+
+[node name="AbyssalUpdraft" type="Area2D" parent="."]
+script = ExtResource("mv_updraft")
+position = Vector2(220, 2320)
+column_width = 96.0
+column_height = 460.0
+
+[node name="MVTrimLayer" type="TileMapLayer" parent="."]
+z_index = -1
+texture_filter = 1
+tile_map_data = PackedByteArray("AAAEAEQAAAAAAAAAAAAEAEUAAAABAAAAAAAEAEYAAAACAAAAAAAEAEcAAAADAAAAAAAEAEgAAAAEAAAAAAAFAEgAAAAFAAAAAAAGAEgAAAAGAAAAAAAHAEgAAAAHAAAAAAAIAEgAAAAEAAAAAAAJAEQAAAAAAAAAAAAJAEUAAAABAAAAAAAJAEYAAAACAAAAAAAJAEcAAAADAAAAAAAJAEgAAAAFAAAAAAAmAAYAAAAAAAAAAAAmAAcAAAAAAAAAAAAmAAgAAAABAAAAAAAnAAYAAAABAAAAAAAoAAYAAAACAAAAAAApAAYAAAADAAAAAAAqAAYAAAAAAAAAAAArAAYAAAABAAAAAAAsAAYAAAACAAAAAAAsAAcAAAAAAAAAAAAsAAgAAAABAAAAAAA=")
+tile_set = ExtResource("mv_tileset")

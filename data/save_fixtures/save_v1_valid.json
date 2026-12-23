@@ -1,0 +1,59 @@
+{
+	"version": 1,
+	"saved_at_unix": 1766450000,
+	"slot": 1,
+	"hearts": 5,
+	"max_hearts": 5,
+	"sanity": 86.0,
+	"max_sanity": 100.0,
+	"pebbles": 8,
+	"pebble_box_collected": true,
+	"boss_key_shards": 1,
+	"checkpoint_room": "res://scenes/rooms/ch01/P5.tscn",
+	"checkpoint_spawn": "checkpoint",
+	"current_room_id": "P5",
+	"death_count": 1,
+	"last_consumed_form": "roach",
+	"consumed_guard_count": 1,
+	"consumed_scientist_count": 0,
+	"consumed_creature_count": 2,
+	"shapeshift_count": 4,
+	"ending_reached": "",
+	"unlocked_abilities": [],
+	"selected_ability": "",
+	"phantom_stage": 1,
+	"phantom_cooldown_remaining": 0.0,
+	"pickup_ids_taken": {
+		"p4_vial": true,
+		"cache_p2_roach_duct": true,
+		"cache_p5_bat_belfry": true
+	},
+	"dialogue_choices": {
+		"sci_stance": "restraint"
+	},
+	"visited_rooms": {
+		"R1": true,
+		"P1": true,
+		"P2": true,
+		"R_SCI": true,
+		"P5": true
+	},
+	"bestiary_seen": {
+		"roach": 3,
+		"mole": 1,
+		"bat": 2
+	},
+	"bestiary_kills": {
+		"roach": 2,
+		"bat": 1
+	},
+	"playtime_sec": 742.5,
+	"flags": {
+		"pebble_box_collected": true,
+		"p4_shortcut_open": true,
+		"seal_cistern": true,
+		"seal_prison": true,
+		"scientist_met": true,
+		"sci_swore_restraint": true
+	}
+}

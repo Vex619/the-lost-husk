@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/cannibal_apex_rat.gd" id="1_apex"]
+[ext_resource type="Texture2D" path="res://assets/art/ch01/enemies/apex_rat_sheet.png" id="2_tex"]
+[ext_resource type="Script" path="res://scripts/components/uncanny_stepper.gd" id="3_stepper"]
+[ext_resource type="Script" path="res://scripts/resources/enemy_stats.gd" id="4_stats"]
+
+[sub_resource type="Resource" id="Resource_apex_stats"]
+script = ExtResource("4_stats")
+max_hp = 85.0
+move_speed = 115.0
+sanity_reward = 10.0
+telegraph_time = 0.3
+recover_time = 0.5
+step_fps = 7.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_apex"]
+size = Vector2(72, 48)
+
+[node name="CannibalApexRat" type="CharacterBody2D"]
+script = ExtResource("1_apex")
+stats = SubResource("Resource_apex_stats")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -38)
+texture = ExtResource("2_tex")
+hframes = 6
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -24)
+shape = SubResource("RectangleShape2D_apex")
+
+[node name="UncannyStepper" type="Node" parent="." node_paths=PackedStringArray("target_sprite")]
+script = ExtResource("3_stepper")
+target_sprite = NodePath("../Sprite2D")
+step_fps = 7.0
+jitter_px = 1.2
+dissolve_duration = 0.55
