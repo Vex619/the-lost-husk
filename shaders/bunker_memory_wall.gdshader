@@ -24,7 +24,7 @@ void fragment() {
 		vec4 src = texture(TEXTURE, UV);
 		float safe_t = floor(mod(TIME, 3600.0) * step_fps) / step_fps;
 		float pulse = 0.90 + 0.10 * sin(safe_t * 2.1 + UV.y * 6.0);
-		vec2 cell = floor(UV * vec2(128.0, 128.0));
+		vec2 cell = floor(UV * vec2(246.0, 246.0));
 		float b = bayer2x2(cell);
 		float mask = step(b * 0.85, stage * pulse);
 		vec3 tint = mix(cold_color.rgb, stain_color.rgb, clamp(assimilation, 0.0, 1.0));

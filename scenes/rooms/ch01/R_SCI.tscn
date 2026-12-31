@@ -38,6 +38,8 @@
 [ext_resource type="Texture2D" path="res://assets/art/ch01/lab/containment_plaque.png" id="tex_plaque"]
 
 [ext_resource type="Texture2D" path="res://assets/art/ch01/biomes/lab_tile_oxblood_bg.png" id="tex_oxblood_bg"]
+[ext_resource type="Script" path="res://scripts/puzzles/pictogram_cabinet.gd" id="pz_cabinet"]
+[ext_resource type="Script" path="res://scripts/world/hidden_cache.gd" id="pz_hidden_cache"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_s0"]
 size = Vector2(1440, 80)
@@ -316,3 +318,19 @@ autowrap_mode = 3
 position = Vector2(200, 200)
 
 [node name="SanityOverlay" parent="." instance=ExtResource("5_overlay")]
+
+[node name="SpecimenCabinet" type="Area2D" parent="."]
+position = Vector2(520, 719)
+script = ExtResource("pz_cabinet")
+unlock_flag = &"rsci_cabinet_solved"
+research_token_flag = &"rsci_research_token"
+
+[node name="HiddenCacheRSci" type="Area2D" parent="."]
+position = Vector2(400, 690)
+script = ExtResource("pz_hidden_cache")
+cache_id = "rsci_triage_cache"
+required_flag = &"rsci_cabinet_solved"
+pebble_reward = 3
+sanity_reward = 25.0
+heart_reward = 0
+whisper_text = "Specimen triage drawer unlatched: Pressure, Light, Heat."

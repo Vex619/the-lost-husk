@@ -15,12 +15,16 @@ const DEBRIS_CHIPS_HFRAMES: int = 4
 
 const TELEGRAPH_NAME: StringName = &"TelegraphGlint"
 const STAGGER_HALO_NAME: StringName = &"StaggerHalo"
+const PIXEL_LIGHTNING := preload("res://scripts/environment/pixel_lightning.gd")
 
 
 class HitSparkBurst extends Node2D:
+	## Physical Blackbody Cooling Spark Burst (Pillar 5B / Recipe 5B):
+	## Flecks cool physically from 3500K white-hot core -> 1800K amber/cyan -> 900K crimson -> ash,
+	## leaving velocity-stretched stepped pixel trails and a crisp impact heat flash.
 	const SPRITE_FPS: float = 18.0
 	const FLECK_GRAVITY: float = 520.0
-	const FLECK_COUNT: int = 6
+	const FLECK_COUNT: int = 9
 
 	var _sprite: Sprite2D = null
 	var _base_frame: int = 0
@@ -29,13 +33,15 @@ class HitSparkBurst extends Node2D:
 	var _flecks: Array[Dictionary] = []
 	var _dir: Vector2 = Vector2.RIGHT
 	var _palette: Array[Color] = []
+	var _kind: StringName = &"ichor"
 	var _has_tex: bool = false
 
-	func setup(tex: Texture2D, base_frame: int, dir: Vector2, scale_mult: float, palette: Array[Color]) -> void:
+	func setup(tex: Texture2D, base_frame: int, dir: Vector2, scale_mult: float, palette: Array[Color], kind: StringName = &"ichor") -> void:
 		z_index = 9
 		_base_frame = base_frame
 		_dir = dir.normalized() if dir.length_squared() > 0.0001 else Vector2.RIGHT
 		_palette = palette
+		_kind = kind
 		_has_tex = tex != null
 
 		_sprite = Sprite2D.new()
@@ -51,14 +57,15 @@ class HitSparkBurst extends Node2D:
 
 		var base_ang: float = _dir.angle()
 		for i in range(FLECK_COUNT):
-			var spread: float = lerpf(-0.68, 0.68, float(i) / float(maxi(FLECK_COUNT - 1, 1)))
-			var jitter: float = randf_range(-0.14, 0.14)
+			var spread: float = lerpf(-0.78, 0.78, float(i) / float(maxi(FLECK_COUNT - 1, 1)))
+			var jitter: float = randf_range(-0.16, 0.16)
 			var ang: float = base_ang + spread + jitter
-			var spd: float = randf_range(135.0, 275.0) * clampf(scale_mult, 0.6, 1.5)
-			var max_life: float = randf_range(0.24, 0.38)
+			var spd: float = randf_range(140.0, 320.0) * clampf(scale_mult, 0.6, 1.5)
+			var max_life: float = randf_range(0.24, 0.42)
 			var col: Color = _palette[i % _palette.size()] if not _palette.is_empty() else Color("#D8E4DE")
 			_flecks.append({
 				"pos": Vector2.ZERO,
+				"prev": Vector2.ZERO,
 				"vel": Vector2.from_angle(ang) * spd,
 				"size": 3.0 if (i % 2 == 0) else 2.0,
 				"life": max_life,
@@ -86,9 +93,12 @@ class HitSparkBurst extends Node2D:
 			else:
 				var vel: Vector2 = f["vel"] as Vector2
 				vel.y += FLECK_GRAVITY * delta
-				var pos: Vector2 = (f["pos"] as Vector2) + vel * delta
+				vel *= exp(-1.6 * delta)
+				var old_pos: Vector2 = f["pos"] as Vector2
+				var pos: Vector2 = old_pos + vel * delta
 				f["life"] = life
 				f["vel"] = vel
+				f["prev"] = old_pos
 				f["pos"] = pos
 				_flecks[idx] = f
 				any_alive = true
@@ -98,7 +108,39 @@ class HitSparkBurst extends Node2D:
 		if not any_alive and _elapsed >= _sprite_duration:
 			queue_free()
 
+	func _eval_blackbody(heat: float) -> Color:
+		var h: float = clampf(heat, 0.0, 1.0)
+		if _kind == &"parry":
+			var c_white := Color(0.95, 1.0, 0.99, 1.0)
+			var c_cyan := Color(0.220, 0.961, 1.0, 1.0)
+			var c_teal := Color(0.133, 0.340, 0.320, 1.0)
+			var c: Color = Color.BLACK.lerp(c_teal, smoothstep(0.0, 0.28, h))
+			c = c.lerp(c_cyan, smoothstep(0.28, 0.68, h))
+			return c.lerp(c_white, smoothstep(0.68, 1.0, h))
+		elif _kind == &"concrete":
+			var c_white := Color(0.98, 0.95, 0.84, 1.0)
+			var c_amber := Color(0.82, 0.56, 0.26, 1.0)
+			var c_stone := Color(0.490, 0.522, 0.482, 1.0)
+			var c: Color = Color.BLACK.lerp(c_stone, smoothstep(0.0, 0.25, h))
+			c = c.lerp(c_amber, smoothstep(0.25, 0.64, h))
+			return c.lerp(c_white, smoothstep(0.64, 1.0, h))
+		# Default ichor/combat blackbody: 3500K bone-white -> 1800K ember orange -> 900K oxblood crimson -> ash
+		var b_white := Color(1.0, 0.95, 0.82, 1.0)
+		var b_orange := Color(0.95, 0.36, 0.12, 1.0)
+		var b_crimson := Color(0.56, 0.12, 0.14, 1.0)
+		var out_c: Color = Color.BLACK.lerp(b_crimson, smoothstep(0.0, 0.25, h))
+		out_c = out_c.lerp(b_orange, smoothstep(0.25, 0.62, h))
+		return out_c.lerp(b_white, smoothstep(0.62, 1.0, h))
+
 	func _draw() -> void:
+		if _elapsed < 0.08:
+			# Brief crisp radial blackbody flash glint on impact frame
+			var ft: float = 1.0 - clampf(_elapsed / 0.08, 0.0, 1.0)
+			var core_c: Color = _eval_blackbody(0.95)
+			core_c.a = ft * 0.68
+			var arm: float = roundf(6.0 + (1.0 - ft) * 14.0)
+			draw_rect(Rect2(Vector2(-arm, -1.0), Vector2(arm * 2.0, 2.0)), core_c)
+			draw_rect(Rect2(Vector2(-1.0, -arm), Vector2(2.0, arm * 2.0)), core_c)
 		if not _has_tex and _elapsed < _sprite_duration:
 			var t: float = 1.0 - clampf(_elapsed / _sprite_duration, 0.0, 1.0)
 			var c: Color = _palette[0] if not _palette.is_empty() else Color("#D8E4DE")
@@ -109,10 +151,17 @@ class HitSparkBurst extends Node2D:
 		for f: Dictionary in _flecks:
 			var life: float = float(f["life"])
 			var max_life: float = maxf(float(f["max_life"]), 0.001)
-			var col: Color = f["color"] as Color
-			col.a = clampf(life / max_life, 0.0, 1.0)
+			var heat: float = clampf(life / max_life, 0.0, 1.0)
+			var col: Color = _eval_blackbody(heat)
+			col.a = smoothstep(0.0, 0.20, heat) * 0.95
 			var pos: Vector2 = f["pos"] as Vector2
+			var prev: Vector2 = f["prev"] as Vector2
 			var sz: float = float(f["size"])
+			# Stepped cooling trail tail + hot pixel head
+			var mid: Vector2 = pos.lerp(prev, 0.55)
+			var tail_col: Color = _eval_blackbody(heat * 0.65)
+			tail_col.a = col.a * 0.55
+			draw_rect(Rect2(Vector2(roundf(mid.x), roundf(mid.y)), Vector2(maxf(sz - 1.0, 1.0), maxf(sz - 1.0, 1.0))), tail_col)
 			draw_rect(Rect2(Vector2(roundf(pos.x), roundf(pos.y)), Vector2(sz, sz)), col)
 
 
@@ -169,8 +218,20 @@ class TelegraphGlintNode extends Node2D:
 		var col: Color = Color("#38F5FF") if _is_parryable else Color("#A63434")
 		col.a = 1.0 - ratio * 0.5
 		var arm: float = roundf((12.0 + 6.0 * sin(ratio * PI)) * _base_scale)
-		draw_rect(Rect2(Vector2(-arm, -2.0), Vector2(arm * 2.0, 4.0)), col)
-		draw_rect(Rect2(Vector2(-2.0, -arm), Vector2(4.0, arm * 2.0)), col)
+		if _is_parryable:
+			# Parryable cyan: 4-point cardinal star (+) + inner hollow diamond
+			draw_rect(Rect2(Vector2(-arm, -2.0), Vector2(arm * 2.0, 4.0)), col)
+			draw_rect(Rect2(Vector2(-2.0, -arm), Vector2(4.0, arm * 2.0)), col)
+			var dr: float = arm * 0.55
+			draw_polyline(PackedVector2Array([
+				Vector2(0.0, -dr), Vector2(dr, 0.0), Vector2(0.0, dr), Vector2(-dr, 0.0), Vector2(0.0, -dr),
+			]), col, 2.0)
+		else:
+			# Unparryable crimson: bold diagonal warning X + pulsing danger ring
+			var d: float = arm * 0.85
+			draw_line(Vector2(-d, -d), Vector2(d, d), col, 3.5)
+			draw_line(Vector2(-d, d), Vector2(d, -d), col, 3.5)
+			draw_arc(Vector2.ZERO, arm * 1.05, 0.0, TAU, 20, col, 2.0)
 
 
 class StaggerHaloNode extends Node2D:
@@ -306,7 +367,13 @@ static func spawn_hit_sparks(
 	burst.name = &"HitSparks"
 	burst.global_position = Vector2(roundf(world_pos.x), roundf(world_pos.y))
 	parent.add_child(burst)
-	burst.setup(_load_tex(HIT_SPARKS_PATH), base_frame, dir, scale_mult, palette)
+	burst.setup(_load_tex(HIT_SPARKS_PATH), base_frame, dir, scale_mult, palette, kind)
+	if kind == &"parry":
+		pulse_room_fog_light(parent, world_pos, 0.45, 220.0, Color("#38F5FF"), 12.0)
+	elif kind == &"ichor" and scale_mult >= 0.95:
+		pulse_room_fog_light(parent, world_pos, clampf(0.28 * scale_mult, 0.24, 0.42), 220.0, Color("#A63434"), 12.0)
+	elif kind == &"concrete" and scale_mult >= 1.0:
+		pulse_room_fog_light(parent, world_pos, 0.24, 220.0, Color("#7D857B"), 12.0)
 	return burst
 
 
@@ -372,6 +439,38 @@ static func spawn_debris_burst(
 		chip.name = &"DebrisChip"
 		parent.add_child(chip)
 		chip.setup(tex, world_pos, i % DEBRIS_CHIPS_HFRAMES, color_tint)
+
+
+static func spawn_lightning_arc(
+	parent: Node,
+	from_pos: Vector2,
+	to_pos: Vector2,
+	glow_col: Color = Color("#38F5FF"),
+	core_col: Color = Color("#E8F8F4"),
+	duration: float = 0.26,
+	pixel_step: float = 3.0,
+	z_ord: int = 8
+) -> Node2D:
+	if parent == null:
+		return null
+	return PIXEL_LIGHTNING.spawn_arc(parent, from_pos, to_pos, glow_col, core_col, duration, pixel_step, z_ord)
+
+
+static func pulse_room_fog_light(
+	room: Node,
+	world_pos: Vector2,
+	intensity: float,
+	radius_px: float,
+	col: Color,
+	decay_rate: float = 7.5
+) -> void:
+	if room == null:
+		return
+	var atmo: Node = room.get_node_or_null("BunkerAtmosphere")
+	if atmo == null and room.get_parent() != null:
+		atmo = room.get_parent().get_node_or_null("BunkerAtmosphere")
+	if atmo != null and atmo.has_method(&"inject_flash_light"):
+		atmo.call(&"inject_flash_light", world_pos, intensity, radius_px, col, decay_rate)
 
 
 static func _load_tex(path: String) -> Texture2D:

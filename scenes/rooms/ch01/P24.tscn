@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" path="res://scenes/environment/watching_eye.tscn" id="eye_scene"]
 [ext_resource type="Texture2D" path="res://assets/art/ch01/biomes/ice_glacier_bg.png" id="tex_bg"]
 [ext_resource type="Texture2D" path="res://assets/art/ch01/murals/crypt_bone_pile.png" id="tex_bones"]
+[ext_resource type="Script" path="res://scripts/puzzles/counterweight_plate.gd" id="pz_counterweight"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
 size = Vector2(1600, 80)
@@ -172,3 +173,27 @@ position = Vector2(1420, 679)
 position = Vector2(180, 679)
 
 [node name="SanityOverlay" parent="." instance=ExtResource("5_overlay")]
+
+[node name="BroodPulsePlateW" type="Area2D" parent="."]
+position = Vector2(480, 679)
+script = ExtResource("pz_counterweight")
+allow_player_weight = false
+pulse_period_sec = 3.2
+pulse_active_sec = 1.1
+pulse_phase_offset = 0.0
+
+[node name="BroodPulsePlateMid" type="Area2D" parent="."]
+position = Vector2(800, 679)
+script = ExtResource("pz_counterweight")
+allow_player_weight = false
+pulse_period_sec = 3.2
+pulse_active_sec = 1.1
+pulse_phase_offset = 0.45
+
+[node name="BroodPulsePlateE" type="Area2D" parent="."]
+position = Vector2(1120, 679)
+script = ExtResource("pz_counterweight")
+allow_player_weight = false
+pulse_period_sec = 3.2
+pulse_active_sec = 1.1
+pulse_phase_offset = 0.90

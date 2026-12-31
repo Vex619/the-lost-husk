@@ -17,6 +17,7 @@
 [ext_resource type="Script" path="res://scripts/world/bat_sonar_ceiling.gd" id="mv_bat_ceiling"]
 [ext_resource type="Script" path="res://scripts/world/hidden_cache.gd" id="mv_hidden_cache"]
 [ext_resource type="TileSet" path="res://assets/tiles/bunker_mv_tileset.tres" id="mv_tileset"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/segment_choir.tscn" id="xdim_segment_choir"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
 size = Vector2(2000, 80)
@@ -42,6 +43,9 @@ size = Vector2(400, 36)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_door"]
 size = Vector2(60, 160)
 
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p26_niche"]
+size = Vector2(130, 22)
 [node name="Room" type="Node2D" node_paths=PackedStringArray("player", "darkness_rect")]
 script = ExtResource("1_room")
 player = NodePath("Player")
@@ -206,3 +210,35 @@ z_index = -1
 texture_filter = 1
 tile_map_data = PackedByteArray("AAAEACAAAAAEAAMAAAAFACAAAAAFAAMAAAAGACAAAAAGAAMAAAAHACAAAAAHAAMAAAAIACAAAAAEAAMAAAAJACAAAAAFAAMAAAANAAYAAAAEAAMAAAAOAAYAAAAFAAMAAAAPAAYAAAAGAAMAAAAQAAYAAAAHAAMAAAARAAYAAAAEAAMAAAASAAYAAAAFAAMAAAATAAYAAAAGAAMAAAAlABEAAAAEAAMAAAAmABEAAAAFAAMAAAAnABEAAAAGAAMAAAAoABEAAAAHAAMAAAApABEAAAAEAAMAAAAqABEAAAAFAAMAAAArABEAAAAGAAMAAAA=")
 tile_set = ExtResource("mv_tileset")
+
+[node name="SegmentChoir0" parent="." instance=ExtResource("xdim_segment_choir")]
+position = Vector2(1020, 580)
+
+[node name="SpireSideUpdraft" type="Area2D" parent="."]
+position = Vector2(1460, 1040)
+script = ExtResource("mv_updraft")
+column_width = 92.0
+column_height = 460.0
+
+[node name="SpireNicheLedge" type="StaticBody2D" parent="."]
+position = Vector2(1620, 560)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpireNicheLedge"]
+shape = SubResource("RectangleShape2D_p26_niche")
+
+[node name="Visual" type="ColorRect" parent="SpireNicheLedge"]
+offset_left = -65.0
+offset_top = -11.0
+offset_right = 65.0
+offset_bottom = 11.0
+color = Color(0.28, 0.25, 0.27, 1)
+
+[node name="HiddenCacheP26Niche" type="Area2D" parent="."]
+position = Vector2(1620, 520)
+script = ExtResource("mv_hidden_cache")
+cache_id = "p26_niche_human_cache"
+require_normal_form = true
+pebble_reward = 4
+sanity_reward = 30.0
+heart_reward = 0
+whisper_text = "Steady hands in human form claim the blood-moon reliquary."

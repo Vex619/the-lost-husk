@@ -1,6 +1,6 @@
 class_name FieldJournal
 extends Control
-## Field Journal modal with 3 tabs: MAP (30 rooms), BESTIARY (18 non-human species), and DOSSIER.
+## Field Journal modal with 3 tabs: MAP (30 rooms), BESTIARY (30 non-human species), and DOSSIER.
 ## Visual Bible 02 palette, TEXTURE_FILTER_NEAREST, zero coroutines, full keyboard/gamepad focus.
 
 const BESTIARY_PATH: String = "res://data/codex/bestiary.json"
@@ -159,7 +159,7 @@ func _refresh_tab_titles() -> void:
 func _is_species_known(eid: String) -> bool:
 	if _reveal_all:
 		return true
-	var gs: Node = get_node_or_null("/root/GameState")
+	var gs: Node = get_node_or_null("/root/GameState") if is_inside_tree() else null
 	if gs == null:
 		return false
 	var seen_d: Dictionary = gs.get(&"bestiary_seen") as Dictionary
@@ -308,7 +308,7 @@ func _on_room_selected(r: Dictionary) -> void:
 		return
 	_map_info_title.text = "%s  %s" % [rid, String(r.get("name", ""))]
 	_map_info_zone.text = "SECTOR: %s" % String(r.get("zone", "hub")).to_upper()
-	var gs: Node = get_node_or_null("/root/GameState")
+	var gs: Node = get_node_or_null("/root/GameState") if is_inside_tree() else null
 	var tags: Array[String] = []
 	if bool(r.get("is_checkpoint", false)):
 		tags.append("CHECKPOINT SHRINE")
@@ -484,7 +484,7 @@ func _rebuild_bestiary_list() -> void:
 		ch.queue_free()
 	_bestiary_btns.clear()
 	_bestiary_base_names.clear()
-	var gs: Node = get_node_or_null("/root/GameState")
+	var gs: Node = get_node_or_null("/root/GameState") if is_inside_tree() else null
 	var kills_d: Dictionary = gs.get(&"bestiary_kills") as Dictionary if gs != null else {}
 	for i: int in range(_bestiary_entries.size()):
 		var e: Dictionary = _bestiary_entries[i] as Dictionary
@@ -521,6 +521,14 @@ func _style_class_badge(classification: String) -> void:
 		bg = Color("#242014")
 		border = OssuaryTheme.COL_CHITIN.lightened(0.2)
 		txt_col = OssuaryTheme.COL_BODY
+	elif cls_u == "X-DIM BOSS":
+		bg = Color("#1B1014")
+		border = Color("#E0E8E2")
+		txt_col = Color("#F2F8F4")
+	elif cls_u == "X-DIM":
+		bg = Color("#141D1B")
+		border = Color("#B0BAB3")
+		txt_col = Color("#E0E8E2")
 	_b_class_badge.add_theme_stylebox_override(&"panel", OssuaryTheme.make_frame_style(bg, border, 1, 10, 4))
 	_b_class_lbl.text = cls_u if not cls_u.is_empty() else "UNKNOWN"
 	_b_class_lbl.add_theme_color_override(&"font_color", txt_col)
@@ -559,7 +567,7 @@ func _select_bestiary(idx: int) -> void:
 	var e: Dictionary = _bestiary_entries[_bestiary_idx] as Dictionary
 	var eid: String = String(e.get("id", ""))
 	var known: bool = _is_species_known(eid)
-	var gs: Node = get_node_or_null("/root/GameState")
+	var gs: Node = get_node_or_null("/root/GameState") if is_inside_tree() else null
 	var seen_d: Dictionary = gs.get(&"bestiary_seen") as Dictionary if gs != null else {}
 	var kills_d: Dictionary = gs.get(&"bestiary_kills") as Dictionary if gs != null else {}
 	var sc: int = int(seen_d.get(StringName(eid), seen_d.get(eid, 0)))
@@ -617,8 +625,14 @@ func _select_bestiary(idx: int) -> void:
 	_b_tactical.text = String(e.get("tactical_note", ""))
 	_b_anatomical.text = String(e.get("anatomical_note", ""))
 	if _b_status_lbl != null:
+		var cls_u: String = String(e.get("classification", "")).to_upper()
 		var traits: Array[String] = ["STATUS: LOGGED"]
-		traits.append("HOSTILE BOSS" if bool(e.get("is_boss", false)) else "STANDARD SPECIMEN")
+		if cls_u == "X-DIM BOSS":
+			traits.append("X-DIMENSION PORTAL BOSS")
+		elif cls_u == "X-DIM":
+			traits.append("X-DIMENSION ENTITY")
+		else:
+			traits.append("HOSTILE BOSS" if bool(e.get("is_boss", false)) else "STANDARD SPECIMEN")
 		traits.append("ASSIMILABLE" if not sf.is_empty() else "NON-ASSIMILABLE")
 		_b_status_lbl.text = "   |   ".join(traits)
 
@@ -640,8 +654,9 @@ func _rebuild_dossier() -> void:
 	if _dossier_box == null:
 		return
 	for ch: Node in _dossier_box.get_children():
+		_dossier_box.remove_child(ch)
 		ch.queue_free()
-	var gs: Node = get_node_or_null("/root/GameState")
+	var gs: Node = get_node_or_null("/root/GameState") if is_inside_tree() else null
 	var st: Node = get_node_or_null("/root/SettingsManager")
 	var assim: float = float(gs.call(&"get_assimilation_ratio")) if gs != null else 0.0
 	var tier: int = int(gs.call(&"get_reckoning_tier")) if gs != null else 0
@@ -744,6 +759,14 @@ func _rebuild_dossier() -> void:
 	var exp_v: VBoxContainer = _make_dossier_card(right_col, "EXPLORATION LEDGER", OssuaryTheme.COL_RIM)
 	_add_kv_row(exp_v, "SECTORS  |  BESTIARY  |  CACHES", "%d/%d   |   %d/%d   |   %d/13" % [m_shown, m_tot, b_seen, _bestiary_entries.size(), caches], OssuaryTheme.COL_BODY)
 	_add_kv_row(exp_v, "DEATHS  |  ELAPSED", "%d   |   %s" % [deaths, OssuaryTheme.format_playtime(ptime)], OssuaryTheme.COL_BONE)
+	var x_runs: int = int(gs.get(&"x_dim_transition_count")) if gs != null else 0
+	var x_on: bool = gs != null and bool(gs.get(&"x_dim_active"))
+	var x_dead: bool = gs != null and bool(gs.get(&"x_dim_boss_dead"))
+	var x_port: bool = gs != null and bool(gs.get(&"x_dim_portal_open"))
+	var x_runs_txt: String = ("%d  |  ACTIVE" % x_runs) if x_on else str(x_runs)
+	_add_kv_row(exp_v, "X-DIMENSION EXCURSIONS", x_runs_txt, Color("#E0E8E2") if x_on else OssuaryTheme.COL_BONE)
+	var choir_txt: String = "DEFEATED" if x_dead else ("PORTAL OPEN" if x_port else "DORMANT")
+	_add_kv_row(exp_v, "THE UNLIT CHOIR", choir_txt, OssuaryTheme.COL_CYAN if (x_dead or x_port) else OssuaryTheme.COL_BONE)
 
 
 func _make_dossier_card(parent: Control, title_txt: String, border_col: Color) -> VBoxContainer:

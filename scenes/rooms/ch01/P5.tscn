@@ -42,6 +42,9 @@
 [ext_resource type="Script" path="res://scripts/world/hidden_cache.gd" id="mv_hidden_cache"]
 [ext_resource type="Script" path="res://scripts/world/vertical_updraft.gd" id="mv_updraft"]
 [ext_resource type="TileSet" path="res://assets/tiles/bunker_mv_tileset.tres" id="mv_tileset"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/segment_choir.tscn" id="xdim_segment_choir"]
+[ext_resource type="Script" path="res://scripts/puzzles/resonant_plate.gd" id="pz_resonant_plate"]
+[ext_resource type="Script" path="res://scripts/puzzles/light_matter_block.gd" id="pz_light_matter"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
 size = Vector2(1600, 80)
@@ -571,3 +574,63 @@ z_index = -1
 texture_filter = 1
 tile_map_data = PackedByteArray("AAAEAEQAAAAAAAAAAAAEAEUAAAABAAAAAAAEAEYAAAACAAAAAAAEAEcAAAADAAAAAAAEAEgAAAAEAAAAAAAFAEgAAAAFAAAAAAAGAEgAAAAGAAAAAAAHAEgAAAAHAAAAAAAIAEgAAAAEAAAAAAAJAEQAAAAAAAAAAAAJAEUAAAABAAAAAAAJAEYAAAACAAAAAAAJAEcAAAADAAAAAAAJAEgAAAAFAAAAAAAmAAYAAAAAAAAAAAAmAAcAAAAAAAAAAAAmAAgAAAABAAAAAAAnAAYAAAABAAAAAAAoAAYAAAACAAAAAAApAAYAAAADAAAAAAAqAAYAAAAAAAAAAAArAAYAAAABAAAAAAAsAAYAAAACAAAAAAAsAAcAAAAAAAAAAAAsAAgAAAABAAAAAAA=")
 tile_set = ExtResource("mv_tileset")
+
+[node name="SegmentChoirPreview" parent="." instance=ExtResource("xdim_segment_choir")]
+position = Vector2(1140, 480)
+orbit_rx = 155.0
+orbit_ry = 52.0
+
+[node name="BelfryBell1" type="Area2D" parent="."]
+position = Vector2(640, 860)
+script = ExtResource("pz_resonant_plate")
+sequence_id = &"p5_belfry"
+bell_index = 1
+expected_order = PackedInt32Array(1, 2, 3)
+pitch_scale = 0.85
+is_teach_bell = true
+unlock_flag = &"p5_belfry_cache_open"
+
+[node name="BelfryBell2" type="Area2D" parent="."]
+position = Vector2(960, 740)
+script = ExtResource("pz_resonant_plate")
+sequence_id = &"p5_belfry"
+bell_index = 2
+expected_order = PackedInt32Array(1, 2, 3)
+pitch_scale = 1.0
+unlock_flag = &"p5_belfry_cache_open"
+
+[node name="BelfryBell3" type="Area2D" parent="."]
+position = Vector2(600, 610)
+script = ExtResource("pz_resonant_plate")
+sequence_id = &"p5_belfry"
+bell_index = 3
+expected_order = PackedInt32Array(1, 2, 3)
+pitch_scale = 1.24
+unlock_flag = &"p5_belfry_cache_open"
+
+[node name="HiddenCacheP5Belfry" type="Area2D" parent="."]
+position = Vector2(540, 775)
+script = ExtResource("mv_hidden_cache")
+cache_id = "p5_belfry_cache"
+required_flag = &"p5_belfry_cache_open"
+pebble_reward = 4
+sanity_reward = 30.0
+heart_reward = 0
+whisper_text = "Three pitched bells answer in ascending marrow-order."
+
+[node name="XDimWallP5" type="StaticBody2D" parent="."]
+position = Vector2(260, 1545)
+script = ExtResource("pz_light_matter")
+block_size = Vector2(36, 112)
+require_dark_to_pass = true
+
+[node name="XDimCacheP5" type="Area2D" parent="."]
+position = Vector2(190, 1565)
+script = ExtResource("mv_hidden_cache")
+cache_id = "xdim_cache_p5"
+cache_flag = &"xdim_secret_p5_found"
+require_x_dim_active = true
+sanity_reward = 0.0
+pebble_reward = 5
+heart_reward = 1
+whisper_text = "Unlit stone opens only when the lantern dies."

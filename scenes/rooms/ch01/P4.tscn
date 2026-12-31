@@ -35,6 +35,7 @@
 [ext_resource type="Texture2D" path="res://assets/art/ch01/flora/spine_fern_boil.png" id="tex_spine_fern"]
 
 [ext_resource type="Texture2D" path="res://assets/art/ch01/biomes/cistern_sluice_bg.png" id="tex_oxblood_bg"]
+[ext_resource type="Script" path="res://scripts/puzzles/pressure_valve.gd" id="pz_pressure_valve"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
 size = Vector2(1600, 80)
@@ -57,6 +58,9 @@ size = Vector2(300, 40)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_door"]
 size = Vector2(60, 160)
 
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p4_cw_step"]
+size = Vector2(120, 20)
 [node name="Room" type="Node2D" node_paths=PackedStringArray("player", "darkness_rect")]
 script = ExtResource("1_room")
 player = NodePath("Player")
@@ -279,3 +283,32 @@ horizontal_alignment = 1
 position = Vector2(1420, 719)
 
 [node name="SanityOverlay" parent="." instance=ExtResource("5_overlay")]
+
+[node name="CounterweightStep" type="AnimatableBody2D" parent="."]
+position = Vector2(920, 530)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CounterweightStep"]
+shape = SubResource("RectangleShape2D_p4_cw_step")
+
+[node name="Visual" type="ColorRect" parent="CounterweightStep"]
+offset_left = -60.0
+offset_top = -10.0
+offset_right = 60.0
+offset_bottom = 10.0
+color = Color(0.46, 0.50, 0.49, 1)
+
+[node name="Gear1CounterweightValve" type="Area2D" parent="."]
+position = Vector2(520, 580)
+script = ExtResource("pz_pressure_valve")
+watch_flag = &"p4_sw_a"
+linked_platform_path = NodePath("../CounterweightStep")
+platform_open_offset = Vector2(0, -110)
+conduit_target_offset = Vector2(400, -50)
+trigger_by_attack = false
+
+[node name="ReturnBoltConduit" type="Area2D" parent="."]
+position = Vector2(240, 640)
+script = ExtResource("pz_pressure_valve")
+watch_flag = &"p4_shortcut_open"
+conduit_target_offset = Vector2(-190, 0)
+trigger_by_attack = false

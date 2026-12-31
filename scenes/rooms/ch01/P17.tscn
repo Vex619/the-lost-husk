@@ -21,6 +21,8 @@
 [ext_resource type="Script" path="res://scripts/world/hidden_cache.gd" id="mv_hidden_cache"]
 [ext_resource type="Script" path="res://scripts/world/biome_hazard.gd" id="mv_biome_hazard"]
 [ext_resource type="TileSet" path="res://assets/tiles/bunker_mv_tileset.tres" id="mv_tileset"]
+[ext_resource type="Script" path="res://scripts/puzzles/pressure_valve.gd" id="pz_pressure_valve"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/bellows_maw.tscn" id="xdim_bellows_maw"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
 size = Vector2(2000, 80)
@@ -268,3 +270,22 @@ z_index = -1
 texture_filter = 1
 tile_map_data = PackedByteArray("AAADACAAAAAAAAIAAAAEACAAAAABAAIAAAAFACAAAAACAAIAAAAGACAAAAADAAIAAAAHACAAAAAAAAIAAAAIACAAAAABAAIAAAAcAAYAAAAAAAIAAAAdAAYAAAABAAIAAAAeAAYAAAACAAIAAAAfAAYAAAADAAIAAAAgAAYAAAAAAAIAAAAhAAYAAAABAAIAAAAiAAYAAAACAAIAAAA2ACAAAAAAAAIAAAA3ACAAAAABAAIAAAA4ACAAAAACAAIAAAA5ACAAAAADAAIAAAA6ACAAAAAAAAIAAAA7ACAAAAABAAIAAAA=")
 tile_set = ExtResource("mv_tileset")
+
+[node name="SluicePressureValve" type="Area2D" parent="."]
+position = Vector2(1460, 1020)
+script = ExtResource("pz_pressure_valve")
+valve_flag = &"p17_updraft_pressurized"
+conduit_target_offset = Vector2(0, -180)
+linked_hazard_paths = Array[NodePath]([NodePath("../SumpUndertow")])
+pause_hazards_when_open = true
+
+[node name="SluiceVentValve" type="Area2D" parent="."]
+position = Vector2(320, 960)
+script = ExtResource("pz_pressure_valve")
+watch_flag = &"p17_sluice_open"
+conduit_target_offset = Vector2(-240, 0)
+trigger_by_attack = false
+
+[node name="BellowsMaw0" parent="." instance=ExtResource("xdim_bellows_maw")]
+position = Vector2(1896, 860)
+fire_direction = Vector2(-1, 0)

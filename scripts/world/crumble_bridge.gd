@@ -20,15 +20,23 @@ const COL_ICE: Color = Color("#617E82")
 const COL_ICE_RIM: Color = Color("#9CB8B2")
 const COL_CRACK: Color = Color("#040305")
 
+signal bridge_collapsed
+signal bridge_restored
+
 @export var bridge_width: float = 140.0
 @export var bridge_height: float = 28.0
 @export var collapse_delay: float = 0.42
 @export var respawn_delay: float = 3.2
 @export var use_ice_visual: bool = false
+@export var load_steps_to_break: int = 1
+@export var allow_mole_safe_cross: bool = false
+@export var accept_enemy_weight: bool = false
+@export var collapse_flag: StringName = &""
 
 var _state: BridgeState = BridgeState.INTACT
 var _timer: float = 0.0
 var _shake_phase: float = 0.0
+var _load_count: int = 0
 var _collider: CollisionShape2D = null
 var _trigger: Area2D = null
 var _sprite: Sprite2D = null
@@ -85,9 +93,19 @@ func get_bridge_state() -> int:
 	return int(_state)
 
 
+func get_load_count() -> int:
+	return _load_count
+
+
+func force_collapse() -> void:
+	if _state != BridgeState.COLLAPSED:
+		_enter_collapsed()
+
+
 func _enter_collapsed() -> void:
 	_state = BridgeState.COLLAPSED
 	_timer = 0.0
+	_load_count = 0
 	if _collider != null:
 		_collider.disabled = true
 	if _sprite != null:
@@ -95,6 +113,11 @@ func _enter_collapsed() -> void:
 		if _has_tex:
 			_sprite.frame = 2
 	modulate.a = 0.25
+
+	if not collapse_flag.is_empty():
+		var gs: Node = get_node_or_null("/root/GameState")
+		if gs != null and gs.has_method(&"set_flag"):
+			gs.call(&"set_flag", collapse_flag, true)
 
 	var parent_node: Node = get_parent()
 	if parent_node != null:
@@ -106,12 +129,14 @@ func _enter_collapsed() -> void:
 			ad.call(&"play_sfx_at", &"mv_bridge_crumble", global_position, -6.0, 0.06)
 		elif ad.has_method(&"play_sfx"):
 			ad.call(&"play_sfx", &"land_heavy", -10.0, 0.06)
+	bridge_collapsed.emit()
 	queue_redraw()
 
 
 func _enter_intact() -> void:
 	_state = BridgeState.INTACT
 	_timer = 0.0
+	_load_count = 0
 	if _collider != null:
 		_collider.disabled = false
 	if _sprite != null:
@@ -119,6 +144,7 @@ func _enter_intact() -> void:
 		if _has_tex:
 			_sprite.frame = 0
 	modulate.a = 1.0
+	bridge_restored.emit()
 	queue_redraw()
 
 
@@ -191,5 +217,21 @@ func _draw() -> void:
 
 
 func _on_trigger_body_entered(body: Node2D) -> void:
-	if body is PlayerFSM and _state == BridgeState.INTACT:
+	if _state != BridgeState.INTACT or body == null:
+		return
+	var valid_body: bool = body is PlayerFSM
+	if not valid_body and accept_enemy_weight and body is CharacterBody2D:
+		var scr: Script = body.get_script() as Script
+		if scr != null and scr.resource_path.begins_with("res://scripts/enemies/"):
+			valid_body = true
+	if not valid_body:
+		return
+	if allow_mole_safe_cross and body.has_method(&"get_active_form") and StringName(body.call(&"get_active_form")) == &"mole":
+		return
+	_load_count += 1
+	if _load_count >= maxi(load_steps_to_break, 1):
 		step_collapse_trigger()
+	else:
+		if _sprite != null and _has_tex:
+			_sprite.frame = 1
+		queue_redraw()

@@ -37,6 +37,8 @@
 [ext_resource type="Texture2D" path="res://assets/art/ch01/flora/spine_fern_boil.png" id="tex_spine_fern"]
 
 [ext_resource type="Texture2D" path="res://assets/art/ch01/biomes/cistern_sluice_bg.png" id="tex_oxblood_bg"]
+[ext_resource type="Script" path="res://scripts/puzzles/light_matter_block.gd" id="pz_light_matter"]
+[ext_resource type="Script" path="res://scripts/world/hidden_cache.gd" id="pz_hidden_cache"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
 size = Vector2(1440, 80)
@@ -298,3 +300,30 @@ position = Vector2(120, 719)
 position = Vector2(1260, 719)
 
 [node name="SanityOverlay" parent="." instance=ExtResource("5_overlay")]
+
+[node name="RippleStone1" type="StaticBody2D" parent="."]
+position = Vector2(520, 625)
+script = ExtResource("pz_light_matter")
+block_size = Vector2(124, 24)
+show_water_ripples = true
+
+[node name="RippleStone2" type="StaticBody2D" parent="."]
+position = Vector2(760, 595)
+script = ExtResource("pz_light_matter")
+block_size = Vector2(124, 24)
+show_water_ripples = true
+
+[node name="RippleStone3" type="StaticBody2D" parent="."]
+position = Vector2(1000, 625)
+script = ExtResource("pz_light_matter")
+block_size = Vector2(124, 24)
+show_water_ripples = true
+
+[node name="HiddenCacheR8Ripple" type="Area2D" parent="."]
+position = Vector2(760, 545)
+script = ExtResource("pz_hidden_cache")
+cache_id = "r8_ripple_cache"
+pebble_reward = 3
+sanity_reward = 30.0
+heart_reward = 0
+whisper_text = "Still water holds weight only where the lantern touches."

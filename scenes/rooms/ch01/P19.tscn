@@ -20,6 +20,9 @@
 [ext_resource type="Script" path="res://scripts/world/hidden_cache.gd" id="mv_hidden_cache"]
 [ext_resource type="Script" path="res://scripts/world/crumble_bridge.gd" id="mv_crumble_bridge"]
 [ext_resource type="TileSet" path="res://assets/tiles/bunker_mv_tileset.tres" id="mv_tileset"]
+[ext_resource type="Script" path="res://scripts/puzzles/calcified_parasite.gd" id="pz_calcified_parasite"]
+[ext_resource type="Script" path="res://scripts/puzzles/counterweight_plate.gd" id="pz_counterweight"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/ash_weaver.tscn" id="xdim_ash_weaver"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
 size = Vector2(2200, 80)
@@ -270,3 +273,28 @@ z_index = -1
 texture_filter = 1
 tile_map_data = PackedByteArray("AAAOABsAAAAEAAIAAAAPABsAAAAFAAIAAAAQABsAAAAGAAIAAAARABsAAAAHAAIAAAASABsAAAAEAAIAAAATABsAAAAFAAIAAAAeABEAAAAEAAIAAAAfABEAAAAFAAIAAAAfABsAAAAEAAIAAAAgABEAAAAGAAIAAAAgABsAAAAFAAIAAAAhABEAAAAHAAIAAAAhABsAAAAGAAIAAAAiABEAAAAEAAIAAAAiABsAAAAHAAIAAAAjABEAAAAFAAIAAAAjABsAAAAEAAIAAAAkABEAAAAGAAIAAAAkABsAAAAFAAIAAAAlABEAAAAHAAIAAAAlABsAAAAGAAIAAAAmABEAAAAEAAIAAAAyABsAAAAEAAIAAAAzABsAAAAFAAIAAAA0ABsAAAAGAAIAAAA1ABsAAAAHAAIAAAA2ABsAAAAEAAIAAAA3ABsAAAAFAAIAAAA=")
 tile_set = ExtResource("mv_tileset")
+
+[node name="ReliquaryParasite" type="CharacterBody2D" parent="."]
+position = Vector2(1760, 519)
+script = ExtResource("pz_calcified_parasite")
+track_half_span = 110.0
+
+[node name="ReliquaryPlate" type="Area2D" parent="."]
+position = Vector2(1580, 519)
+script = ExtResource("pz_counterweight")
+required_weight = 1.0
+linked_flag = &"p19_reliquary_cache_open"
+
+[node name="HiddenCacheP19Mastery" type="Area2D" parent="."]
+position = Vector2(1670, 470)
+script = ExtResource("mv_hidden_cache")
+cache_id = "p19_reliquary_mastery"
+required_flag = &"p19_reliquary_cache_open"
+pebble_reward = 4
+sanity_reward = 35.0
+heart_reward = 0
+whisper_text = "Light turns the crawler into stone enough to weigh the reliquary."
+
+[node name="AshWeaver0" parent="." instance=ExtResource("xdim_ash_weaver")]
+position = Vector2(1100, 440)
+thread_span_half_px = 145.0

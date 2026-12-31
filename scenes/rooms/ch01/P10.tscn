@@ -23,6 +23,8 @@
 [ext_resource type="Texture2D" path="res://assets/art/ch01/lab/surgical_hooks_boil.png" id="tex_hooks"]
 [ext_resource type="Texture2D" path="res://assets/art/ch01/lab/containment_plaque.png" id="tex_plaque"]
 [ext_resource type="Texture2D" path="res://assets/art/ch01/biomes/lab_tile_oxblood_bg.png" id="tex_oxblood_bg"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/seam_eater.tscn" id="xdim_seam_eater"]
+[ext_resource type="Script" path="res://scripts/puzzles/resonant_plate.gd" id="pz_resonant_plate"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
 size = Vector2(1800, 80)
@@ -294,3 +296,18 @@ position = Vector2(1620, 719)
 position = Vector2(180, 719)
 
 [node name="SanityOverlay" parent="." instance=ExtResource("5_overlay")]
+
+[node name="SeamEater0" parent="." instance=ExtResource("xdim_seam_eater")]
+position = Vector2(820, 719)
+seam_span_px = 170.0
+strike_normal = Vector2(0, -1)
+
+[node name="WardenResonantPlate" type="Area2D" parent="."]
+position = Vector2(1140, 668)
+script = ExtResource("pz_resonant_plate")
+target_warden_path = NodePath("../GuardMiniBoss")
+weak_side_duration = 3.2
+parry_trigger_radius = 240.0
+accept_sonar = true
+accept_cyan_parry = true
+reject_crimson = true

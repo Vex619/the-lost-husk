@@ -1,0 +1,165 @@
+{
+  "title": "The Lost Husk - Official 4K60 Trailer Narration",
+  "timeline_duration_s": 104.0,
+  "sample_rate": 48000,
+  "target_lufs": -18.0,
+  "max_peak_dbfs": -1.5,
+  "lines": [
+    {
+      "id": "line_01",
+      "at": 3.80,
+      "max_dur": 4.8,
+      "voice": "en-US-ChristopherNeural",
+      "rate": "-14%",
+      "pitch": "-5Hz",
+      "style": "narrator",
+      "spoken": "Subject seven-seven-seven. Keep your boots off the wet mortar.",
+      "display_phrases": [
+        "Subject 777.",
+        "Keep your boots off the wet mortar."
+      ]
+    },
+    {
+      "id": "line_02",
+      "at": 10.20,
+      "max_dur": 5.2,
+      "voice": "en-US-ChristopherNeural",
+      "rate": "-14%",
+      "pitch": "-5Hz",
+      "style": "narrator",
+      "spoken": "Twelve walked east before you. Their lamps went out before the door.",
+      "display_phrases": [
+        "Twelve walked east before you.",
+        "Their lamps went out",
+        "before the door."
+      ]
+    },
+    {
+      "id": "line_03",
+      "at": 16.50,
+      "max_dur": 5.5,
+      "voice": "en-US-ChristopherNeural",
+      "rate": "-14%",
+      "pitch": "-5Hz",
+      "style": "narrator",
+      "spoken": "Down here, light is sight. Light is sanity. And the dark is hungry.",
+      "display_phrases": [
+        "Down here, light is sight.",
+        "Light is sanity.",
+        "And the dark is hungry."
+      ]
+    },
+    {
+      "id": "line_04",
+      "at": 27.00,
+      "max_dur": 4.8,
+      "voice": "en-US-ChristopherNeural",
+      "rate": "-12%",
+      "pitch": "-5Hz",
+      "style": "narrator",
+      "spoken": "Feed on the fallen... and wear their shape.",
+      "display_phrases": [
+        "Feed on the fallen...",
+        "and wear their shape."
+      ]
+    },
+    {
+      "id": "line_05",
+      "at": 34.00,
+      "max_dur": 4.8,
+      "voice": "en-US-ChristopherNeural",
+      "rate": "-13%",
+      "pitch": "-5Hz",
+      "style": "narrator",
+      "spoken": "Though the walls keep count of every skin you steal.",
+      "display_phrases": [
+        "Though the walls keep count",
+        "of every skin you steal."
+      ]
+    },
+    {
+      "id": "line_06",
+      "at": 42.20,
+      "max_dur": 6.5,
+      "voice": "en-US-ChristopherNeural",
+      "rate": "-12%",
+      "pitch": "-5Hz",
+      "style": "narrator",
+      "spoken": "Four sunken wings. Three iron seals. A painted sky over an endless vault.",
+      "display_phrases": [
+        "Four sunken wings.",
+        "Three iron seals.",
+        "A painted sky",
+        "over an endless vault."
+      ]
+    },
+    {
+      "id": "line_07",
+      "at": 51.00,
+      "max_dur": 5.0,
+      "voice": "en-US-ChristopherNeural",
+      "rate": "-13%",
+      "pitch": "-5Hz",
+      "style": "narrator",
+      "spoken": "Nothing inside Containment was built to let you leave.",
+      "display_phrases": [
+        "Nothing inside Containment",
+        "was built to let you leave."
+      ]
+    },
+    {
+      "id": "line_08",
+      "at": 62.50,
+      "max_dur": 5.2,
+      "voice": "en-GB-OliverNeural",
+      "rate": "-8%",
+      "pitch": "-4Hz",
+      "style": "intercom_pa",
+      "spoken": "Containment order forty-four. Avian specimen... unclipped.",
+      "display_phrases": [
+        "Containment order 44.",
+        "Avian specimen... unclipped."
+      ]
+    },
+    {
+      "id": "line_09",
+      "at": 78.80,
+      "max_dur": 3.6,
+      "voice": "en-US-ChristopherNeural",
+      "rate": "-16%",
+      "pitch": "-6Hz",
+      "style": "narrator",
+      "spoken": "He thought the draft led outside.",
+      "display_phrases": [
+        "He thought the draft led outside."
+      ]
+    },
+    {
+      "id": "line_10a",
+      "at": 83.10,
+      "max_dur": 2.4,
+      "voice": "en-US-ChristopherNeural",
+      "rate": "-16%",
+      "pitch": "-6Hz",
+      "style": "narrator",
+      "spoken": "There is no surface.",
+      "display_phrases": [
+        "There is no surface."
+      ]
+    },
+    {
+      "id": "line_10b",
+      "at": 94.60,
+      "max_dur": 4.2,
+      "voice": "en-US-ChristopherNeural",
+      "rate": "-18%",
+      "pitch": "-6Hz",
+      "style": "narrator",
+      "spoken": "Only higher floors... of the same grave.",
+      "display_phrases": [
+        "Only higher floors...",
+        "of the same grave."
+      ]
+    }
+  ]
+}

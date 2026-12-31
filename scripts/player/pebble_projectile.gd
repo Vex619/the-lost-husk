@@ -27,6 +27,8 @@ var owner_boss: Node2D = null
 var _flight_timer: float = 0.0
 var _pickup_timer: float = 0.0
 var _trail_timer: float = 0.0
+var _prev_light_pos: Vector2 = Vector2.ZERO
+var _light_trail_cd: float = 0.0
 var _hit_done: bool = false
 var _glint_phase: float = 0.0
 var _sprite: Sprite2D = null
@@ -83,6 +85,7 @@ class TrailCanvas extends Node2D:
 func _ready() -> void:
 	monitoring = true
 	monitorable = true
+	collision_mask = 1 | 4
 	z_index = 4
 
 	var shape_node := CollisionShape2D.new()
@@ -125,10 +128,16 @@ func launch_outgoing(origin: Vector2, dir: Vector2, p_speed: float = -1.0, p_dam
 	_flight_timer = 0.0
 	_pickup_timer = 0.0
 	_trail_timer = 0.0
+	_prev_light_pos = origin
+	_light_trail_cd = 0.0
 	_hit_done = false
 	if _trail != null:
 		_trail.clear()
 	_update_visual_frame()
+	var ltm: LightTrailManager = LightTrailManager.get_for_node(self)
+	if ltm != null:
+		ltm.register_trail(origin, origin + n_dir * 20.0, 56.0, 0.38, 0.78, &"pebble")
+		ltm.emit_sound_event(origin, 0.45, &"pebble_throw")
 
 
 func launch_returned(origin: Vector2, dir: Vector2, p_speed: float = -1.0) -> void:
@@ -140,10 +149,16 @@ func launch_returned(origin: Vector2, dir: Vector2, p_speed: float = -1.0) -> vo
 	_flight_timer = 0.0
 	_pickup_timer = 0.0
 	_trail_timer = 0.0
+	_prev_light_pos = origin
+	_light_trail_cd = 0.0
 	_hit_done = false
 	if _trail != null:
 		_trail.clear()
 	_update_visual_frame()
+	var ltm: LightTrailManager = LightTrailManager.get_for_node(self)
+	if ltm != null:
+		ltm.register_trail(origin, origin + n_dir * 20.0, 56.0, 0.38, 0.78, &"pebble")
+		ltm.emit_sound_event(origin, 0.45, &"pebble_throw")
 
 
 func settle_as_pickup() -> void:
@@ -208,11 +223,22 @@ func _physics_process(delta: float) -> void:
 				global_position = hit_pos - move_dir * 4.0
 				if get_parent() != null:
 					COMBAT_VFX_SCRIPT.spawn_hit_sparks(get_parent(), hit_pos, &"concrete", -move_dir, 0.75)
+				var ltm_ray: LightTrailManager = LightTrailManager.get_for_node(self)
+				if ltm_ray != null:
+					ltm_ray.register_trail(_prev_light_pos, hit_pos, 72.0, 0.52, 0.88, &"pebble_impact")
+					ltm_ray.emit_sound_event(hit_pos, 1.0, &"pebble_impact")
 				_play_sfx(&"step_stone_01", -16.0, 0.08)
 				settle_as_pickup()
 				return
 
 	global_position = next_pos
+	_light_trail_cd -= delta
+	if _light_trail_cd <= 0.0:
+		_light_trail_cd = 0.045
+		var ltm_fly: LightTrailManager = LightTrailManager.get_for_node(self)
+		if ltm_fly != null:
+			ltm_fly.register_trail(_prev_light_pos, global_position, 56.0, 0.44, 0.78, &"pebble")
+		_prev_light_pos = global_position
 	_trail_timer -= delta
 	if _trail != null and _trail_timer <= 0.0:
 		_trail_timer = 0.025
@@ -261,6 +287,10 @@ func _handle_body_hit(body: Node2D) -> void:
 				queue_free()
 				return
 			body.call(&"take_damage", damage)
+			var ltm_hit: LightTrailManager = LightTrailManager.get_for_node(self)
+			if ltm_hit != null:
+				ltm_hit.register_trail(_prev_light_pos, global_position, 70.0, 0.50, 0.86, &"pebble_impact")
+				ltm_hit.emit_sound_event(global_position, 1.0, &"pebble_impact")
 			_play_sfx(&"flesh_impact", -8.0, 0.08)
 			settle_as_pickup()
 			return
@@ -268,6 +298,10 @@ func _handle_body_hit(body: Node2D) -> void:
 			if get_parent() != null:
 				var back_dir: Vector2 = -velocity.normalized() if velocity.length_squared() > 0.0001 else Vector2.UP
 				COMBAT_VFX_SCRIPT.spawn_hit_sparks(get_parent(), global_position, &"concrete", back_dir, 0.75)
+			var ltm_wall: LightTrailManager = LightTrailManager.get_for_node(self)
+			if ltm_wall != null:
+				ltm_wall.register_trail(_prev_light_pos, global_position, 70.0, 0.50, 0.86, &"pebble_impact")
+				ltm_wall.emit_sound_event(global_position, 1.0, &"pebble_impact")
 			_play_sfx(&"step_stone_01", -16.0, 0.08)
 			settle_as_pickup()
 			return
@@ -281,12 +315,20 @@ func _handle_body_hit(body: Node2D) -> void:
 				pl.on_parry_success(global_position)
 			else:
 				pl.take_heart_damage(1, global_position, 0.0, true)
+			var ltm_ret: LightTrailManager = LightTrailManager.get_for_node(self)
+			if ltm_ret != null:
+				ltm_ret.register_trail(_prev_light_pos, global_position, 70.0, 0.50, 0.86, &"pebble_impact")
+				ltm_ret.emit_sound_event(global_position, 1.0, &"pebble_impact")
 			settle_as_pickup()
 			return
 		if body is StaticBody2D or body is TileMapLayer:
 			if get_parent() != null:
 				var back_dir: Vector2 = -velocity.normalized() if velocity.length_squared() > 0.0001 else Vector2.UP
 				COMBAT_VFX_SCRIPT.spawn_hit_sparks(get_parent(), global_position, &"concrete", back_dir, 0.75)
+			var ltm_rwall: LightTrailManager = LightTrailManager.get_for_node(self)
+			if ltm_rwall != null:
+				ltm_rwall.register_trail(_prev_light_pos, global_position, 70.0, 0.50, 0.86, &"pebble_impact")
+				ltm_rwall.emit_sound_event(global_position, 1.0, &"pebble_impact")
 			_play_sfx(&"step_stone_01", -16.0, 0.08)
 			settle_as_pickup()
 			return

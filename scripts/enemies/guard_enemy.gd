@@ -17,6 +17,7 @@ enum State {
 
 signal state_changed(previous_state: State, new_state: State)
 signal defeated
+signal weak_side_exposed(duration: float)
 
 const TITLE_CARD: String = "WARDEN CARAPACE — LAB GUARD"
 const BOSS_KEY_TOAST: String = "CONTAINMENT OVERRIDE KEY ACQUIRED -- STILL WARM."
@@ -45,6 +46,7 @@ var health: float = 110.0
 var _facing: float = -1.0
 var _state_timer: float = 0.0
 var _stun_timer: float = 0.0
+var _weak_side_timer: float = 0.0
 var _strike_resolved: bool = false
 var _aggroed: bool = false
 var _dead: bool = false
@@ -94,6 +96,7 @@ func _physics_process(delta: float) -> void:
 		return
 
 	_state_timer = maxf(0.0, _state_timer - delta)
+	_weak_side_timer = maxf(0.0, _weak_side_timer - delta)
 	velocity += get_gravity() * delta
 
 	match current_state:
@@ -113,6 +116,17 @@ func _physics_process(delta: float) -> void:
 			pass
 
 	move_and_slide()
+	var parent_room: Node = get_parent()
+	if parent_room != null:
+		var rsz: Variant = parent_room.get(&"room_size")
+		if rsz is Vector2 and (rsz as Vector2).x > 160.0:
+			var max_x: float = (rsz as Vector2).x - 64.0
+			if global_position.x < 64.0:
+				global_position.x = 64.0
+				velocity.x = maxf(velocity.x, 0.0)
+			elif global_position.x > max_x:
+				global_position.x = max_x
+				velocity.x = minf(velocity.x, 0.0)
 
 
 func transition_to(next_state: State) -> void:
@@ -251,7 +265,8 @@ func take_damage(amount: float) -> void:
 		_begin_aggro()
 		if current_state == State.IDLE:
 			transition_to(State.CHASE)
-	health -= amount
+	var eff_damage: float = amount * (1.75 if _weak_side_timer > 0.0 else 1.0)
+	health -= eff_damage
 	if health <= 0.0:
 		_die()
 		return
@@ -264,6 +279,24 @@ func take_damage(amount: float) -> void:
 	var ad: Node = get_node_or_null("/root/AudioDirector")
 	if ad != null:
 		ad.call(&"play_sfx", &"flesh_impact", -5.0, 0.05)
+
+
+func expose_weak_side(duration: float = 3.2) -> void:
+	if _dead:
+		return
+	_weak_side_timer = maxf(_weak_side_timer, maxf(duration, 0.2))
+	apply_stun(minf(duration, 2.2))
+	var ad_ws: Node = get_node_or_null("/root/AudioDirector")
+	if ad_ws != null:
+		if ad_ws.has_method(&"play_parry_clang"):
+			ad_ws.call(&"play_parry_clang")
+		elif ad_ws.has_method(&"play_sfx"):
+			ad_ws.call(&"play_sfx", &"shrine_vigil_chime", -10.0, 0.04)
+	weak_side_exposed.emit(_weak_side_timer)
+
+
+func is_weak_side_exposed() -> bool:
+	return _weak_side_timer > 0.0
 
 
 func apply_knockback(impulse: Vector2) -> void:
@@ -371,9 +404,9 @@ func _has_floor_ahead() -> bool:
 	if get_world_2d() == null:
 		return true
 	var space: PhysicsDirectSpaceState2D = get_world_2d().direct_space_state
-	var origin: Vector2 = global_position + Vector2(_facing * 36.0, 4.0)
+	var origin: Vector2 = global_position + Vector2(_facing * 36.0, -12.0)
 	var excl: Array[RID] = [get_rid()]
-	var q := PhysicsRayQueryParameters2D.create(origin, origin + Vector2(0.0, 44.0), 1, excl)
+	var q := PhysicsRayQueryParameters2D.create(origin, origin + Vector2(0.0, 48.0), 1, excl)
 	return not space.intersect_ray(q).is_empty()
 
 

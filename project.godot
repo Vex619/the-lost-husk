@@ -23,6 +23,7 @@ AudioDirector="*res://scripts/autoload/audio_director.gd"
 SaveManager="*res://scripts/autoload/save_manager.gd"
 SettingsManager="*res://scripts/autoload/settings_manager.gd"
 UIManager="*res://scripts/autoload/ui_manager.gd"
+PlaytestHarness="*res://playtest/playtest_harness.gd"
 
 [display]
 
@@ -163,3 +164,30 @@ common/physics_interpolation=true
 textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
 environment/defaults/default_clear_color=Color(0.012, 0.016, 0.024, 1)
+
+[shader_globals]
+
+husk_lantern_world={
+"type": "vec4",
+"value": Vector4(0, 0, 260, 0)
+}
+husk_lantern_color={
+"type": "vec4",
+"value": Vector4(0.22, 0.96, 1, 0)
+}
+husk_player_wake={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}
+husk_flash_world={
+"type": "vec4",
+"value": Vector4(0, 0, 420, 0)
+}
+husk_flash_color={
+"type": "vec4",
+"value": Vector4(0.85, 0.94, 0.92, 0)
+}
+husk_camera_world={
+"type": "vec4",
+"value": Vector4(720, 400, 1440, 800)
+}

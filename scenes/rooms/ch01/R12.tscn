@@ -16,6 +16,7 @@
 [ext_resource type="Texture2D" path="res://assets/art/ch01/lab/surgical_hooks_boil.png" id="tex_hooks"]
 [ext_resource type="Texture2D" path="res://assets/art/ch01/lab/containment_plaque.png" id="tex_plaque"]
 [ext_resource type="Texture2D" path="res://assets/art/ch01/biomes/lab_tile_oxblood_bg.png" id="tex_bg"]
+[ext_resource type="Script" path="res://scripts/puzzles/brittle_conduit.gd" id="pz_brittle_conduit"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
 size = Vector2(2000, 80)
@@ -32,6 +33,9 @@ size = Vector2(260, 36)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_door"]
 size = Vector2(60, 160)
 
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r12_cover"]
+size = Vector2(88, 76)
 [node name="Room" type="Node2D" node_paths=PackedStringArray("player", "darkness_rect")]
 script = ExtResource("1_room")
 player = NodePath("Player")
@@ -257,3 +261,26 @@ position = Vector2(1820, 799)
 position = Vector2(180, 799)
 
 [node name="SanityOverlay" parent="." instance=ExtResource("5_overlay")]
+
+[node name="ArenaCoverSlab" type="AnimatableBody2D" parent="."]
+position = Vector2(760, 842)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ArenaCoverSlab"]
+shape = SubResource("RectangleShape2D_r12_cover")
+
+[node name="Visual" type="ColorRect" parent="ArenaCoverSlab"]
+offset_left = -44.0
+offset_top = -38.0
+offset_right = 44.0
+offset_bottom = 38.0
+color = Color(0.24, 0.25, 0.28, 1)
+
+[node name="ArenaFloorPlate" type="StaticBody2D" parent="."]
+position = Vector2(1020, 812)
+script = ExtResource("pz_brittle_conduit")
+conduit_size = Vector2(124, 24)
+broken_flag = &"r12_arena_plate_fractured"
+accept_enemy_charge = true
+accept_mole_tremor = true
+linked_cover_path = NodePath("../ArenaCoverSlab")
+cover_shift_offset = Vector2(0, -76)

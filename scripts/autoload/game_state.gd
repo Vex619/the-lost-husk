@@ -20,9 +20,11 @@ signal ability_unlocked(ability_id: StringName)
 signal ability_selection_changed(ability_id: StringName)
 signal corpse_progress_changed(corpse_type: StringName, count: int)
 signal dialogue_state_changed(active: bool)
+signal cinematic_state_changed(active: bool, moment_id: StringName)
 signal reckoning_changed(assimilation_ratio: float, tier: int)
 signal room_visited(room_id: StringName)
 signal bestiary_updated(enemy_id: StringName)
+signal x_dim_state_changed(active: bool)
 
 const FADE_OUT_DURATION: float = 0.12
 const FADE_IN_DURATION: float = 0.15
@@ -59,6 +61,11 @@ var consumed_creature_count: int = 0
 var shapeshift_count: int = 0
 var dialogue_choices: Dictionary[StringName, StringName] = {}
 var dialogue_active: bool = false
+var cinematic_active: bool = false
+var death_overlay_active: bool = false
+var active_cinematic_id: StringName = &""
+var force_replay_cinematics: bool = false
+var cinematics_suppressed: bool = false
 var ending_reached: StringName = &"":
 	set(value):
 		ending_reached = value
@@ -78,6 +85,11 @@ var phantom_cooldown_remaining: float = 0.0
 var active_shapeshift_phantom: bool = false
 var shake_strength: float = 1.0
 var reduce_flashing: bool = false
+var x_dim_active: bool = false
+var x_dim_transition_count: int = 0
+var x_dim_boss_dead: bool = false
+var x_dim_portal_open: bool = false
+var light_radius_px: float = 0.0
 
 var p4_shortcut_open: bool = false:
 	set(value):
@@ -193,6 +205,16 @@ var _suppress_milestone_autosave: bool = false
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	var all_args: PackedStringArray = OS.get_cmdline_args()
+	all_args.append_array(OS.get_cmdline_user_args())
+	for arg: String in all_args:
+		if arg == "--trailer-moments" or arg == "--force-cinematics":
+			force_replay_cinematics = true
+	if not force_replay_cinematics:
+		for arg: String in all_args:
+			if arg.begins_with("--playtest="):
+				cinematics_suppressed = true
+				break
 	_fade_layer = CanvasLayer.new()
 	_fade_layer.name = &"FadeLayer"
 	_fade_layer.layer = 100
@@ -207,7 +229,7 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	if not current_room_id.is_empty() and not get_tree().paused and not chapter01_complete and not dialogue_active:
+	if not current_room_id.is_empty() and not get_tree().paused and not chapter01_complete and not dialogue_active and not cinematic_active:
 		playtime_sec += delta
 	if _fade_phase == FadePhase.IDLE:
 		return
@@ -235,6 +257,7 @@ func _process(delta: float) -> void:
 func request_room_transition(scene_path: String, spawn_id: StringName, force: bool = false) -> void:
 	if (not force and _fade_phase == FadePhase.FADE_OUT) or scene_path.is_empty():
 		return
+	set_cinematic_active(false)
 	next_spawn = spawn_id
 	_pending_scene = scene_path
 	_fade_timer = 0.0
@@ -331,6 +354,9 @@ func set_hearts(value: int) -> void:
 
 func restore_full_vitals() -> void:
 	hearts = max_hearts
+	x_dim_portal_open = false
+	if x_dim_active:
+		set_x_dim_active(false)
 	sanity = max_sanity
 	hearts_changed.emit(hearts, max_hearts)
 	sanity_rewarded.emit(max_sanity)
@@ -376,7 +402,27 @@ func rest_at_checkpoint(room_path: String, spawn_id: String) -> void:
 	_request_safe_autosave(&"checkpoint")
 
 
+func set_x_dim_active(active: bool) -> void:
+	if x_dim_active == active:
+		return
+	x_dim_active = active
+	if x_dim_active:
+		x_dim_transition_count += 1
+		light_radius_px = 0.0
+	x_dim_state_changed.emit(x_dim_active)
+
+
+func exit_x_dim_to_normal() -> void:
+	x_dim_portal_open = false
+	if x_dim_active:
+		set_x_dim_active(false)
+	sanity = max_sanity
+	sanity_rewarded.emit(max_sanity)
+
+
 func refill_sanity() -> void:
+	if x_dim_active:
+		return
 	sanity = max_sanity
 	sanity_rewarded.emit(max_sanity)
 
@@ -392,6 +438,8 @@ func get_kill_sanity_reward(base_reward: float = 20.0) -> float:
 func notify_enemy_killed(sanity_reward: float = 20.0, enemy_id: StringName = &"") -> void:
 	if not enemy_id.is_empty():
 		record_bestiary_kill(enemy_id)
+	if x_dim_active:
+		return
 	var effective: float = get_kill_sanity_reward(sanity_reward)
 	sanity = clampf(sanity + effective, 0.0, max_sanity)
 	sanity_rewarded.emit(effective)
@@ -473,6 +521,10 @@ func capture_state() -> Dictionary:
 		"bestiary_seen": plain_seen,
 		"bestiary_kills": plain_kills,
 		"playtime_sec": playtime_sec,
+		"x_dim_active": x_dim_active,
+		"x_dim_transition_count": x_dim_transition_count,
+		"x_dim_boss_dead": x_dim_boss_dead,
+		"x_dim_portal_open": x_dim_portal_open,
 		"flags": plain_flags,
 	}
 
@@ -490,6 +542,7 @@ func apply_state(data: Dictionary) -> void:
 	last_safe_position = Vector2.INF
 	is_resting = false
 	dialogue_active = false
+	set_cinematic_active(false)
 	active_shapeshift_phantom = false
 	death_count = maxi(0, int(data.get("death_count", 0)))
 	last_consumed_form = StringName(String(data.get("last_consumed_form", "")))
@@ -501,6 +554,13 @@ func apply_state(data: Dictionary) -> void:
 	phantom_stage = clampi(int(data.get("phantom_stage", 0)), 0, PHANTOM_PROB_CURVE.size() - 1)
 	phantom_cooldown_remaining = maxf(0.0, float(data.get("phantom_cooldown_remaining", 0.0)))
 	playtime_sec = maxf(0.0, float(data.get("playtime_sec", 0.0)))
+	x_dim_transition_count = maxi(0, int(data.get("x_dim_transition_count", 0)))
+	x_dim_boss_dead = bool(data.get("x_dim_boss_dead", false))
+	x_dim_portal_open = bool(data.get("x_dim_portal_open", false))
+	x_dim_active = bool(data.get("x_dim_active", false))
+	if x_dim_active:
+		sanity = 0.0
+		light_radius_px = 0.0
 
 	unlocked_abilities.clear()
 	var raw_ab: Variant = data.get("unlocked_abilities", [])
@@ -585,11 +645,14 @@ func apply_state(data: Dictionary) -> void:
 	hearts_changed.emit(hearts, max_hearts)
 	pebbles_changed.emit(pebbles)
 	reckoning_changed.emit(get_assimilation_ratio(), get_reckoning_tier())
+	x_dim_state_changed.emit(x_dim_active)
 
 
 func return_to_title() -> void:
 	get_tree().paused = false
 	set_dialogue_active(false)
+	set_cinematic_active(false)
+	death_overlay_active = false
 	var ui: Node = get_node_or_null("/root/UIManager")
 	if ui != null and ui.has_method(&"clear_stack"):
 		ui.call(&"clear_stack", false)
@@ -666,6 +729,27 @@ func set_dialogue_active(active: bool) -> void:
 		return
 	dialogue_active = active
 	dialogue_state_changed.emit(dialogue_active)
+
+
+func set_cinematic_active(active: bool, moment_id: StringName = &"") -> void:
+	var next_id: StringName = moment_id if active else &""
+	if cinematic_active == active and active_cinematic_id == next_id:
+		return
+	cinematic_active = active
+	active_cinematic_id = next_id
+	cinematic_state_changed.emit(cinematic_active, active_cinematic_id)
+
+
+func is_cinematic_seen(moment_id: StringName) -> bool:
+	if moment_id.is_empty() or force_replay_cinematics:
+		return false
+	return has_flag(StringName("cine_seen_" + String(moment_id)))
+
+
+func mark_cinematic_seen(moment_id: StringName) -> void:
+	if moment_id.is_empty():
+		return
+	set_flag(StringName("cine_seen_" + String(moment_id)), true)
 
 
 func record_dialogue_choice(choice_key: StringName, choice_val: StringName) -> void:
@@ -763,17 +847,26 @@ func notify_phantom_killed(was_shapeshift_spawned: bool) -> void:
 
 func reset_for_respawn() -> void:
 	hearts = max_hearts
+	x_dim_portal_open = false
+	set_x_dim_active(false)
 	sanity = max_sanity
 	if pebble_box_collected and pebbles < PEBBLE_BOX_DEFAULT:
 		set_pebbles(PEBBLE_BOX_DEFAULT)
 	is_resting = false
 	active_shapeshift_phantom = false
+	set_cinematic_active(false)
+	death_overlay_active = false
 	hearts_changed.emit(hearts, max_hearts)
 	request_room_transition(checkpoint_room, StringName(checkpoint_spawn))
 
 
 func reset_run() -> void:
 	hearts = MAX_HEARTS
+	x_dim_portal_open = false
+	x_dim_boss_dead = false
+	light_radius_px = 0.0
+	set_x_dim_active(false)
+	x_dim_transition_count = 0
 	sanity = STARTING_LIGHT
 	pebbles = 0
 	pebble_box_collected = false
@@ -787,6 +880,8 @@ func reset_run() -> void:
 	shapeshift_count = 0
 	dialogue_choices.clear()
 	dialogue_active = false
+	set_cinematic_active(false)
+	death_overlay_active = false
 	ending_reached = &""
 	unlocked_abilities.clear()
 	selected_ability = &""

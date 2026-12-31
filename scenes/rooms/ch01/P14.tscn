@@ -22,6 +22,9 @@
 [ext_resource type="Script" path="res://scripts/world/hidden_cache.gd" id="mv_hidden_cache"]
 [ext_resource type="Script" path="res://scripts/world/crumble_bridge.gd" id="mv_crumble_bridge"]
 [ext_resource type="TileSet" path="res://assets/tiles/bunker_mv_tileset.tres" id="mv_tileset"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/spike_buster.tscn" id="xdim_spike_buster"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/wick_leech.tscn" id="xdim_wick_leech"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/grave_tender.tscn" id="xdim_grave_tender"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
 size = Vector2(2000, 80)
@@ -272,10 +275,31 @@ required_flag = &"p14_rat_cache_found"
 script = ExtResource("mv_crumble_bridge")
 position = Vector2(1000, 438)
 bridge_width = 160.0
-collapse_delay = 0.45
-
+collapse_delay = 0.35
+accept_enemy_weight = true
+collapse_flag = &"p14_apex_separated"
 [node name="MVTrimLayer" type="TileMapLayer" parent="."]
 z_index = -1
 texture_filter = 1
 tile_map_data = PackedByteArray("AAASAA4AAAAAAAEAAAATAA4AAAABAAEAAAAUAA4AAAACAAEAAAAVAA4AAAADAAEAAAAWAA4AAAAAAAEAAAAXAA4AAAABAAEAAAAYAA4AAAACAAEAAAAcAA4AAAAAAAEAAAAdAA4AAAABAAEAAAAeAA4AAAACAAEAAAAfAA4AAAADAAEAAAAgAA4AAAAAAAEAAAAhAA4AAAABAAEAAAAhABEAAAAAAAEAAAAiAA4AAAACAAEAAAAiABEAAAABAAEAAAAjABEAAAACAAEAAAAkABEAAAADAAEAAAAlABEAAAAAAAEAAAAmAA4AAAAAAAEAAAAmABEAAAABAAEAAAAnAA4AAAABAAEAAAAoAA4AAAACAAEAAAApAA4AAAADAAEAAAAqAA4AAAAAAAEAAAArAA4AAAABAAEAAAAsAA4AAAACAAEAAAA=")
 tile_set = ExtResource("mv_tileset")
+
+[node name="SpikeBuster0" parent="." instance=ExtResource("xdim_spike_buster")]
+position = Vector2(760, 559)
+
+[node name="WickLeech0" parent="." instance=ExtResource("xdim_wick_leech")]
+position = Vector2(1320, 310)
+
+[node name="HiddenCacheP14Chain" type="Area2D" parent="."]
+position = Vector2(1320, 396)
+script = ExtResource("mv_hidden_cache")
+cache_id = "p14_feeding_chain_cache"
+required_flag = &"p14_apex_separated"
+pebble_reward = 3
+sanity_reward = 25.0
+heart_reward = 0
+whisper_text = "The span drops cleanly between predator and prey."
+
+[node name="GraveTender0" parent="." instance=ExtResource("xdim_grave_tender")]
+position = Vector2(1660, 559)
+nest_offset = Vector2(100, 0)

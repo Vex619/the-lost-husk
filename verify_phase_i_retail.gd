@@ -303,7 +303,7 @@ func _test_field_journal_codex(gs: Node, ui: Node) -> void:
 	gs.call(&"record_bestiary_kill", &"roach")
 	var fj: Control = ui.call(&"open_field_journal", 0) as Control
 	_check(int(fj.call(&"get_map_room_count")) == 30, "WorldMapCanvas expected 30 rooms, got %d" % int(fj.call(&"get_map_room_count")))
-	_check(int(fj.call(&"get_bestiary_count")) == 18, "FieldJournal bestiary expected 18 entries, got %d" % int(fj.call(&"get_bestiary_count")))
+	_check(int(fj.call(&"get_bestiary_count")) == 30, "FieldJournal bestiary expected 30 entries, got %d" % int(fj.call(&"get_bestiary_count")))
 	fj.call(&"set_reveal_all", true)
 	fj.call(&"switch_tab", 1)
 	fj.call(&"select_bestiary_index", 17)

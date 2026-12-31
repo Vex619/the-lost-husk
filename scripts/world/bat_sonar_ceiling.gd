@@ -12,12 +12,15 @@ const COL_DARK: Color = Color("#121316")
 const COL_LIGHT: Color = Color("#38F5FF")
 
 signal sonar_revealed
+signal echo_pinged(echo_length: float, is_hollow: bool)
 
 @export var slab_width: float = 160.0
 @export var slab_height: float = 44.0
 @export var reveal_radius: float = 340.0
 @export var persistent_flag: StringName = &""
 @export var stay_open_permanently: bool = true
+@export var echo_length_sec: float = 0.45
+@export var is_hollow_pocket: bool = true
 
 var _collider: CollisionShape2D = null
 var _sprite: Sprite2D = null
@@ -26,6 +29,8 @@ var _phased_open: bool = false
 var _ringing: bool = false
 var _ring_timer: float = 0.0
 var _wave_phase: float = 0.0
+var _echo_display_timer: float = 0.0
+var _been_pinged: bool = false
 
 
 func _ready() -> void:
@@ -45,6 +50,9 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if _echo_display_timer > 0.0:
+		_echo_display_timer = maxf(0.0, _echo_display_timer - delta)
+		queue_redraw()
 	if _phased_open:
 		return
 
@@ -77,10 +85,32 @@ func _physics_process(delta: float) -> void:
 
 
 func ping_sonar() -> bool:
-	if _phased_open:
-		return false
-	_apply_open(true)
+	_been_pinged = true
+	_echo_display_timer = maxf(echo_length_sec, 0.25)
+	if is_hollow_pocket:
+		if _phased_open:
+			return false
+		_apply_open(true)
+		echo_pinged.emit(echo_length_sec, true)
+		return true
+	var ad: Node = get_node_or_null("/root/AudioDirector")
+	if ad != null and ad.has_method(&"play_sfx_at"):
+		ad.call(&"play_sfx_at", &"mv_sonar_echo", global_position, -9.0, 0.03, &"SFX", 1.38)
+	echo_pinged.emit(echo_length_sec, false)
+	queue_redraw()
 	return true
+
+
+func get_echo_length_sec() -> float:
+	return echo_length_sec
+
+
+func is_hollow_acoustic_pocket() -> bool:
+	return is_hollow_pocket
+
+
+func has_been_pinged() -> bool:
+	return _been_pinged
 
 
 func is_phased_open() -> bool:
@@ -106,7 +136,8 @@ func _apply_open(with_fx: bool) -> void:
 		var ad: Node = get_node_or_null("/root/AudioDirector")
 		if ad != null:
 			if ad.has_method(&"play_sfx_at"):
-				ad.call(&"play_sfx_at", &"mv_sonar_echo", global_position, -8.0, 0.04, &"SFX", 1.05)
+				var pitch: float = 0.78 if echo_length_sec >= 1.0 else 1.05
+				ad.call(&"play_sfx_at", &"mv_sonar_echo", global_position, -8.0, 0.04, &"SFX", pitch)
 			elif ad.has_method(&"play_sfx"):
 				ad.call(&"play_sfx", &"shrine_vigil_chime", -16.0, 0.04, &"SFX", 1.45)
 		sonar_revealed.emit()
@@ -168,6 +199,11 @@ func _draw() -> void:
 		var ghost: Color = Color(COL_LIGHT.r, COL_LIGHT.g, COL_LIGHT.b, 0.35)
 		draw_rect(Rect2(Vector2(-half_w, -half_h), Vector2(slab_width, 2.0)), ghost)
 		draw_rect(Rect2(Vector2(-half_w, half_h - 2.0), Vector2(slab_width, 2.0)), ghost)
+	if _echo_display_timer > 0.0:
+		var frac: float = clampf(_echo_display_timer / maxf(echo_length_sec, 0.25), 0.0, 1.0)
+		var ec := Color(COL_LIGHT.r, COL_LIGHT.g, COL_LIGHT.b, 0.75 * frac)
+		var rad_scale: float = 1.65 if is_hollow_pocket else 0.75
+		draw_arc(Vector2.ZERO, (20.0 + (1.0 - frac) * 64.0) * rad_scale, 0.0, TAU, 20, ec, 2.0)
 
 
 func _find_room_player() -> Node2D:

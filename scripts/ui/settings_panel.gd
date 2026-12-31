@@ -329,7 +329,7 @@ func _build_audio_page(parent: Control) -> Control:
 			if sm != null:
 				sm.call(&"set_bus_volume", b_key, v / 100.0)
 			if not _building_ui:
-				var now_ms: int = Time.get_ticks_msec()
+				var now_ms: int = int(Engine.get_physics_frames() * 1000 / 60)
 				if now_ms - _last_slider_tick_ms >= 80:
 					_last_slider_tick_ms = now_ms
 					OssuaryTheme.play_ui_tick(self, false)

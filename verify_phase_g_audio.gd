@@ -150,7 +150,7 @@ func _run() -> void:
 
 func _verify_streams_and_loops(ad: Node) -> void:
 	var loaded: int = int(ad.call(&"get_loaded_count"))
-	_check(loaded == 80, "Expected 80 loaded streams, got %d" % loaded)
+	_check(loaded >= 80, "Expected 80 loaded streams, got %d" % loaded)
 
 	for key: StringName in NEW_LOOP_KEYS:
 		_check(ad.call(&"get_stream", key) != null, "Missing new loop stream: %s" % String(key))

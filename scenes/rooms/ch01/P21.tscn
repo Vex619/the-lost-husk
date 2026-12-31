@@ -21,6 +21,8 @@
 [ext_resource type="Texture2D" path="res://assets/art/ch01/lab/specimen_jar_boil.png" id="tex_jar"]
 [ext_resource type="Script" path="res://scripts/world/rat_scent_nest.gd" id="mv_rat_nest"]
 [ext_resource type="Script" path="res://scripts/world/hidden_cache.gd" id="mv_hidden_cache"]
+[ext_resource type="Script" path="res://scripts/puzzles/light_matter_block.gd" id="pz_light_matter"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/borrowed_face.tscn" id="xdim_borrowed_face"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
 size = Vector2(1600, 80)
@@ -218,3 +220,22 @@ script = ExtResource("mv_hidden_cache")
 position = Vector2(1380, 500)
 cache_id = "cache_p21_relic_stash"
 required_flag = &"p21_spoor_revealed"
+
+[node name="ArchiveWallBlock" type="StaticBody2D" parent="."]
+position = Vector2(720, 610)
+script = ExtResource("pz_light_matter")
+block_size = Vector2(72, 84)
+
+[node name="HiddenCacheP21Line" type="Area2D" parent="."]
+position = Vector2(720, 672)
+script = ExtResource("mv_hidden_cache")
+cache_id = "p21_missing_line"
+cache_flag = &"p21_missing_line_found"
+required_flag = &"p21_spoor_revealed"
+pebble_reward = 3
+sanity_reward = 25.0
+heart_reward = 0
+whisper_text = "Missing line recovered from spoor wall plate: CISTERN -> PRISON -> BURROW."
+
+[node name="BorrowedFace0" parent="." instance=ExtResource("xdim_borrowed_face")]
+position = Vector2(920, 719)

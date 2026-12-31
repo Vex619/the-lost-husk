@@ -40,6 +40,8 @@
 [ext_resource type="Script" path="res://scripts/world/roach_crawl_vent.gd" id="mv_roach_vent"]
 [ext_resource type="Script" path="res://scripts/world/hidden_cache.gd" id="mv_hidden_cache"]
 [ext_resource type="TileSet" path="res://assets/tiles/bunker_mv_tileset.tres" id="mv_tileset"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/seam_eater.tscn" id="xdim_seam_eater"]
+[ext_resource type="Script" path="res://scripts/puzzles/counterweight_plate.gd" id="pz_counterweight"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_s0"]
 size = Vector2(80, 800)
@@ -408,3 +410,25 @@ z_index = -1
 texture_filter = 1
 tile_map_data = PackedByteArray("AAAfABIAAAAAAAAAAAAfABMAAAAAAAAAAAAfABQAAAABAAAAAAAfABUAAAACAAAAAAAfABYAAAADAAAAAAAgABIAAAABAAAAAAAgABYAAAAEAAAAAAAhABIAAAACAAAAAAAhABYAAAAFAAAAAAAiABIAAAADAAAAAAAiABYAAAAGAAAAAAAjABIAAAAAAAAAAAAjABYAAAAHAAAAAAAkABIAAAABAAAAAAAkABYAAAAEAAAAAAAlABIAAAACAAAAAAAlABYAAAAFAAAAAAAmABIAAAADAAAAAAAmABMAAAAAAAAAAAAmABQAAAABAAAAAAAmABUAAAACAAAAAAAmABYAAAADAAAAAAAoABMAAAABAAAAAAAoABQAAAAEAAAAAAAoABUAAAAFAAAAAAApABMAAAACAAAAAAAqABMAAAADAAAAAAArABMAAAAAAAAAAAAsABMAAAABAAAAAAAsABQAAAAGAAAAAAAsABUAAAAHAAAAAAA=")
 tile_set = ExtResource("mv_tileset")
+
+[node name="SeamEater0" parent="." instance=ExtResource("xdim_seam_eater")]
+position = Vector2(2320, 719)
+seam_span_px = 180.0
+strike_normal = Vector2(0, -1)
+
+[node name="BurrowRelayPlate" type="Area2D" parent="."]
+position = Vector2(1620, 719)
+script = ExtResource("pz_counterweight")
+accept_mole_tremor = true
+latch_on_activate = true
+linked_flag = &"p2_burrow_relay_open"
+
+[node name="HiddenCacheP2Relay" type="Area2D" parent="."]
+position = Vector2(1760, 690)
+script = ExtResource("mv_hidden_cache")
+cache_id = "p2_relay_cache"
+required_flag = &"p2_burrow_relay_open"
+pebble_reward = 3
+sanity_reward = 25.0
+heart_reward = 0
+whisper_text = "A burrow vibration unlatched the side ration."

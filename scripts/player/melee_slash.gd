@@ -30,6 +30,7 @@ var _sprite: Sprite2D = null
 func _ready() -> void:
 	monitoring = true
 	monitorable = true
+	collision_mask = 1 | 4
 
 	var tex: Texture2D = null
 	if ResourceLoader.exists(SLASH_VFX_PATH):
@@ -60,6 +61,14 @@ func _ready() -> void:
 	rotation = slash_dir.angle()
 	body_entered.connect(_on_body_entered)
 	area_entered.connect(_on_area_entered)
+	var ltm: LightTrailManager = LightTrailManager.get_for_node(self)
+	if ltm != null:
+		var dir: Vector2 = slash_dir.normalized() if slash_dir.length_squared() > 0.0001 else Vector2.RIGHT
+		var perp := Vector2(-dir.y, dir.x)
+		var seg_a: Vector2 = global_position - perp * 42.0 - dir * 18.0
+		var seg_b: Vector2 = global_position + perp * 42.0 + dir * 28.0
+		ltm.register_trail(seg_a, seg_b, 92.0, 0.42, 0.95, &"melee")
+		ltm.emit_sound_event(global_position, 0.72, &"melee_swing")
 
 
 func _physics_process(delta: float) -> void:
@@ -122,6 +131,10 @@ func _handle_body_hit(body: Node2D) -> void:
 	var ad: Node = get_node_or_null("/root/AudioDirector")
 	if ad != null and ad.has_method(&"play_sfx"):
 		ad.call(&"play_sfx", &"flesh_impact", -8.0, 0.06)
+	var ltm: LightTrailManager = LightTrailManager.get_for_node(self)
+	if ltm != null:
+		ltm.register_point_trail(body.global_position + Vector2(0.0, -24.0), 74.0, 0.30, 0.88, &"melee_hit")
+		ltm.emit_sound_event(body.global_position, 0.95, &"melee_impact")
 
 	_try_pogo()
 

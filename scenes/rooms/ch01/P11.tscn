@@ -45,6 +45,8 @@
 [ext_resource type="Script" path="res://scripts/world/mole_burrow_seam.gd" id="mv_mole_seam"]
 [ext_resource type="Script" path="res://scripts/world/hidden_cache.gd" id="mv_hidden_cache"]
 [ext_resource type="TileSet" path="res://assets/tiles/bunker_mv_tileset.tres" id="mv_tileset"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/null_hound.tscn" id="xdim_null_hound"]
+[ext_resource type="Script" path="res://scripts/puzzles/light_matter_block.gd" id="pz_light_matter"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
 size = Vector2(2400, 80)
@@ -399,3 +401,45 @@ z_index = -1
 texture_filter = 1
 tile_map_data = PackedByteArray("AAAIABUAAAAEAAEAAAAJABUAAAAFAAEAAAAKABUAAAAGAAEAAAALABUAAAAHAAEAAAAMABUAAAAEAAEAAAANABUAAAAFAAEAAAAOABUAAAAGAAEAAAAPABUAAAAHAAEAAAAQABUAAAAEAAEAAAARABUAAAAFAAEAAAASABUAAAAGAAEAAAATABUAAAAHAAEAAAAUABUAAAAEAAEAAAAqABUAAAAEAAEAAAArABUAAAAFAAEAAAArABYAAAAEAAEAAAAsABUAAAAGAAEAAAAsABYAAAAFAAEAAAAtABUAAAAHAAEAAAAtABYAAAAGAAEAAAAuABUAAAAEAAEAAAAuABYAAAAHAAEAAAAvABUAAAAFAAEAAAAvABYAAAAEAAEAAAAwABUAAAAGAAEAAAAwABYAAAAFAAEAAAAxABUAAAAHAAEAAAA2ABUAAAAEAAEAAAA3ABUAAAAFAAEAAAA4ABUAAAAGAAEAAAA5ABUAAAAHAAEAAAA6ABUAAAAEAAEAAAA7ABUAAAAFAAEAAAA8ABUAAAAGAAEAAAA9ABUAAAAHAAEAAAA+ABUAAAAEAAEAAAA/ABUAAAAFAAEAAABAABUAAAAGAAEAAABBABUAAAAHAAEAAABCABUAAAAEAAEAAAA=")
 tile_set = ExtResource("mv_tileset")
+
+[node name="NullHound0" parent="." instance=ExtResource("xdim_null_hound")]
+position = Vector2(1540, 719)
+
+[node name="MoleLoopSeamW" type="StaticBody2D" parent="."]
+position = Vector2(860, 720)
+script = ExtResource("mv_mole_seam")
+seam_id = &"p11_loop_west"
+persistent_flag = &"p11_loop_seam_open"
+
+[node name="MoleVaultSeamE" type="StaticBody2D" parent="."]
+position = Vector2(1980, 720)
+script = ExtResource("mv_mole_seam")
+seam_id = &"p11_subfloor_east"
+persistent_flag = &"p11_east_vault_open"
+
+[node name="HiddenCacheP11Subfloor" type="Area2D" parent="."]
+position = Vector2(1980, 764)
+script = ExtResource("mv_hidden_cache")
+cache_id = "p11_subfloor_branch_cache"
+required_flag = &"p11_east_vault_open"
+pebble_reward = 4
+sanity_reward = 25.0
+heart_reward = 0
+whisper_text = "The eastern seam drops beneath the soil map."
+
+[node name="XDimWallP11" type="StaticBody2D" parent="."]
+position = Vector2(410, 664)
+script = ExtResource("pz_light_matter")
+block_size = Vector2(36, 112)
+require_dark_to_pass = true
+
+[node name="XDimCacheP11" type="Area2D" parent="."]
+position = Vector2(340, 690)
+script = ExtResource("mv_hidden_cache")
+cache_id = "xdim_cache_p11"
+cache_flag = &"xdim_secret_p11_found"
+require_x_dim_active = true
+sanity_reward = 0.0
+pebble_reward = 5
+heart_reward = 1
+whisper_text = "A dark-only cache buried alongside the burrows."

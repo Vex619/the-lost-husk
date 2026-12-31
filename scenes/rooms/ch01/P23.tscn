@@ -20,6 +20,7 @@
 [ext_resource type="Script" path="res://scripts/world/hidden_cache.gd" id="mv_hidden_cache"]
 [ext_resource type="Script" path="res://scripts/world/biome_hazard.gd" id="mv_biome_hazard"]
 [ext_resource type="TileSet" path="res://assets/tiles/bunker_mv_tileset.tres" id="mv_tileset"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/hollow_diver.tscn" id="xdim_hollow_diver"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
 size = Vector2(1440, 80)
@@ -223,7 +224,8 @@ position = Vector2(960, 310)
 slab_width = 160.0
 slab_height = 44.0
 persistent_flag = &"p23_ice_belfry_open"
-
+is_hollow_pocket = true
+echo_length_sec = 1.35
 [node name="HiddenCacheP23" type="Area2D" parent="."]
 script = ExtResource("mv_hidden_cache")
 position = Vector2(960, 236)
@@ -239,3 +241,22 @@ z_index = -1
 texture_filter = 1
 tile_map_data = PackedByteArray("AAAMACIAAAAAAAMAAAANACIAAAABAAMAAAAOACIAAAACAAMAAAAPACIAAAADAAMAAAAQACIAAAAAAAMAAAARACIAAAABAAMAAAASACIAAAACAAMAAAAbAAgAAAAAAAMAAAAcAAgAAAABAAMAAAAdAAgAAAACAAMAAAAeAAgAAAADAAMAAAAfAAgAAAAAAAMAAAAgAAgAAAABAAMAAAAhAAgAAAACAAMAAAAlACwAAAAAAAMAAAAmACwAAAABAAMAAAAnACwAAAACAAMAAAAoACwAAAADAAMAAAApACwAAAAAAAMAAAAqACwAAAABAAMAAAA=")
 tile_set = ExtResource("mv_tileset")
+
+[node name="SonarAnchorSafeW" type="StaticBody2D" parent="."]
+position = Vector2(480, 310)
+script = ExtResource("mv_bat_ceiling")
+slab_width = 128.0
+is_hollow_pocket = false
+echo_length_sec = 0.34
+
+[node name="SonarAnchorSafeMid" type="StaticBody2D" parent="."]
+position = Vector2(720, 310)
+script = ExtResource("mv_bat_ceiling")
+slab_width = 128.0
+is_hollow_pocket = false
+echo_length_sec = 0.38
+
+[node name="HollowDiver0" parent="." instance=ExtResource("xdim_hollow_diver")]
+position = Vector2(720, 640)
+shaft_top_y = 420.0
+shaft_bottom_y = 1220.0

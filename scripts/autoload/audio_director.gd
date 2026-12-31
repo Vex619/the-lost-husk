@@ -8,10 +8,13 @@ const BUS_VOICES: StringName = &"Voices"
 const BUS_HEARTSUB: StringName = &"HeartSub"
 const BUS_PSYCHO: StringName = &"Psycho"
 const BUS_UI: StringName = &"UI"
+const BUS_MOMENTS: StringName = &"Moments"
 const SFX_POOL_SIZE: int = 10
 const SPATIAL_SFX_POOL_SIZE: int = 8
 const SILENCE_DB: float = -80.0
 const DUCK_DB: float = -6.0
+const MOMENT_DUCK_DB: float = -10.0
+const MOMENT_FADE_OUT_SEC: float = 0.65
 const DUCK_DURATION: float = 1.8
 const FOOTSTEP_BASE_DB: float = -22.0
 const FOOTSTEP_SCALE: float = 1.0
@@ -75,6 +78,12 @@ const MANIFEST_BY_DIR: Dictionary = {
 		"mv_cache_unlock", "mv_hazard_undertow", "mv_hazard_spore", "mv_hazard_frost", "mv_hazard_eclipse",
 	],
 	"voices": ["evp_human_01", "evp_human_02", "evp_choir_weep_01", "evp_choir_weep_02", "evp_rat_chitter", "evp_whisper_breath"],
+	"moments": [
+		"moment_awakening", "moment_vista_hollow", "moment_boss_matriarch",
+		"moment_boss_ratking", "moment_boss_shoebill", "moment_wing_sever", "moment_funeral_requiem",
+		"death_toll",
+	],
+	"xdim": ["dry_click", "low_inhale", "stone_scrape", "segment_rattle", "short_silence", "death_rattle"],
 }
 
 var _streams: Dictionary = {}
@@ -94,6 +103,17 @@ var _voice_player: AudioStreamPlayer = null
 var _heart_player: AudioStreamPlayer = null
 var _beep_player: AudioStreamPlayer = null
 var _psycho_player: AudioStreamPlayer = null
+var _moment_player: AudioStreamPlayer = null
+var _moment_active: bool = false
+var _moment_fade_out: bool = false
+var _moment_cur_db: float = -2.0
+var _moment_fade_rate: float = 120.0
+var _active_moment_key: StringName = &""
+var _death_player: AudioStreamPlayer = null
+var _death_fade_out: bool = false
+var _death_cur_db: float = -1.0
+var _death_fade_rate: float = 120.0
+var _death_toll_count: int = 0
 var _sfx_pool: Array[AudioStreamPlayer] = []
 var _sfx_cursor: int = 0
 var _spatial_sfx_pool: Array[AudioStreamPlayer2D] = []
@@ -146,6 +166,8 @@ var _jump_count: int = 0
 var _wall_kick_count: int = 0
 var _footstep_count: int = 0
 var _last_footstep_surface: StringName = SURFACE_STONE
+var _xdim_cue_counts: Dictionary = {}
+var _last_xdim_cue: StringName = &""
 var _has_played_any: bool = false
 
 func _ready() -> void:
@@ -168,7 +190,7 @@ func _exit_tree() -> void:
 		var cb := Callable(self, &"_on_hyperglitch_triggered")
 		if gs.is_connected(&"hyperglitch_triggered", cb):
 			gs.disconnect(&"hyperglitch_triggered", cb)
-	for p in [_amb_active, _amb_fade, _creepy_player, _voice_player, _heart_player, _beep_player, _psycho_player, _tension_player]:
+	for p in [_amb_active, _amb_fade, _creepy_player, _voice_player, _heart_player, _beep_player, _psycho_player, _tension_player, _moment_player, _death_player]:
 		if p != null:
 			if p.playing:
 				p.stop()
@@ -190,6 +212,8 @@ func _exit_tree() -> void:
 	_heart_player = null
 	_beep_player = null
 	_psycho_player = null
+	_moment_player = null
+	_death_player = null
 	_tension_player = null
 	_sfx_pool.clear()
 	_spatial_sfx_pool.clear()
@@ -224,6 +248,12 @@ func set_bus_volume_slider(bus_name: StringName, slider01: float) -> void:
 	AudioServer.set_bus_mute(idx, gain <= 0.0)
 	if gain > 0.0:
 		AudioServer.set_bus_volume_linear(idx, gain * gain)
+	if bus_name == BUS_AMBIENCE:
+		var m_idx: int = AudioServer.get_bus_index(BUS_MOMENTS)
+		if m_idx >= 0:
+			AudioServer.set_bus_mute(m_idx, gain <= 0.0)
+			if gain > 0.0:
+				AudioServer.set_bus_volume_linear(m_idx, gain * gain)
 func get_bus_volume_slider(bus_name: StringName) -> float: return float(_slider_values.get(bus_name, 1.0))
 func set_funeral_silence(progress_t: float) -> void: _funeral_silence_t = clampf(progress_t, 0.0, 1.0)
 func trigger_silence(duration: float = 3.0) -> void: _temp_silence_timer = maxf(_temp_silence_timer, duration)
@@ -245,10 +275,16 @@ func get_jump_count() -> int: return _jump_count
 func get_wall_kick_count() -> int: return _wall_kick_count
 func get_footstep_count() -> int: return _footstep_count
 func get_last_footstep_surface() -> StringName: return _last_footstep_surface
+func get_xdim_cue_count(key: StringName) -> int: return int(_xdim_cue_counts.get(key, 0))
+func get_last_xdim_cue() -> StringName: return _last_xdim_cue
 func get_surface_randomizer(surface: StringName) -> AudioStreamRandomizer: return _surface_randomizers.get(surface) as AudioStreamRandomizer
 func get_footstep_db() -> float: return FOOTSTEP_BASE_DB + linear_to_db(FOOTSTEP_SCALE)
 func get_echo_footstep_db() -> float: return get_footstep_db() + ECHO_OFFSET_DB
-func is_ducking() -> bool: return _duck_timer > 0.0 or _duck_current_db < -0.5
+func is_ducking() -> bool: return _moment_active or _duck_timer > 0.0 or _duck_current_db < -0.5
+func is_moment_cue_playing() -> bool: return _moment_active and _moment_player != null and _moment_player.playing
+func get_active_moment_cue() -> StringName: return _active_moment_key
+func get_death_toll_count() -> int: return _death_toll_count
+func is_death_toll_playing() -> bool: return _death_player != null and _death_player.playing
 
 func resolve_room_surface(room_id: String = "") -> StringName:
 	var rid: String = _current_room if room_id.is_empty() else room_id
@@ -297,6 +333,8 @@ func enter_room(room_id: String) -> void:
 		_funeral_silence_t = 0.0
 	_temp_silence_timer = 0.0
 	_echo_queue.clear()
+	stop_moment_cue(0.25)
+	stop_death_toll(0.35)
 	var target_drone: StringName = &""
 	var pitch: float = 1.0
 	if _biome_silence:
@@ -359,6 +397,10 @@ func reset_audio_state() -> void:
 	_beep_idx = 0
 	_heart_timer = 0.0
 	_active_drone_key = &""
+	_xdim_cue_counts.clear()
+	_last_xdim_cue = &""
+	stop_moment_cue(0.0)
+	stop_death_toll(0.0)
 	if _amb_duck_bus_idx >= 0:
 		AudioServer.set_bus_volume_db(_amb_duck_bus_idx, 0.0)
 	if _sync_stream != null:
@@ -397,6 +439,68 @@ func _fire_sfx_stream(stream: AudioStream, volume_db: float, pitch: float, bus_n
 
 func play_psycho(key: StringName, volume_db: float = -10.0, pitch_scale: float = 1.0) -> void:
 	_fire_player(_psycho_player, _streams.get(key) as AudioStream, volume_db, pitch_scale)
+
+func play_xdim_cue(key: StringName, world_pos: Vector2 = Vector2.INF, volume_db: float = -6.0, pitch_base: float = 1.0) -> void:
+	_last_xdim_cue = key
+	_xdim_cue_counts[key] = int(_xdim_cue_counts.get(key, 0)) + 1
+	if key == &"short_silence":
+		play_psycho(key, volume_db, pitch_base)
+	elif world_pos.is_finite():
+		play_sfx_at(key, world_pos, volume_db, 0.05, BUS_SFX, pitch_base)
+	else:
+		play_sfx(key, volume_db, 0.05, BUS_SFX, pitch_base)
+
+func play_moment_cue(key: StringName, volume_db: float = -2.0) -> bool:
+	var stream: AudioStream = _streams.get(key) as AudioStream
+	if stream == null or _moment_player == null:
+		return false
+	_moment_cur_db = volume_db
+	_moment_fade_out = false
+	_moment_active = true
+	_active_moment_key = key
+	_moment_player.bus = _safe_bus(BUS_MOMENTS)
+	_fire_player(_moment_player, stream, volume_db, 1.0)
+	return true
+
+func stop_moment_cue(fade_sec: float = MOMENT_FADE_OUT_SEC) -> void:
+	_moment_active = false
+	if _moment_player == null:
+		_moment_fade_out = false
+		_active_moment_key = &""
+		return
+	if fade_sec <= 0.001 or not _moment_player.playing:
+		if _moment_player.playing:
+			_moment_player.stop()
+		_moment_fade_out = false
+		_active_moment_key = &""
+		return
+	_moment_fade_out = true
+	_moment_fade_rate = maxf(absf(_moment_cur_db - SILENCE_DB) / fade_sec, 20.0)
+
+func play_death_toll(volume_db: float = -1.0) -> bool:
+	var stream: AudioStream = _streams.get(&"death_toll") as AudioStream
+	if stream == null or _death_player == null:
+		return false
+	stop_moment_cue(0.20)
+	_death_cur_db = volume_db
+	_death_fade_out = false
+	_death_player.bus = _safe_bus(BUS_SFX)
+	_fire_player(_death_player, stream, volume_db, 1.0)
+	_duck_timer = maxf(_duck_timer, 4.0)
+	_death_toll_count += 1
+	return true
+
+func stop_death_toll(fade_sec: float = 0.35) -> void:
+	if _death_player == null:
+		_death_fade_out = false
+		return
+	if fade_sec <= 0.001 or not _death_player.playing:
+		if _death_player.playing:
+			_death_player.stop()
+		_death_fade_out = false
+		return
+	_death_fade_out = true
+	_death_fade_rate = maxf(absf(_death_cur_db - SILENCE_DB) / fade_sec, 20.0)
 
 func play_voice(key: StringName, duck_ambience: bool = true, volume_db: float = -4.0) -> void:
 	var stream: AudioStream = _streams.get(key) as AudioStream
@@ -527,6 +631,8 @@ func _build_players() -> void:
 	_heart_player = _make_player(&"HeartSubPlayer", BUS_HEARTSUB, -10.0)
 	_beep_player = _make_player(&"ClinicalBeep", BUS_PSYCHO, -20.0)
 	_psycho_player = _make_player(&"PsychoPlayer", BUS_PSYCHO, -10.0)
+	_moment_player = _make_player(&"MomentPlayer", BUS_MOMENTS, -2.0)
+	_death_player = _make_player(&"DeathTollPlayer", BUS_SFX, -1.0)
 	for i in range(SFX_POOL_SIZE):
 		_sfx_pool.append(_make_player(StringName("SfxPool_%d" % i), BUS_SFX, -4.0))
 	_sync_stream = AudioStreamSynchronized.new()
@@ -579,10 +685,46 @@ func _switch_drone(key: StringName, pitch: float) -> void:
 	_amb_crossfade = 0.0
 	_active_drone_key = key
 
+func _update_moment_player(delta: float) -> void:
+	if _moment_player == null:
+		_moment_active = false
+		_moment_fade_out = false
+		_active_moment_key = &""
+		return
+	if _moment_fade_out:
+		_moment_cur_db = move_toward(_moment_cur_db, SILENCE_DB, _moment_fade_rate * delta)
+		_moment_player.volume_db = _moment_cur_db
+		if _moment_cur_db <= -76.0 or not _moment_player.playing:
+			if _moment_player.playing:
+				_moment_player.stop()
+			_moment_fade_out = false
+			_active_moment_key = &""
+	elif _moment_active and not _moment_player.playing:
+		_moment_active = false
+		_active_moment_key = &""
+
+func _update_death_player(delta: float) -> void:
+	if _death_player == null:
+		_death_fade_out = false
+		return
+	if _death_fade_out:
+		_death_cur_db = move_toward(_death_cur_db, SILENCE_DB, _death_fade_rate * delta)
+		_death_player.volume_db = _death_cur_db
+		if _death_cur_db <= -76.0 or not _death_player.playing:
+			if _death_player.playing:
+				_death_player.stop()
+			_death_fade_out = false
+
 func _update_ducking(delta: float) -> void:
-	var target_duck: float = DUCK_DB if _duck_timer > 0.0 else 0.0
+	_update_moment_player(delta)
+	_update_death_player(delta)
+	var target_duck: float = 0.0
+	if _moment_active:
+		target_duck = MOMENT_DUCK_DB
+	if _duck_timer > 0.0:
+		target_duck = minf(target_duck, DUCK_DB)
 	_duck_timer = maxf(0.0, _duck_timer - delta)
-	_duck_current_db = move_toward(_duck_current_db, target_duck, (48.0 if target_duck < _duck_current_db else 10.0) * delta)
+	_duck_current_db = move_toward(_duck_current_db, target_duck, (32.0 if target_duck < _duck_current_db else 10.0) * delta)
 	var duck_idx: int = _amb_duck_bus_idx if _amb_duck_bus_idx >= 0 else _amb_bus_idx
 	if duck_idx >= 0:
 		AudioServer.set_bus_volume_db(duck_idx, _duck_current_db)
@@ -666,6 +808,8 @@ func _update_adaptive_intensity(delta: float) -> void:
 		_tension_player.stop()
 
 func _update_clinical_beep(delta: float) -> void:
+	if _moment_active:
+		return
 	var sanity: float = _get_sanity()
 	if _is_chapter_complete() or not ((_is_lab_room or sanity < 30.0) and not (_current_room == "P13" and _funeral_silence_t >= 0.92)):
 		return
@@ -678,7 +822,7 @@ func _update_clinical_beep(delta: float) -> void:
 		_beep_count += 1
 
 func _update_ambient_emitters(delta: float) -> void:
-	if _biome_silence or _temp_silence_timer > 0.0 or _current_room == "P13" or _is_chapter_complete():
+	if _moment_active or _biome_silence or _temp_silence_timer > 0.0 or _current_room == "P13" or _is_chapter_complete():
 		return
 	if _is_civic_room or _is_crypt_room:
 		_drip_timer -= delta

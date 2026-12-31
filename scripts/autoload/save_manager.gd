@@ -10,6 +10,7 @@ const AUTOSAVE_COOLDOWN_SEC: float = 20.0
 const VALID_ROOM_PREFIX: String = "res://scenes/rooms/ch01/"
 
 var allow_headless_autosave: bool = false
+var deterministic_clock: bool = false
 
 var _save_dir: String = "user://"
 var _autosave_cooldown: float = 0.0
@@ -164,7 +165,7 @@ func save_slot(slot_idx: int) -> Error:
 	var clamped: int = clampi(slot_idx, 0, MANUAL_SLOT_COUNT)
 	var payload: Dictionary = gs.call(&"capture_state") as Dictionary
 	payload["version"] = SAVE_VERSION
-	payload["saved_at_unix"] = int(Time.get_unix_time_from_system())
+	payload["saved_at_unix"] = (1700000000 + int(Engine.get_physics_frames())) if deterministic_clock else int(Time.get_unix_time_from_system())
 	payload["slot"] = clamped
 	var err: Error = save_atomic(get_slot_path(clamped), payload)
 	if err == OK:
@@ -374,6 +375,14 @@ func _migrate_step(d: Dictionary, from_ver: int) -> Dictionary:
 			out["bestiary_kills"] = {}
 		if not out.has("playtime_sec"):
 			out["playtime_sec"] = 0.0
+		if not out.has("x_dim_active"):
+			out["x_dim_active"] = false
+		if not out.has("x_dim_transition_count"):
+			out["x_dim_transition_count"] = 0
+		if not out.has("x_dim_boss_dead"):
+			out["x_dim_boss_dead"] = false
+		if not out.has("x_dim_portal_open"):
+			out["x_dim_portal_open"] = false
 		if not out.has("flags") or not (out["flags"] is Dictionary):
 			out["flags"] = {}
 		var fl: Dictionary = out["flags"] as Dictionary

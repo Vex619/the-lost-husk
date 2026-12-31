@@ -14,9 +14,12 @@ const POISON_SHARD_MULTIPLIER: float = 1.35
 var source_body: Node2D = null
 var is_poison_upgraded: bool = false
 var _elapsed: float = 0.0
+var _prev_trail_pos: Vector2 = Vector2.ZERO
+var _trail_emit_cd: float = 0.0
 
 
 func _ready() -> void:
+	collision_mask = 1 | 4
 	is_poison_upgraded = _has_poison_shard_upgrade()
 
 	if get_node_or_null("Visual") == null:
@@ -67,6 +70,12 @@ func _ready() -> void:
 		add_child(collider)
 
 	body_entered.connect(_on_body_entered)
+	_prev_trail_pos = global_position
+	var ltm: LightTrailManager = LightTrailManager.get_for_node(self)
+	if ltm != null:
+		var rad: float = 76.0 if is_poison_upgraded else 64.0
+		ltm.register_trail(global_position, global_position + Vector2(direction * 30.0, 0.0), rad, 0.48, 0.92, &"shard")
+		ltm.emit_sound_event(global_position, 0.80, &"shard_fire")
 	var ad: Node = get_node_or_null("/root/AudioDirector")
 	if ad != null:
 		ad.call(&"play_sfx", &"shard_poison_fire" if is_poison_upgraded else &"shard_fire", -6.0, 0.05)
@@ -74,6 +83,14 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	position.x += direction * speed * delta
+	_trail_emit_cd -= delta
+	if _trail_emit_cd <= 0.0:
+		_trail_emit_cd = 0.045
+		var ltm: LightTrailManager = LightTrailManager.get_for_node(self)
+		if ltm != null:
+			var rad: float = 68.0 if is_poison_upgraded else 56.0
+			ltm.register_trail(_prev_trail_pos, global_position, rad, 0.46, 0.86, &"shard")
+		_prev_trail_pos = global_position
 	_elapsed += delta
 	if _elapsed >= lifetime:
 		queue_free()
@@ -102,4 +119,8 @@ func _on_body_entered(body: Node2D) -> void:
 		var ad: Node = get_node_or_null("/root/AudioDirector")
 		if ad != null:
 			ad.call(&"play_sfx", &"flesh_impact", -6.0, 0.06)
+	var ltm: LightTrailManager = LightTrailManager.get_for_node(self)
+	if ltm != null:
+		ltm.register_trail(_prev_trail_pos, global_position, 76.0, 0.40, 0.94, &"shard_impact")
+		ltm.emit_sound_event(global_position, 0.90, &"shard_impact")
 	queue_free()

@@ -11,6 +11,18 @@ const COL_RIM := Color("#382936")
 const COL_BONE := Color("#7D857B")
 const COL_CRIMSON := Color("#A63434")
 const COL_LIGHT := Color("#38F5FF")
+const COL_XDIM_BONE := Color("#B0BAB3")
+const COL_XDIM_CHALK := Color("#E0E8E2")
+
+const XDIM_SIGIL_PIXELS: Array[String] = [
+	"..XXX..",
+	".X...X.",
+	"X..X..X",
+	"X.XXX.X",
+	"X..X..X",
+	".X...X.",
+	"..XXX..",
+]
 
 const HEART_PIXELS: Array[String] = [
 	".XX.XX.",
@@ -42,6 +54,11 @@ var _ability_cooldown_left: float = 0.0
 var _guard_count: int = 0
 var _sci_count: int = 0
 var _consume_corpse_type: StringName = &""
+var _x_dim_active: bool = false
+var _x_dim_portal_open: bool = false
+var _light_ghost_spring: SecondOrderDynamics = null
+var _light_ghost_val: float = 80.0
+var _hud_anim_time: float = 0.0
 
 var _light_lbl: Label = null
 var _pebble_lbl: Label = null
@@ -86,8 +103,16 @@ func _ready() -> void:
 	_consume_lbl = _make_hud_label(&"ConsumeLabel", Vector2(0.0, 114.0))
 	add_child(_consume_lbl)
 
+	_light_ghost_spring = SecondOrderDynamics.new(1.8, 0.90, 0.0, Vector3(_light, 0.0, 0.0))
+	_light_ghost_val = _light
 	_sync_labels()
 	_apply_hud_scale()
+	var gs: Node = get_node_or_null("/root/GameState")
+	if gs != null:
+		_x_dim_active = bool(gs.get(&"x_dim_active"))
+		_x_dim_portal_open = bool(gs.get(&"x_dim_portal_open"))
+		if gs.has_signal(&"x_dim_state_changed") and not gs.is_connected(&"x_dim_state_changed", _on_x_dim_state_changed):
+			gs.connect(&"x_dim_state_changed", _on_x_dim_state_changed)
 	var sm: Node = get_node_or_null("/root/SettingsManager")
 	if sm != null:
 		if sm.has_signal(&"input_device_changed") and not sm.is_connected(&"input_device_changed", _on_input_changed):
@@ -96,10 +121,14 @@ func _ready() -> void:
 			sm.connect(&"bindings_changed", _on_bindings_or_settings_changed)
 		if sm.has_signal(&"settings_changed") and not sm.is_connected(&"settings_changed", _on_bindings_or_settings_changed):
 			sm.connect(&"settings_changed", _on_bindings_or_settings_changed)
+	_sync_labels()
 	queue_redraw()
 
 
 func _exit_tree() -> void:
+	var gs: Node = get_node_or_null("/root/GameState")
+	if gs != null and gs.has_signal(&"x_dim_state_changed") and gs.is_connected(&"x_dim_state_changed", _on_x_dim_state_changed):
+		gs.disconnect(&"x_dim_state_changed", _on_x_dim_state_changed)
 	var sm: Node = get_node_or_null("/root/SettingsManager")
 	if sm != null:
 		if sm.has_signal(&"input_device_changed") and sm.is_connected(&"input_device_changed", _on_input_changed):
@@ -157,6 +186,27 @@ func set_grace_state(active: bool, remaining_sec: float) -> void:
 	_grace_remaining = maxf(0.0, remaining_sec)
 	_sync_labels()
 	queue_redraw()
+
+
+func set_x_dim_state(active: bool, portal_open: bool = false) -> void:
+	_x_dim_active = active
+	_x_dim_portal_open = portal_open
+	_sync_labels()
+	queue_redraw()
+
+
+func _on_x_dim_state_changed(active: bool) -> void:
+	var gs: Node = get_node_or_null("/root/GameState")
+	var p_open: bool = gs != null and bool(gs.get(&"x_dim_portal_open"))
+	set_x_dim_state(active, p_open)
+
+
+func is_x_dim_indicator_visible() -> bool:
+	return _x_dim_active
+
+
+func get_x_dim_label_text() -> String:
+	return _light_lbl.text if _light_lbl != null else ""
 
 
 func set_heal_progress(progress: float, active: bool) -> void:
@@ -245,7 +295,14 @@ func _make_hud_label(lbl_name: StringName, pos: Vector2) -> Label:
 
 func _sync_labels() -> void:
 	if _light_lbl != null:
-		if _grace_active:
+		if _x_dim_active:
+			if _x_dim_portal_open:
+				_light_lbl.text = "PORTAL OPEN"
+				_light_lbl.add_theme_color_override(&"font_color", COL_LIGHT)
+			else:
+				_light_lbl.text = "X-DIM  0"
+				_light_lbl.add_theme_color_override(&"font_color", COL_XDIM_CHALK)
+		elif _grace_active:
 			_light_lbl.text = "DARKNESS %.1fs" % _grace_remaining
 			_light_lbl.add_theme_color_override(&"font_color", COL_CRIMSON)
 		else:
@@ -312,23 +369,80 @@ func _sync_labels() -> void:
 			_consume_lbl.text = ""
 
 
+func _process(delta: float) -> void:
+	var dt: float = clampf(delta, 0.0, 0.05)
+	_hud_anim_time = fmod(_hud_anim_time + dt, 3600.0)
+	var needs_redraw: bool = false
+	if _light_ghost_spring != null:
+		var prev_g: float = _light_ghost_val
+		if _light > _light_ghost_val:
+			_light_ghost_val = _light
+			_light_ghost_spring.reset_scalar(_light)
+		else:
+			_light_ghost_val = _light_ghost_spring.step_scalar(dt, _light)
+			if absf(_light_ghost_val - _light) < 0.15:
+				_light_ghost_val = _light
+				_light_ghost_spring.reset_scalar(_light)
+		if absf(_light_ghost_val - prev_g) > 0.05:
+			needs_redraw = true
+	if (not _x_dim_active and _light > 0.5) or _hearts <= 2:
+		needs_redraw = true
+	if needs_redraw:
+		queue_redraw()
+
+
 func _draw() -> void:
-	# 1. Five pixel hearts (2x pixel blocks, crisp edges)
+	# 0. Subtle dark scrim (alpha <= 0.40) anchoring top-left telemetry over any biome
+	var scrim_h: float = 42.0
+	if _pebbles > 0 or _pebble_box_seen:
+		scrim_h = 72.0
+	if _form_lbl != null and _form_lbl.visible:
+		scrim_h = 94.0
+	if _ability_lbl != null and _ability_lbl.visible:
+		scrim_h = 114.0
+	if _consume_lbl != null and _consume_lbl.visible:
+		scrim_h = 136.0
+	draw_rect(Rect2(Vector2(-8.0, -6.0), Vector2(268.0, scrim_h + 6.0)), Color(0.016, 0.012, 0.020, 0.38))
+	draw_rect(Rect2(Vector2(-8.0, -6.0), Vector2(268.0, 1.0)), Color(0.220, 0.160, 0.210, 0.45))
+	draw_rect(Rect2(Vector2(-8.0, scrim_h - 1.0), Vector2(268.0, 1.0)), Color(0.220, 0.160, 0.210, 0.32))
+
+	# 1. Five pixel hearts (2x pixel blocks, crisp edges, subtle low-HP pulse)
+	var low_hp_pulse: float = (0.5 + 0.5 * sin(_hud_anim_time * 6.5)) if _hearts <= 2 else 0.0
 	for i in range(_max_hearts):
 		var hx: float = float(i * 22)
 		var filled: bool = i < _hearts
-		_draw_heart(Vector2(hx, 2.0), filled)
+		var hy: float = 2.0 - (1.0 if (filled and low_hp_pulse > 0.72) else 0.0)
+		_draw_heart(Vector2(hx, hy), filled)
 
-	# 2. Light bar (180x10 px)
+	# 2. Light bar (180x10 px) — spring-smoothed trailing drain ribbon + subtle liquid glint
 	var bar_pos := Vector2(0.0, 26.0)
 	var bar_size := Vector2(180.0, 10.0)
 	draw_rect(Rect2(bar_pos - Vector2(2.0, 2.0), bar_size + Vector2(4.0, 4.0)), COL_VOID)
-	draw_rect(Rect2(bar_pos - Vector2(1.0, 1.0), bar_size + Vector2(2.0, 2.0)), COL_LIGHT if _parry_active else COL_RIM)
-	draw_rect(Rect2(bar_pos, bar_size), COL_TRACK)
-	var ratio: float = clampf(_light / _max_light, 0.0, 1.0)
-	var fill_col: Color = COL_CRIMSON if (_grace_active or ratio <= 0.25) else (COL_BONE if ratio <= 0.55 else COL_LIGHT)
-	if ratio > 0.0:
-		draw_rect(Rect2(bar_pos, Vector2(roundf(bar_size.x * ratio), bar_size.y)), fill_col)
+	var rim_col: Color = COL_LIGHT if _parry_active else (COL_XDIM_BONE if _x_dim_active else COL_RIM)
+	draw_rect(Rect2(bar_pos - Vector2(1.0, 1.0), bar_size + Vector2(2.0, 2.0)), rim_col)
+	draw_rect(Rect2(bar_pos, bar_size), COL_VOID if _x_dim_active else COL_TRACK)
+	if _x_dim_active:
+		# Four crisp collapsed-gauge notches + diegetic 7x7 hollow eclipse sigil
+		for notch: int in range(1, 4):
+			var nx: float = bar_pos.x + roundf(bar_size.x * float(notch) * 0.25)
+			draw_rect(Rect2(Vector2(nx, bar_pos.y + 2.0), Vector2(2.0, bar_size.y - 4.0)), COL_XDIM_BONE)
+		_draw_xdim_sigil(Vector2(186.0, 1.0))
+	else:
+		var ratio: float = clampf(_light / _max_light, 0.0, 1.0)
+		var ghost_ratio: float = clampf(_light_ghost_val / _max_light, ratio, 1.0)
+		if ghost_ratio > ratio + 0.005:
+			var gx: float = roundf(bar_size.x * ratio)
+			var gw: float = maxf(1.0, roundf(bar_size.x * ghost_ratio) - gx)
+			draw_rect(Rect2(Vector2(bar_pos.x + gx, bar_pos.y), Vector2(gw, bar_size.y)), Color(0.42, 0.14, 0.18, 0.90))
+		var fill_col: Color = COL_CRIMSON if (_grace_active or ratio <= 0.25) else (COL_BONE if ratio <= 0.55 else COL_LIGHT)
+		if ratio > 0.0:
+			var fill_w: float = roundf(bar_size.x * ratio)
+			draw_rect(Rect2(bar_pos, Vector2(fill_w, bar_size.y)), fill_col)
+			# Subtle 2px top highlight edge + slow drifting liquid sheen along the bar
+			draw_rect(Rect2(bar_pos, Vector2(fill_w, 2.0)), fill_col.lightened(0.28))
+			if fill_w >= 14.0:
+				var glint_x: float = fmod(_hud_anim_time * 38.0, fill_w - 8.0)
+				draw_rect(Rect2(Vector2(bar_pos.x + roundf(glint_x), bar_pos.y + 2.0), Vector2(6.0, 2.0)), Color(1.0, 1.0, 1.0, 0.26))
 
 	# 3. Focus heal slim bar right below Light bar
 	if _heal_active:
@@ -374,3 +488,20 @@ func _draw_heart(origin: Vector2, filled: bool) -> void:
 				draw_rect(Rect2(pos, Vector2(px, px)), fill_col)
 	if filled:
 		draw_rect(Rect2(origin + Vector2(2.0, 2.0), Vector2(2.0, 2.0)), COL_BONE)
+
+
+func _draw_xdim_sigil(origin: Vector2) -> void:
+	var px: float = 2.0
+	var fg: Color = COL_LIGHT if _x_dim_portal_open else COL_XDIM_CHALK
+	for row: int in range(XDIM_SIGIL_PIXELS.size()):
+		var line: String = XDIM_SIGIL_PIXELS[row]
+		for col: int in range(line.length()):
+			if line[col] == "X":
+				var pos := origin + Vector2(float(col) * px, float(row) * px)
+				draw_rect(Rect2(pos - Vector2(1.0, 1.0), Vector2(px + 2.0, px + 2.0)), COL_VOID)
+	for row: int in range(XDIM_SIGIL_PIXELS.size()):
+		var line: String = XDIM_SIGIL_PIXELS[row]
+		for col: int in range(line.length()):
+			if line[col] == "X":
+				var pos := origin + Vector2(float(col) * px, float(row) * px)
+				draw_rect(Rect2(pos, Vector2(px, px)), fg)

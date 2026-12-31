@@ -20,6 +20,9 @@
 [ext_resource type="Script" path="res://scripts/world/mole_burrow_seam.gd" id="mv_mole_seam"]
 [ext_resource type="Script" path="res://scripts/world/hidden_cache.gd" id="mv_hidden_cache"]
 [ext_resource type="TileSet" path="res://assets/tiles/bunker_mv_tileset.tres" id="mv_tileset"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/spike_buster.tscn" id="xdim_spike_buster"]
+[ext_resource type="Script" path="res://scripts/puzzles/pressure_valve.gd" id="pz_pressure_valve"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/hollow_diver.tscn" id="xdim_hollow_diver"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
 size = Vector2(2200, 80)
@@ -36,6 +39,9 @@ size = Vector2(180, 32)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_door"]
 size = Vector2(60, 160)
 
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p22_secret_ledge"]
+size = Vector2(120, 20)
 [node name="Room" type="Node2D" node_paths=PackedStringArray("player", "darkness_rect")]
 script = ExtResource("1_room")
 player = NodePath("Player")
@@ -219,7 +225,9 @@ script = ExtResource("mv_crumble_bridge")
 position = Vector2(1120, 438)
 bridge_width = 180.0
 use_ice_visual = true
-
+load_steps_to_break = 2
+allow_mole_safe_cross = true
+collapse_flag = &"p22_ice_shelf_collapsed"
 [node name="FrostSquallW" type="Area2D" parent="."]
 script = ExtResource("mv_biome_hazard")
 position = Vector2(460, 516)
@@ -250,3 +258,43 @@ z_index = -1
 texture_filter = 1
 tile_map_data = PackedByteArray("AAAMABEAAAAAAAMAAAANABEAAAABAAMAAAAOABEAAAACAAMAAAAPABEAAAADAAMAAAAQABEAAAAAAAMAAAARABEAAAABAAMAAAAfAA4AAAAAAAMAAAAgAA4AAAABAAMAAAAgABEAAAAAAAMAAAAhAA4AAAACAAMAAAAhABEAAAABAAMAAAAiAA4AAAADAAMAAAAiABEAAAACAAMAAAAjAA4AAAAAAAMAAAAjABEAAAADAAMAAAAkAA4AAAABAAMAAAAkABEAAAAAAAMAAAAlAA4AAAACAAMAAAAlABEAAAABAAMAAAAmAA4AAAADAAMAAAA0ABEAAAAAAAMAAAA1ABEAAAABAAMAAAA2ABEAAAACAAMAAAA3ABEAAAADAAMAAAA4ABEAAAAAAAMAAAA5ABEAAAABAAMAAAA=")
 tile_set = ExtResource("mv_tileset")
+
+[node name="SpikeBuster0" parent="." instance=ExtResource("xdim_spike_buster")]
+position = Vector2(720, 559)
+
+[node name="IceSecretLedge" type="AnimatableBody2D" parent="."]
+position = Vector2(1480, 260)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="IceSecretLedge"]
+shape = SubResource("RectangleShape2D_p22_secret_ledge")
+
+[node name="Visual" type="ColorRect" parent="IceSecretLedge"]
+offset_left = -60.0
+offset_top = -10.0
+offset_right = 60.0
+offset_bottom = 10.0
+color = Color(0.45, 0.56, 0.58, 1)
+
+[node name="IceShelfLedgeDriver" type="Area2D" parent="."]
+position = Vector2(1480, 410)
+script = ExtResource("pz_pressure_valve")
+watch_flag = &"p22_ice_shelf_collapsed"
+linked_platform_path = NodePath("../IceSecretLedge")
+platform_open_offset = Vector2(0, 145)
+conduit_target_offset = Vector2(0, -140)
+trigger_by_attack = false
+
+[node name="HiddenCacheP22Ledge" type="Area2D" parent="."]
+position = Vector2(1480, 365)
+script = ExtResource("mv_hidden_cache")
+cache_id = "p22_ice_ledge_cache"
+required_flag = &"p22_ice_shelf_collapsed"
+pebble_reward = 3
+sanity_reward = 25.0
+heart_reward = 0
+whisper_text = "Cracked frost settles the high ledge within reach."
+
+[node name="HollowDiver0" parent="." instance=ExtResource("xdim_hollow_diver")]
+position = Vector2(1740, 240)
+shaft_top_y = 190.0
+shaft_bottom_y = 510.0

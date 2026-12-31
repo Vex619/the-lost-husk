@@ -17,6 +17,8 @@ const ATTACK_FLASH_MODULATE: Color = Color(1.15, 1.15, 1.2, 1.0)
 const ATTACK_TRIGGER_RANGE: float = 74.0
 const ATTACK_HIT_RANGE: float = 104.0
 const ATTACK_FLASH_DURATION_FRAMES: int = 3
+const PROXIMITY_CUE_RANGE: float = 195.0
+const PROXIMITY_CUE_COOLDOWN: float = 1.35
 
 @export var max_health: float = 75.0
 @export var pursuit_speed: float = 175.0
@@ -29,6 +31,8 @@ var current_state: State = State.PURSUE
 var health: float = 75.0
 
 var _attack_cd: float = 0.0
+var _prox_cue_cd: float = 0.0
+var _audio_cue_count: int = 0
 var _flash_frames: int = 0
 var _attack_hit_resolved: bool = false
 var _sonar_revealed: bool = false
@@ -66,6 +70,7 @@ func _physics_process(delta: float) -> void:
 
 	_sonar_pulse_t += delta * 6.0
 	_attack_cd = maxf(0.0, _attack_cd - delta)
+	_prox_cue_cd = maxf(0.0, _prox_cue_cd - delta)
 
 	var player: Node2D = _find_player()
 
@@ -109,6 +114,9 @@ func _state_pursue(delta: float, player: Node2D) -> void:
 			trigger_attack_flash_now()
 			velocity = _knockback_vel
 			return
+		if dist <= PROXIMITY_CUE_RANGE and dist > ATTACK_TRIGGER_RANGE and _prox_cue_cd <= 0.0:
+			_prox_cue_cd = PROXIMITY_CUE_COOLDOWN
+			_play_phantom_cue(&"uncomfortable_beep_pulse", -12.0, 0.68)
 		var desired: Vector2 = to_player.normalized() * pursuit_speed if dist > 1.0 else Vector2.ZERO
 		velocity = desired + _knockback_vel
 	else:
@@ -161,6 +169,7 @@ func trigger_attack_flash_now() -> void:
 	_flash_frames = ATTACK_FLASH_DURATION_FRAMES
 	_attack_cd = attack_cooldown
 	_attack_hit_resolved = false
+	_play_phantom_cue(&"bowed_metal_sting", -7.0, 1.15)
 	_set_locked_frame(2)
 	if _sprite != null:
 		_sprite.visible = true
@@ -220,6 +229,21 @@ func is_visible_to_normal_player() -> bool:
 
 func get_flash_frames_remaining() -> int:
 	return _flash_frames
+
+
+func get_audio_cue_count() -> int:
+	return _audio_cue_count
+
+
+func _play_phantom_cue(key: StringName, vol_db: float, pitch: float) -> void:
+	_audio_cue_count += 1
+	var ad: Node = get_node_or_null("/root/AudioDirector")
+	if ad == null:
+		return
+	if ad.has_method(&"play_sfx_at"):
+		ad.call(&"play_sfx_at", key, global_position, vol_db, 0.04, &"SFX", pitch)
+	elif ad.has_method(&"play_sfx"):
+		ad.call(&"play_sfx", key, vol_db, 0.04, &"SFX", pitch)
 
 
 func _die() -> void:

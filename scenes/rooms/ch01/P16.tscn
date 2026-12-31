@@ -23,6 +23,10 @@
 [ext_resource type="Script" path="res://scripts/world/roach_crawl_vent.gd" id="mv_roach_vent"]
 [ext_resource type="Script" path="res://scripts/world/hidden_cache.gd" id="mv_hidden_cache"]
 [ext_resource type="TileSet" path="res://assets/tiles/bunker_mv_tileset.tres" id="mv_tileset"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/wick_leech.tscn" id="xdim_wick_leech"]
+[ext_resource type="Script" path="res://scripts/puzzles/pressure_valve.gd" id="pz_pressure_valve"]
+[ext_resource type="Script" path="res://scripts/puzzles/light_matter_block.gd" id="pz_light_matter"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/hollow_diver.tscn" id="xdim_hollow_diver"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
 size = Vector2(2200, 80)
@@ -42,6 +46,9 @@ size = Vector2(220, 36)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_door"]
 size = Vector2(60, 160)
 
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p16_pontoon"]
+size = Vector2(128, 22)
 [node name="Room" type="Node2D" node_paths=PackedStringArray("player", "darkness_rect")]
 script = ExtResource("1_room")
 player = NodePath("Player")
@@ -272,3 +279,51 @@ z_index = -1
 texture_filter = 1
 tile_map_data = PackedByteArray("AAAPABYAAAAAAAIAAAAQABYAAAABAAIAAAARABYAAAACAAIAAAASABYAAAADAAIAAAATABYAAAAAAAIAAAAUABYAAAABAAIAAAAVABYAAAACAAIAAAAxABYAAAAAAAIAAAAyABYAAAABAAIAAAAzABYAAAACAAIAAAA0ABYAAAADAAIAAAA1ABYAAAAAAAIAAAA2ABYAAAABAAIAAAA3ABYAAAACAAIAAAAHABIAAAAAAAIAAAAHABMAAAAAAAIAAAAHABQAAAABAAIAAAAHABUAAAACAAIAAAAHABYAAAADAAIAAAAIABIAAAABAAIAAAAJABIAAAACAAIAAAAKABIAAAADAAIAAAALABIAAAAAAAIAAAAMABIAAAABAAIAAAANABIAAAACAAIAAAANABMAAAAAAAIAAAANABQAAAABAAIAAAANABUAAAACAAIAAAANABYAAAADAAIAAAA=")
 tile_set = ExtResource("mv_tileset")
+
+[node name="WickLeech0" parent="." instance=ExtResource("xdim_wick_leech")]
+position = Vector2(1120, 340)
+
+[node name="DriftPontoon" type="AnimatableBody2D" parent="."]
+position = Vector2(680, 668)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DriftPontoon"]
+shape = SubResource("RectangleShape2D_p16_pontoon")
+
+[node name="Visual" type="ColorRect" parent="DriftPontoon"]
+offset_left = -64.0
+offset_top = -11.0
+offset_right = 64.0
+offset_bottom = 11.0
+color = Color(0.38, 0.34, 0.30, 1)
+
+[node name="CurrentValveP16" type="Area2D" parent="."]
+position = Vector2(700, 544)
+script = ExtResource("pz_pressure_valve")
+valve_flag = &"p16_current_routed"
+conduit_target_offset = Vector2(360, 80)
+linked_hazard_paths = Array[NodePath]([NodePath("../UndertowJetW"), NodePath("../UndertowJetE")])
+redirect_hazard_push = true
+linked_platform_path = NodePath("../DriftPontoon")
+platform_open_offset = Vector2(360, 0)
+
+[node name="XDimWallP16" type="StaticBody2D" parent="."]
+position = Vector2(1860, 664)
+script = ExtResource("pz_light_matter")
+block_size = Vector2(36, 112)
+require_dark_to_pass = true
+
+[node name="XDimCacheP16" type="Area2D" parent="."]
+position = Vector2(1930, 690)
+script = ExtResource("mv_hidden_cache")
+cache_id = "xdim_cache_p16"
+cache_flag = &"xdim_secret_p16_found"
+require_x_dim_active = true
+sanity_reward = 0.0
+pebble_reward = 5
+heart_reward = 1
+whisper_text = "Zero-light reveals a flooded recess behind the east sump."
+
+[node name="HollowDiver0" parent="." instance=ExtResource("xdim_hollow_diver")]
+position = Vector2(1680, 240)
+shaft_top_y = 140.0
+shaft_bottom_y = 660.0

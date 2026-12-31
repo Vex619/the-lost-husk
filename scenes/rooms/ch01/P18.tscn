@@ -18,6 +18,7 @@
 [ext_resource type="Script" path="res://scripts/world/vertical_updraft.gd" id="mv_updraft"]
 [ext_resource type="Script" path="res://scripts/world/biome_hazard.gd" id="mv_biome_hazard"]
 [ext_resource type="TileSet" path="res://assets/tiles/bunker_mv_tileset.tres" id="mv_tileset"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/ash_weaver.tscn" id="xdim_ash_weaver"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
 size = Vector2(1440, 80)
@@ -238,16 +239,36 @@ column_height = 520.0
 script = ExtResource("mv_biome_hazard")
 position = Vector2(720, 1316)
 hazard_kind = 1
+cycle_period = 3.45
+active_window = 1.15
+telegraph_window = 0.65
 phase_offset = 0.0
 
 [node name="SporeGeyserMid" type="Area2D" parent="."]
 script = ExtResource("mv_biome_hazard")
 position = Vector2(960, 628)
 hazard_kind = 1
-phase_offset = 1.7
+cycle_period = 3.45
+active_window = 1.15
+telegraph_window = 0.65
+phase_offset = 1.15
 
 [node name="MVTrimLayer" type="TileMapLayer" parent="."]
 z_index = -1
 texture_filter = 1
 tile_map_data = PackedByteArray("AAADACoAAAAEAAIAAAAEACoAAAAFAAIAAAAFACoAAAAGAAIAAAAGACoAAAAHAAIAAAAHACoAAAAEAAIAAAAIACoAAAAFAAIAAAAUACoAAAAEAAIAAAAVACoAAAAFAAIAAAAWACoAAAAGAAIAAAAXACoAAAAHAAIAAAAYACoAAAAEAAIAAAAZACoAAAAFAAIAAAAbABUAAAAEAAIAAAAcABUAAAAFAAIAAAAdABUAAAAGAAIAAAAeABUAAAAHAAIAAAAfABUAAAAEAAIAAAAgABUAAAAFAAIAAAA=")
 tile_set = ExtResource("mv_tileset")
+
+[node name="SporeGeyserHigh" type="Area2D" parent="."]
+script = ExtResource("mv_biome_hazard")
+position = Vector2(560, 480)
+hazard_kind = 1
+hazard_size = Vector2(150, 92)
+cycle_period = 3.45
+active_window = 1.15
+telegraph_window = 0.65
+phase_offset = 2.30
+
+[node name="AshWeaver0" parent="." instance=ExtResource("xdim_ash_weaver")]
+position = Vector2(720, 780)
+thread_span_half_px = 135.0

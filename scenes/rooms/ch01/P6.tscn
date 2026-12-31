@@ -43,6 +43,8 @@
 [ext_resource type="Script" path="res://scripts/world/roach_crawl_vent.gd" id="mv_roach_vent"]
 [ext_resource type="Script" path="res://scripts/world/hidden_cache.gd" id="mv_hidden_cache"]
 [ext_resource type="TileSet" path="res://assets/tiles/bunker_mv_tileset.tres" id="mv_tileset"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/spike_buster.tscn" id="xdim_spike_buster"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/grief_lantern.tscn" id="xdim_grief_lantern"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
 size = Vector2(1800, 80)
@@ -429,3 +431,9 @@ z_index = -1
 texture_filter = 1
 tile_map_data = PackedByteArray("AAADABIAAAAAAAAAAAADABMAAAAAAAAAAAADABQAAAABAAAAAAADABUAAAACAAAAAAADABYAAAADAAAAAAAEABIAAAABAAAAAAAEABYAAAAEAAAAAAAFABIAAAACAAAAAAAFABYAAAAFAAAAAAAGABIAAAADAAAAAAAGABYAAAAGAAAAAAAHABIAAAAAAAAAAAAHABYAAAAHAAAAAAAIABIAAAABAAAAAAAIABYAAAAEAAAAAAAJABIAAAACAAAAAAAJABMAAAAAAAAAAAAJABQAAAABAAAAAAAJABUAAAACAAAAAAAJABYAAAADAAAAAAA=")
 tile_set = ExtResource("mv_tileset")
+
+[node name="SpikeBuster0" parent="." instance=ExtResource("xdim_spike_buster")]
+position = Vector2(1060, 719)
+
+[node name="GriefLantern0" parent="." instance=ExtResource("xdim_grief_lantern")]
+position = Vector2(1460, 580)

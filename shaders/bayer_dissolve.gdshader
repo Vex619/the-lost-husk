@@ -4,7 +4,7 @@ uniform float progress : hint_range(0.0, 1.0) = 0.0;
 uniform float edge_width : hint_range(0.01, 0.4) = 0.14;
 uniform vec4 burn_color : source_color = vec4(0.106, 0.478, 0.294, 1.0);
 uniform vec4 hot_color : source_color = vec4(0.227, 1.0, 0.612, 1.0);
-uniform float pixel_scale : hint_range(1.0, 8.0) = 2.0;
+uniform float pixel_scale : hint_range(0.5, 8.0) = 1.04;
 
 float bayer4x4(vec2 cell) {
 	int x = int(mod(floor(cell.x), 4.0));

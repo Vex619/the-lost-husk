@@ -6,6 +6,11 @@ extends LevelController
 
 const HALLUCINATION_DIRECTOR_SCRIPT: Script = preload("res://scripts/systems/hallucination_director.gd")
 const PHANTOM_DIRECTOR_SCRIPT: Script = preload("res://scripts/systems/phantom_director.gd")
+const CINEMATIC_DIRECTOR_SCRIPT: Script = preload("res://scripts/systems/cinematic_director.gd")
+const GRAND_MOMENTS_SCRIPT: Script = preload("res://scripts/systems/grand_moments.gd")
+const LIGHT_TRAIL_MANAGER_SCRIPT: Script = preload("res://scripts/systems/light_trail_manager.gd")
+const X_DIMENSION_DIRECTOR_SCRIPT: Script = preload("res://scripts/systems/x_dimension_director.gd")
+const WORLD_WAKE_SYSTEM_SCRIPT: Script = preload("res://scripts/systems/world_wake_system.gd")
 const MEMORY_WALL_SHADER: Shader = preload("res://shaders/bunker_memory_wall.gdshader")
 const MEMORY_SEEPAGE_TEX: Texture2D = preload("res://assets/art/ch01/murals/bunker_memory_seepage.png")
 const GLITCH_DECAY_SEC: float = 0.24
@@ -31,10 +36,17 @@ var _current_zoom_mult: float = 1.0
 var _gaslighting_stage: int = 0
 
 var _death_timer: float = -1.0
+var _death_in_progress: bool = false
+var _death_overlay: DeathOverlay = null
+var _room_ready_entered: bool = false
 var _jar_flicker_phase: float = 0.0
 var _spore_jar_light: PointLight2D = null
 var _hallucination_director: Node = null
 var _phantom_director: Node = null
+var _cinematic_director: CinematicDirector = null
+var _room_moment_timer: float = 0.16
+var _room_moment_checked: bool = false
+var _p13_hold_checked: bool = false
 
 var _glitch_impulse: float = 0.0
 var _glitch_cooldown: float = 0.0
@@ -86,9 +98,22 @@ const ENEMY_BESTIARY_IDS: Dictionary = {
 	&"SluiceMatriarchBoss": &"sluice_matriarch_boss",
 	&"RatKingBoss": &"rat_king_boss",
 	&"HollowShoebillBoss": &"hollow_shoebill_boss",
+	&"SegmentChoir": &"segment_choir",
+	&"SpikeBuster": &"spike_buster",
+	&"WickLeech": &"wick_leech",
+	&"NullHound": &"null_hound",
+	&"SeamEater": &"seam_eater",
+	&"GriefLantern": &"grief_lantern",
+	&"AshWeaver": &"ash_weaver",
+	&"BellowsMaw": &"bellows_maw",
+	&"HollowDiver": &"hollow_diver",
+	&"BorrowedFace": &"borrowed_face",
+	&"GraveTender": &"grave_tender",
+	&"UnlitChoirBoss": &"unlit_choir_boss",
 }
 
 func _ready() -> void:
+	_room_ready_entered = true
 	GameState.current_room_id = room_id
 	GameState.mark_room_visited(room_id)
 	_record_room_bestiary_sightings()
@@ -99,7 +124,8 @@ func _ready() -> void:
 
 	if player != null:
 		player.set(&"floor_traction_scale", 0.36 if is_icy_terrain else 1.0)
-		player.sanity_drain_paused = is_rest_checkpoint
+		var tutorial_no_drain: bool = (room_id == &"R1" or room_id == &"P1") and not bool(GameState.visited_rooms.get(&"P2", false))
+		player.sanity_drain_paused = is_rest_checkpoint or tutorial_no_drain
 		player.set_hearts(GameState.hearts)
 		player.set_sanity(GameState.sanity)
 		player.set_last_safe_position(player.global_position)
@@ -110,12 +136,22 @@ func _ready() -> void:
 		_player_hud.set_hearts(GameState.hearts, GameState.max_hearts)
 		_player_hud.set_light(GameState.sanity, GameState.max_sanity)
 		_player_hud.set_pebbles(GameState.pebbles, GameState.pebble_box_collected)
+		_player_hud.set_x_dim_state(GameState.x_dim_active, GameState.x_dim_portal_open)
 	if darkness_rect != null:
 		var dark_mat: ShaderMaterial = darkness_rect.material as ShaderMaterial
 		if dark_mat != null:
 			dark_mat.set_shader_parameter(&"max_radius", 0.72 * clampf(tighten_vignette_scale, 0.55, 1.0))
 	_mount_hallucination_director()
 	_mount_phantom_director()
+	_mount_cinematic_director()
+	_mount_light_trail_manager()
+	_mount_x_dimension_director()
+	_mount_world_wake_system()
+	if x_dim_director != null:
+		_x_dim_collapse = x_dim_director.get_xdim_collapse()
+		_grace_grayscale = _x_dim_collapse
+	_update_player_screen_pos()
+	_upload_post_uniforms()
 	_apply_spatial_gaslighting()
 	_apply_moral_bunker_reactivity()
 
@@ -137,6 +173,8 @@ func _ready() -> void:
 		GameState.ability_selection_changed.connect(_on_phase_c_state_changed)
 	if GameState.has_signal(&"corpse_progress_changed") and not GameState.corpse_progress_changed.is_connected(_on_corpse_progress_changed):
 		GameState.corpse_progress_changed.connect(_on_corpse_progress_changed)
+	if GameState.has_signal(&"x_dim_state_changed") and not GameState.x_dim_state_changed.is_connected(_on_room_x_dim_state_changed):
+		GameState.x_dim_state_changed.connect(_on_room_x_dim_state_changed)
 	if player != null:
 		if not player.died.is_connected(_on_player_died):
 			player.died.connect(_on_player_died)
@@ -171,6 +209,47 @@ func _ready() -> void:
 		save_mgr.call(&"request_safe_autosave", &"room_enter")
 
 
+func _exit_tree() -> void:
+	if _death_in_progress:
+		_death_in_progress = false
+		var gs_death: Node = get_node_or_null("/root/GameState")
+		if gs_death != null:
+			gs_death.set(&"death_overlay_active", false)
+	var gs: Node = get_node_or_null("/root/GameState")
+	if gs != null:
+		for sig_pair: Array in [
+			[&"sanity_rewarded", _on_sanity_rewarded],
+			[&"hearts_changed", _on_hearts_changed],
+			[&"pebbles_changed", _on_pebbles_changed],
+			[&"combat_impact", trigger_impact],
+			[&"hyperglitch_triggered", _on_hyperglitch_triggered],
+			[&"shapeshift_form_unlocked", _on_phase_c_state_changed],
+			[&"ability_unlocked", _on_phase_c_state_changed],
+			[&"ability_selection_changed", _on_phase_c_state_changed],
+			[&"corpse_progress_changed", _on_corpse_progress_changed],
+			[&"x_dim_state_changed", _on_room_x_dim_state_changed],
+		]:
+			var sname: StringName = sig_pair[0] as StringName
+			var cb: Callable = sig_pair[1] as Callable
+			if gs.has_signal(sname) and gs.is_connected(sname, cb):
+				gs.disconnect(sname, cb)
+	if _hud_layer != null and is_instance_valid(_hud_layer) and _hud_layer.get_parent() == null:
+		_hud_layer.free()
+	_hud_layer = null
+	if _dialogue_box != null and is_instance_valid(_dialogue_box) and _dialogue_box.get_parent() == null:
+		_dialogue_box.free()
+	_dialogue_box = null
+	if _death_overlay != null and is_instance_valid(_death_overlay) and _death_overlay.get_parent() == null:
+		_death_overlay.free()
+	_death_overlay = null
+	super._exit_tree()
+
+
+func _on_room_x_dim_state_changed(active: bool) -> void:
+	if _player_hud != null:
+		_player_hud.set_x_dim_state(active, GameState.x_dim_portal_open)
+
+
 func _record_room_bestiary_sightings() -> void:
 	var seen_here: Dictionary = {}
 	for ch: Node in get_children():
@@ -193,13 +272,28 @@ func _process(delta: float) -> void:
 	if _intensity_timer <= 0.0:
 		_intensity_timer = 0.15
 		_update_combat_audio_intensity()
-	if enable_zoom_creep and player != null:
-		var prog: float = clampf(player.global_position.x / maxf(room_size.x, 1.0), 0.0, 1.0)
-		var target_mult: float = lerpf(1.0, maxf(zoom_creep_max, 1.0), prog)
-		_current_zoom_mult = lerpf(_current_zoom_mult, target_mult, 1.0 - exp(-maxf(zoom_creep_rate, 0.05) * delta))
-		var cam: Camera2D = player.get_node_or_null("Camera2D") as Camera2D
-		if cam != null:
-			cam.zoom = _base_cam_zoom * _current_zoom_mult
+	if not _room_moment_checked and not GameState.is_transitioning():
+		_room_moment_timer -= delta
+		if _room_moment_timer <= 0.0:
+			_room_moment_checked = true
+			if GRAND_MOMENTS_SCRIPT != null:
+				var entry_spec: Dictionary = GRAND_MOMENTS_SCRIPT.call(&"build_room_entry_moment", self) as Dictionary
+				if not entry_spec.is_empty():
+					play_cinematic_moment(entry_spec)
+	if room_id == &"P13" and not _p13_hold_checked and player != null and player.global_position.x >= 1680.0 and not GameState.cinematic_active:
+		_p13_hold_checked = true
+		if GRAND_MOMENTS_SCRIPT != null:
+			play_cinematic_moment(GRAND_MOMENTS_SCRIPT.call(&"p13_funeral_hold", self) as Dictionary)
+	if player != null and not GameState.cinematic_active:
+		if enable_zoom_creep:
+			var prog: float = clampf(player.global_position.x / maxf(room_size.x, 1.0), 0.0, 1.0)
+			var target_mult: float = lerpf(1.0, maxf(zoom_creep_max, 1.0), prog)
+			_current_zoom_mult = lerpf(_current_zoom_mult, target_mult, 1.0 - exp(-maxf(zoom_creep_rate, 0.05) * delta))
+		var punch_mult: float = get_zoom_punch_mult()
+		if enable_zoom_creep or not is_equal_approx(punch_mult, 1.0):
+			var cam: Camera2D = player.get_node_or_null("Camera2D") as Camera2D
+			if cam != null:
+				cam.zoom = _base_cam_zoom * (_current_zoom_mult * punch_mult)
 	if _spore_jar_light != null:
 		_jar_flicker_phase += delta * 5.3
 		_spore_jar_light.energy = 0.92 + 0.16 * sin(_jar_flicker_phase) + 0.07 * sin(_jar_flicker_phase * 2.9)
@@ -337,6 +431,24 @@ func get_phantom_director() -> Node:
 	return _phantom_director
 
 
+func get_cinematic_director() -> CinematicDirector:
+	return _cinematic_director
+
+
+func play_cinematic_moment(spec: Dictionary) -> bool:
+	if _cinematic_director == null:
+		return false
+	return _cinematic_director.play_moment(spec)
+
+
+func set_hud_cinematic_alpha(alpha: float) -> void:
+	var a: float = clampf(alpha, 0.0, 1.0)
+	if _player_hud != null:
+		_player_hud.modulate.a = a
+	if _boss_bar_root != null:
+		_boss_bar_root.modulate.a = a
+
+
 func get_player_hud() -> PlayerHUD:
 	return _player_hud
 
@@ -424,6 +536,8 @@ func _update_combat_audio_intensity() -> void:
 					raw_intensity = maxf(raw_intensity, 0.65)
 		if player.sanity < 35.0:
 			raw_intensity = maxf(raw_intensity, 0.35 * clampf((35.0 - player.sanity) / 35.0, 0.0, 1.0))
+	if GameState.x_dim_active and x_dim_director != null and x_dim_director.get_transition_beat() == XDimensionDirector.TransitionBeat.ACTIVE_HOSTILE:
+		raw_intensity = maxf(raw_intensity, 0.68)
 	ad.call(&"set_combat_intensity", clampf(raw_intensity, 0.0, 1.0))
 
 
@@ -433,8 +547,9 @@ func _push_horror_uniforms() -> void:
 	var mat: ShaderMaterial = darkness_rect.material as ShaderMaterial
 	if mat == null:
 		return
-	mat.set_shader_parameter(&"glitch_impulse", _glitch_impulse)
-	mat.set_shader_parameter(&"dread_override", _dread_override)
+	var eff_glitch: float = 0.0 if _cinematic_suppress_distortion else _glitch_impulse
+	mat.set_shader_parameter(&"glitch_impulse", eff_glitch)
+	mat.set_shader_parameter(&"dread_override", 0.0 if _cinematic_suppress_distortion else _dread_override)
 	var tier: int = GameState.get_reckoning_tier()
 	var ratio: float = GameState.get_assimilation_ratio()
 	var vein: float = 0.0 if tier <= 0 else lerpf(0.18, 0.92, ratio)
@@ -469,6 +584,52 @@ func _mount_phantom_director() -> void:
 		_phantom_director.call(&"ensure_pursuing_phantom", player.global_position)
 	if is_haunted_zone:
 		show_sorrow_whisper(haunted_warning_text, 4.0)
+
+
+func _mount_cinematic_director() -> void:
+	_cinematic_director = get_node_or_null("CinematicDirector") as CinematicDirector
+	if _cinematic_director == null and CINEMATIC_DIRECTOR_SCRIPT != null:
+		_cinematic_director = CINEMATIC_DIRECTOR_SCRIPT.new() as CinematicDirector
+		_cinematic_director.name = &"CinematicDirector"
+		add_child(_cinematic_director)
+	if _cinematic_director != null:
+		_cinematic_director.setup(self)
+
+
+func _mount_light_trail_manager() -> void:
+	light_trail_manager = get_node_or_null("LightTrailManager") as LightTrailManager
+	if light_trail_manager == null and LIGHT_TRAIL_MANAGER_SCRIPT != null:
+		light_trail_manager = LIGHT_TRAIL_MANAGER_SCRIPT.new() as LightTrailManager
+		light_trail_manager.name = &"LightTrailManager"
+		add_child(light_trail_manager)
+
+
+func _mount_x_dimension_director() -> void:
+	x_dim_director = get_node_or_null("XDimensionDirector") as XDimensionDirector
+	if x_dim_director == null and X_DIMENSION_DIRECTOR_SCRIPT != null:
+		x_dim_director = X_DIMENSION_DIRECTOR_SCRIPT.new() as XDimensionDirector
+		x_dim_director.name = &"XDimensionDirector"
+		add_child(x_dim_director)
+	if x_dim_director != null:
+		x_dim_director.setup(self, player, light_trail_manager)
+
+
+func _mount_world_wake_system() -> void:
+	world_wake_system = get_node_or_null("WorldWakeSystem") as WorldWakeSystem
+	if world_wake_system == null and WORLD_WAKE_SYSTEM_SCRIPT != null:
+		world_wake_system = WORLD_WAKE_SYSTEM_SCRIPT.new() as WorldWakeSystem
+		world_wake_system.name = &"WorldWakeSystem"
+		add_child(world_wake_system)
+	if world_wake_system != null:
+		world_wake_system.setup(self, player, room_size)
+
+
+func get_light_trail_manager() -> LightTrailManager:
+	return light_trail_manager
+
+
+func get_x_dimension_director() -> XDimensionDirector:
+	return x_dim_director
 
 
 func _on_player_shapeshifted(_form: StringName) -> void:
@@ -725,86 +886,97 @@ func _set_all_eyes_unblinking(node: Node) -> void:
 
 
 func _ensure_hud_overlay() -> void:
-	if _hud_layer != null:
-		return
-	_hud_layer = CanvasLayer.new()
-	_hud_layer.name = &"RoomHudLayer"
-	_hud_layer.layer = 12
-	add_child(_hud_layer)
+	if _hud_layer == null:
+		_hud_layer = CanvasLayer.new()
+		_hud_layer.name = &"RoomHudLayer"
+		_hud_layer.layer = 12
 
-	_player_hud = PlayerHUD.new()
-	_player_hud.name = &"PlayerHUD"
-	_hud_layer.add_child(_player_hud)
+		_player_hud = PlayerHUD.new()
+		_player_hud.name = &"PlayerHUD"
+		_hud_layer.add_child(_player_hud)
 
-	if _dialogue_box == null:
-		_dialogue_box = DialogueBox.new()
-		_dialogue_box.name = &"DialogueBox"
-		add_child(_dialogue_box)
+		if _dialogue_box == null:
+			_dialogue_box = DialogueBox.new()
+			_dialogue_box.name = &"DialogueBox"
 
-	_toast_label = _make_hud_label(&"ToastLabel", 0.12, 0.20, 18, Color(0.227, 1.0, 0.612, 1.0))
-	_title_label = _make_hud_label(&"BossTitleLabel", 0.05, 0.12, 20, Color(0.84, 0.88, 0.85, 1.0))
-	_whisper_label = _make_hud_label(&"SorrowWhisperLabel", 0.80, 0.88, 17, Color(0.76, 0.82, 0.79, 1.0))
+		if _death_overlay == null:
+			_death_overlay = DeathOverlay.new()
+			_death_overlay.name = &"DeathOverlay"
+			if not _death_overlay.finished.is_connected(_on_death_overlay_finished):
+				_death_overlay.finished.connect(_on_death_overlay_finished)
 
-	_boss_bar_root = Control.new()
-	_boss_bar_root.name = &"BossHealthBar"
-	_boss_bar_root.anchor_left = 0.24
-	_boss_bar_root.anchor_right = 0.76
-	_boss_bar_root.anchor_top = 0.905
-	_boss_bar_root.anchor_bottom = 0.965
-	_boss_bar_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_boss_bar_root.visible = false
-	_hud_layer.add_child(_boss_bar_root)
+		_toast_label = _make_hud_label(&"ToastLabel", 0.12, 0.20, 18, Color(0.227, 1.0, 0.612, 1.0))
+		_title_label = _make_hud_label(&"BossTitleLabel", 0.05, 0.12, 20, Color(0.84, 0.88, 0.85, 1.0))
+		_whisper_label = _make_hud_label(&"SorrowWhisperLabel", 0.80, 0.88, 17, Color(0.76, 0.82, 0.79, 1.0))
 
-	_boss_bar_name = Label.new()
-	_boss_bar_name.name = &"BossBarName"
-	_boss_bar_name.anchor_left = 0.0
-	_boss_bar_name.anchor_right = 1.0
-	_boss_bar_name.anchor_top = 0.0
-	_boss_bar_name.anchor_bottom = 0.56
-	_boss_bar_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_boss_bar_name.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
-	_boss_bar_name.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_boss_bar_name.add_theme_font_size_override(&"font_size", 14)
-	_boss_bar_name.add_theme_color_override(&"font_color", Color(0.490, 0.522, 0.482, 1.0)) # #7D857B
-	_boss_bar_name.add_theme_color_override(&"font_outline_color", Color(0.016, 0.012, 0.020, 1.0)) # #040305
-	_boss_bar_name.add_theme_constant_override(&"outline_size", 3)
-	_boss_bar_root.add_child(_boss_bar_name)
+		_boss_bar_root = Control.new()
+		_boss_bar_root.name = &"BossHealthBar"
+		_boss_bar_root.anchor_left = 0.24
+		_boss_bar_root.anchor_right = 0.76
+		_boss_bar_root.anchor_top = 0.905
+		_boss_bar_root.anchor_bottom = 0.965
+		_boss_bar_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_boss_bar_root.visible = false
+		_hud_layer.add_child(_boss_bar_root)
 
-	var bar_border := ColorRect.new()
-	bar_border.name = &"BossBarBorder"
-	bar_border.color = Color(0.016, 0.012, 0.020, 0.95) # #040305
-	bar_border.anchor_left = 0.0
-	bar_border.anchor_right = 1.0
-	bar_border.anchor_top = 0.62
-	bar_border.anchor_bottom = 0.62
-	bar_border.offset_top = 0.0
-	bar_border.offset_bottom = 12.0
-	bar_border.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_boss_bar_root.add_child(bar_border)
+		_boss_bar_name = Label.new()
+		_boss_bar_name.name = &"BossBarName"
+		_boss_bar_name.anchor_left = 0.0
+		_boss_bar_name.anchor_right = 1.0
+		_boss_bar_name.anchor_top = 0.0
+		_boss_bar_name.anchor_bottom = 0.56
+		_boss_bar_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_boss_bar_name.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+		_boss_bar_name.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_boss_bar_name.add_theme_font_size_override(&"font_size", 14)
+		_boss_bar_name.add_theme_color_override(&"font_color", Color(0.490, 0.522, 0.482, 1.0)) # #7D857B
+		_boss_bar_name.add_theme_color_override(&"font_outline_color", Color(0.016, 0.012, 0.020, 1.0)) # #040305
+		_boss_bar_name.add_theme_constant_override(&"outline_size", 3)
+		_boss_bar_root.add_child(_boss_bar_name)
 
-	var bar_track := ColorRect.new()
-	bar_track.name = &"BossBarTrack"
-	bar_track.color = Color(0.090, 0.039, 0.059, 0.96) # #170A0F
-	bar_track.anchor_left = 0.0
-	bar_track.anchor_right = 1.0
-	bar_track.anchor_top = 0.0
-	bar_track.anchor_bottom = 1.0
-	bar_track.offset_left = 1.0
-	bar_track.offset_right = -1.0
-	bar_track.offset_top = 1.0
-	bar_track.offset_bottom = -1.0
-	bar_track.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	bar_border.add_child(bar_track)
+		var bar_border := ColorRect.new()
+		bar_border.name = &"BossBarBorder"
+		bar_border.color = Color(0.016, 0.012, 0.020, 0.95) # #040305
+		bar_border.anchor_left = 0.0
+		bar_border.anchor_right = 1.0
+		bar_border.anchor_top = 0.62
+		bar_border.anchor_bottom = 0.62
+		bar_border.offset_top = 0.0
+		bar_border.offset_bottom = 12.0
+		bar_border.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_boss_bar_root.add_child(bar_border)
 
-	_boss_bar_fill = ColorRect.new()
-	_boss_bar_fill.name = &"BossBarFill"
-	_boss_bar_fill.color = Color(0.651, 0.204, 0.204, 1.0) # #A63434
-	_boss_bar_fill.anchor_left = 0.0
-	_boss_bar_fill.anchor_right = 1.0
-	_boss_bar_fill.anchor_top = 0.0
-	_boss_bar_fill.anchor_bottom = 1.0
-	_boss_bar_fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	bar_track.add_child(_boss_bar_fill)
+		var bar_track := ColorRect.new()
+		bar_track.name = &"BossBarTrack"
+		bar_track.color = Color(0.090, 0.039, 0.059, 0.96) # #170A0F
+		bar_track.anchor_left = 0.0
+		bar_track.anchor_right = 1.0
+		bar_track.anchor_top = 0.0
+		bar_track.anchor_bottom = 1.0
+		bar_track.offset_left = 1.0
+		bar_track.offset_right = -1.0
+		bar_track.offset_top = 1.0
+		bar_track.offset_bottom = -1.0
+		bar_track.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		bar_border.add_child(bar_track)
+
+		_boss_bar_fill = ColorRect.new()
+		_boss_bar_fill.name = &"BossBarFill"
+		_boss_bar_fill.color = Color(0.651, 0.204, 0.204, 1.0) # #A63434
+		_boss_bar_fill.anchor_left = 0.0
+		_boss_bar_fill.anchor_right = 1.0
+		_boss_bar_fill.anchor_top = 0.0
+		_boss_bar_fill.anchor_bottom = 1.0
+		_boss_bar_fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		bar_track.add_child(_boss_bar_fill)
+
+	if _room_ready_entered:
+		if _hud_layer != null and _hud_layer.get_parent() == null:
+			add_child(_hud_layer)
+		if _dialogue_box != null and _dialogue_box.get_parent() == null:
+			add_child(_dialogue_box)
+		if _death_overlay != null and _death_overlay.get_parent() == null:
+			add_child(_death_overlay)
 
 
 func _make_hud_label(lbl_name: StringName, top_a: float, bot_a: float, font_sz: int, col: Color) -> Label:
@@ -893,13 +1065,40 @@ func _on_sanity_rewarded(amount: float) -> void:
 		player.set_hearts(GameState.hearts)
 
 
+func get_death_overlay() -> DeathOverlay:
+	return _death_overlay
+
+
 func _on_player_died() -> void:
+	if _death_in_progress:
+		return
+	_death_in_progress = true
+	var ui: Node = get_node_or_null("/root/UIManager")
+	if ui != null and ui.has_method(&"clear_stack"):
+		ui.call(&"clear_stack", false)
 	GameState.record_player_death()
-	trigger_hyperglitch(1.0, true)
+	GameState.death_overlay_active = true
+	trigger_hyperglitch(0.65 if GameState.reduce_flashing else 1.0, true)
+	add_camera_trauma(0.45 if GameState.reduce_flashing else 0.75)
 	var ad: Node = get_node_or_null("/root/AudioDirector")
 	if ad != null:
-		ad.call(&"play_psycho", &"flatline_sag", -5.0)
-	_death_timer = respawn_delay
+		if ad.has_method(&"play_death_toll"):
+			ad.call(&"play_death_toll")
+		else:
+			ad.call(&"play_psycho", &"flatline_sag", -5.0)
+	_ensure_hud_overlay()
+	if _death_overlay != null:
+		_death_overlay.show_death_quote(DeathQuotes.next_quote())
+	else:
+		_death_timer = respawn_delay
+
+
+func _on_death_overlay_finished() -> void:
+	if not _death_in_progress:
+		return
+	_death_in_progress = false
+	GameState.death_overlay_active = false
+	GameState.reset_for_respawn()
 
 
 func _place_player_at_spawn() -> void:

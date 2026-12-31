@@ -7,6 +7,8 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/sanity_overlay.tscn" id="5_overlay"]
 [ext_resource type="PackedScene" path="res://scenes/world/sanity_pickup.tscn" id="6_pickup"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/briar_stalker.tscn" id="7_stalker"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/guard_enemy.tscn" id="scene_guard"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/scientist_enemy.tscn" id="scene_sci"]
 [ext_resource type="Script" path="res://scripts/world/pixel_backdrop.gd" id="pb_backdrop"]
 [ext_resource type="Script" path="res://scripts/world/bunker_atmosphere.gd" id="ba_atmo"]
 [ext_resource type="Script" path="res://scripts/environment/rot_prop.gd" id="rot_prop"]
@@ -18,6 +20,9 @@
 [ext_resource type="Texture2D" path="res://assets/art/ch01/prison/p11_gill_sac_anomaly.png" id="tex_gill_sac"]
 [ext_resource type="Texture2D" path="res://assets/art/ch01/lab/specimen_jar_boil.png" id="tex_jar"]
 [ext_resource type="Texture2D" path="res://assets/art/ch01/lab/surgical_hooks_boil.png" id="tex_hooks"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/null_hound.tscn" id="xdim_null_hound"]
+[ext_resource type="Script" path="res://scripts/puzzles/brittle_conduit.gd" id="pz_brittle_conduit"]
+[ext_resource type="Script" path="res://scripts/world/hidden_cache.gd" id="pz_hidden_cache"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
 size = Vector2(2000, 80)
@@ -202,6 +207,12 @@ position = Vector2(1020, 719)
 [node name="Stalker2" parent="." instance=ExtResource("7_stalker")]
 position = Vector2(1420, 719)
 
+[node name="GuardPatrol" parent="." instance=ExtResource("scene_guard")]
+position = Vector2(1580, 719)
+
+[node name="ScientistPatrol" parent="." instance=ExtResource("scene_sci")]
+position = Vector2(1090, 531)
+
 [node name="ToP19" type="Area2D" parent="."]
 position = Vector2(30, 640)
 script = ExtResource("3_door")
@@ -232,3 +243,24 @@ position = Vector2(1820, 719)
 position = Vector2(180, 719)
 
 [node name="SanityOverlay" parent="." instance=ExtResource("5_overlay")]
+
+[node name="NullHound0" parent="." instance=ExtResource("xdim_null_hound")]
+position = Vector2(860, 719)
+
+[node name="BrittleConduitP20" type="StaticBody2D" parent="."]
+position = Vector2(1740, 656)
+script = ExtResource("pz_brittle_conduit")
+conduit_size = Vector2(44, 128)
+broken_flag = &"p20_conduit_broken"
+accept_enemy_charge = true
+accept_mole_tremor = true
+
+[node name="HiddenCacheP20Conduit" type="Area2D" parent="."]
+position = Vector2(1740, 690)
+script = ExtResource("pz_hidden_cache")
+cache_id = "p20_conduit_cache"
+required_flag = &"p20_conduit_broken"
+pebble_reward = 3
+sanity_reward = 25.0
+heart_reward = 0
+whisper_text = "The conduit shatters under heavy rush, exposing the maintenance alcove."

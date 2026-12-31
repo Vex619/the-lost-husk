@@ -790,6 +790,7 @@ func _enter_state(state: State) -> void:
 			if _stepper != null:
 				_stepper.set_locked_frame(3)
 			_spawn_sonic_ring()
+			_spawn_sonic_lightning()
 			GameState.emit_hyperglitch(0.55)
 			_room_trauma(0.65)
 			_play_psycho(&"shoebill_sonic_scream", -3.0, _rng.randf_range(0.96, 1.04))
@@ -837,10 +838,14 @@ func _enter_state(state: State) -> void:
 				_stepper.step_fps = _base_step_fps()
 				_stepper.set_locked_frame(6)
 			_spawn_slash_arc()
+			_spawn_wing_sever_lightning()
 			_spawn_severed_wing_debris(false, false)
 			_play_sfx(&"shoebill_wing_sever", -2.0, 0.02)
 			GameState.emit_hyperglitch(1.0)
 			_room_trauma(1.0)
+			var sever_room: Node = get_parent()
+			if sever_room != null and sever_room.has_method(&"play_cinematic_moment"):
+				sever_room.call(&"play_cinematic_moment", GrandMoments.shoebill_wing_sever(self))
 		State.CRASH_LAND:
 			_stagger_locked = false
 			velocity = Vector2(0.0, maxf(velocity.y, 220.0))
@@ -1200,6 +1205,7 @@ func _state_final_stomp(delta: float) -> void:
 	if absf(global_position.y - FLOOR_Y) > 0.1:
 		global_position.y = FLOOR_Y
 		reset_physics_interpolation()
+		_notify_arena_machinery(global_position, 320.0)
 	velocity = Vector2.ZERO
 	if _resolve_final_stomp():
 		return
@@ -1301,11 +1307,17 @@ func _state_crash_land(delta: float) -> void:
 		_play_sfx(&"bulkhead_slam", -2.0, 0.03)
 		_room_trauma(0.9)
 		_spawn_concrete_chips(global_position + Vector2(0.0, -8.0), 8)
+		_spawn_crash_land_lightning()
+		_notify_arena_machinery(global_position, 360.0)
 		_finalize_phase_two_swap()
 		transition_to(State.GROUND_STALK)
 
 
 func _state_ground_stalk(delta: float) -> void:
+	if GameState.cinematic_active:
+		velocity.x = move_toward(velocity.x, 0.0, 900.0 * delta)
+		_face_player()
+		return
 	_face_player()
 	velocity.x = _facing * ground_speed * _tempo()
 	_state_timer -= delta
@@ -1337,12 +1349,23 @@ func _state_beak_guillotine(delta: float) -> void:
 		GameState.emit_combat_impact(global_position + Vector2(_facing * 72.0, -16.0), 0.038, 0.022, 0.16, 13.0, 0.07)
 		_play_sfx(&"bulkhead_slam", -3.0, 0.04)
 		_spawn_ground_waves()
+		_notify_arena_machinery(global_position + Vector2(_facing * 72.0, 0.0), 280.0)
 		if _player != null and _hit_cooldown <= 0.0 and not _player.is_hurt_invulnerable():
 			if absf(_player.global_position.x - (global_position.x + _facing * 70.0)) <= 125.0 and _player.global_position.y >= FLOOR_Y - 120.0:
 				_hit_cooldown = 0.90
 				_player.take_heart_damage(1, global_position, 0.0, true)
 	if _state_timer <= 0.0:
 		transition_to(State.RECOVER)
+
+
+func _notify_arena_machinery(impact_pos: Vector2, radius: float = 280.0) -> void:
+	if not is_inside_tree() or get_tree() == null:
+		return
+	for node: Node in get_tree().get_nodes_in_group(&"brittle_conduit"):
+		if node != null and is_instance_valid(node) and node.get_parent() == get_parent() and node is Node2D:
+			var n2 := node as Node2D
+			if n2.global_position.distance_to(impact_pos) <= radius and node.has_method(&"apply_heavy_impact"):
+				node.call(&"apply_heavy_impact", &"boss_attack", impact_pos)
 
 
 func _state_snap_combo(delta: float) -> void:
@@ -1646,6 +1669,71 @@ func _spawn_concrete_chips(origin: Vector2, count: int) -> void:
 	if room == null:
 		return
 	_vfx_call(&"spawn_debris_burst", [room, origin, count])
+
+
+func _spawn_sonic_lightning() -> void:
+	var room: Node = get_parent()
+	if room == null:
+		return
+	var beak: Vector2 = global_position + Vector2(_facing * 32.0, -140.0)
+	var offsets: Array[Vector2] = [
+		Vector2(_facing * 245.0, -108.0),
+		Vector2(_facing * 265.0, 92.0),
+		Vector2(-_facing * 215.0, -82.0),
+	]
+	for off: Vector2 in offsets:
+		var tip := Vector2(
+			clampf(beak.x + off.x, LEFT_WALL_X - 40.0, RIGHT_WALL_X + 40.0),
+			clampf(beak.y + off.y, CEIL_Y + 8.0, FLOOR_Y - 8.0)
+		)
+		CombatVfx.spawn_lightning_arc(room, beak, tip, Color("#C93636"), Color("#D8E4DE"), 0.34, 3.0, 8)
+	CombatVfx.pulse_room_fog_light(room, global_position + Vector2(0.0, -48.0), 0.95, 560.0, Color("#C93636"), 5.5)
+
+
+func _spawn_wing_sever_lightning() -> void:
+	var room: Node = get_parent()
+	if room == null:
+		return
+	var wing_pos: Vector2 = global_position + Vector2(-46.0, -144.0)
+	var ceil_offsets: PackedFloat32Array = PackedFloat32Array([-210.0, -76.0, 82.0, 204.0])
+	var target_offsets: Array[Vector2] = [
+		Vector2(-14.0, -10.0),
+		Vector2(-4.0, 4.0),
+		Vector2(10.0, -6.0),
+		Vector2(18.0, 8.0),
+	]
+	var glow_cols: Array[Color] = [
+		Color("#C93636"),
+		Color("#38F5FF"),
+		Color("#D85A5E"),
+		Color("#38F5FF"),
+	]
+	var core_cols: Array[Color] = [
+		Color("#E8F8F4"),
+		Color("#E8F8F4"),
+		Color("#D8E4DE"),
+		Color("#E8F8F4"),
+	]
+	for i in range(4):
+		var start_p := Vector2(
+			clampf(wing_pos.x + ceil_offsets[i], LEFT_WALL_X, RIGHT_WALL_X),
+			CEIL_Y + 8.0 + float(i % 2) * 12.0
+		)
+		CombatVfx.spawn_lightning_arc(room, start_p, wing_pos + target_offsets[i], glow_cols[i], core_cols[i], 0.48, 3.0, 8)
+	CombatVfx.pulse_room_fog_light(room, global_position + Vector2(0.0, -40.0), 1.15, 680.0, Color("#D85A5E"), 4.2)
+
+
+func _spawn_crash_land_lightning() -> void:
+	var room: Node = get_parent()
+	if room == null:
+		return
+	var left_from: Vector2 = global_position + Vector2(-18.0, -8.0)
+	var left_to := Vector2(maxf(LEFT_WALL_X, global_position.x - 240.0), FLOOR_Y - 12.0)
+	var right_from: Vector2 = global_position + Vector2(18.0, -8.0)
+	var right_to := Vector2(minf(RIGHT_WALL_X, global_position.x + 240.0), FLOOR_Y - 12.0)
+	CombatVfx.spawn_lightning_arc(room, left_from, left_to, Color("#7D857B"), Color("#E8F8F4"), 0.32, 3.0, 8)
+	CombatVfx.spawn_lightning_arc(room, right_from, right_to, Color("#7D857B"), Color("#E8F8F4"), 0.32, 3.0, 8)
+	CombatVfx.pulse_room_fog_light(room, global_position, 0.85, 480.0, Color("#7D857B"), 6.0)
 
 
 func _update_projectiles(delta: float) -> void:

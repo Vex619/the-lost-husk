@@ -34,6 +34,10 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if not visible or _visual == null:
 		return
+	if GameState.x_dim_active:
+		if _light != null:
+			_light.energy = 0.12
+		return
 	_bob_phase += delta * 2.8
 	_visual.position.y = _base_y + sin(_bob_phase) * 4.5
 	if _light != null:
@@ -60,6 +64,8 @@ func _on_flag_changed(flag: StringName, value: bool) -> void:
 
 func _on_body_entered(body: Node2D) -> void:
 	if not (body is PlayerFSM):
+		return
+	if GameState.x_dim_active:
 		return
 	var player: PlayerFSM = body as PlayerFSM
 	if not pickup_id.is_empty():

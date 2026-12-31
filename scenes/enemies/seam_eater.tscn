@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/seam_eater.gd" id="1_seam"]
+[ext_resource type="Texture2D" path="res://assets/art/ch01/xdim/seam_eater_sheet.png" id="2_tex"]
+[ext_resource type="Script" path="res://scripts/components/uncanny_stepper.gd" id="3_stepper"]
+[ext_resource type="Script" path="res://scripts/resources/enemy_stats.gd" id="4_stats"]
+
+[sub_resource type="Resource" id="Resource_seam_eater_stats"]
+script = ExtResource("4_stats")
+max_hp = 65.0
+move_speed = 135.0
+sanity_reward = 15.0
+telegraph_time = 0.5
+recover_time = 0.55
+step_fps = 5.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_seam_eater"]
+size = Vector2(66, 26)
+
+[node name="SeamEater" type="CharacterBody2D"]
+motion_mode = 1
+script = ExtResource("1_seam")
+stats = SubResource("Resource_seam_eater_stats")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -14)
+texture = ExtResource("2_tex")
+hframes = 6
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -13)
+shape = SubResource("RectangleShape2D_seam_eater")
+
+[node name="UncannyStepper" type="Node" parent="." node_paths=PackedStringArray("target_sprite")]
+script = ExtResource("3_stepper")
+target_sprite = NodePath("../Sprite2D")
+step_fps = 5.0
+jitter_px = 1.0
+dissolve_duration = 0.55

@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/wick_leech.gd" id="1_leech"]
+[ext_resource type="Texture2D" path="res://assets/art/ch01/xdim/wick_leech_sheet.png" id="2_tex"]
+[ext_resource type="Script" path="res://scripts/components/uncanny_stepper.gd" id="3_stepper"]
+[ext_resource type="Script" path="res://scripts/resources/enemy_stats.gd" id="4_stats"]
+
+[sub_resource type="Resource" id="Resource_wick_leech_stats"]
+script = ExtResource("4_stats")
+max_hp = 55.0
+move_speed = 160.0
+sanity_reward = 14.0
+telegraph_time = 0.45
+recover_time = 0.65
+step_fps = 4.5
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_wick_leech"]
+radius = 16.0
+height = 58.0
+
+[node name="WickLeech" type="CharacterBody2D"]
+motion_mode = 1
+script = ExtResource("1_leech")
+stats = SubResource("Resource_wick_leech_stats")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("2_tex")
+hframes = 6
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_wick_leech")
+
+[node name="UncannyStepper" type="Node" parent="." node_paths=PackedStringArray("target_sprite")]
+script = ExtResource("3_stepper")
+target_sprite = NodePath("../Sprite2D")
+step_fps = 4.5
+jitter_px = 1.2
+dissolve_duration = 0.55

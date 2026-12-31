@@ -32,6 +32,9 @@
 
 [ext_resource type="Texture2D" path="res://assets/art/ch01/biomes/cistern_sluice_bg.png" id="tex_oxblood_bg"]
 [ext_resource type="PackedScene" path="res://scenes/world/rest_checkpoint.tscn" id="scene_rest"]
+[ext_resource type="Script" path="res://scripts/puzzles/counterweight_plate.gd" id="pz_counterweight"]
+[ext_resource type="Script" path="res://scripts/puzzles/puzzle_weight_prop.gd" id="pz_weight_prop"]
+[ext_resource type="Script" path="res://scripts/world/hidden_cache.gd" id="pz_hidden_cache"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
 size = Vector2(1440, 80)
@@ -63,6 +66,9 @@ size = Vector2(260, 40)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_door"]
 size = Vector2(60, 160)
 
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p3_gate"]
+size = Vector2(36, 104)
 [node name="Room" type="Node2D" node_paths=PackedStringArray("player", "darkness_rect")]
 script = ExtResource("1_room")
 player = NodePath("Player")
@@ -288,3 +294,50 @@ position = Vector2(1260, 1019)
 position = Vector2(180, 319)
 
 [node name="SanityOverlay" parent="." instance=ExtResource("5_overlay")]
+
+[node name="DrainageGate" type="StaticBody2D" parent="."]
+position = Vector2(900, 968)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DrainageGate"]
+shape = SubResource("RectangleShape2D_p3_gate")
+
+[node name="Bars" type="ColorRect" parent="DrainageGate"]
+offset_left = -18.0
+offset_top = -52.0
+offset_right = 18.0
+offset_bottom = 52.0
+color = Color(0.28, 0.30, 0.32, 1)
+
+[node name="DrainagePlate" type="Area2D" parent="."]
+position = Vector2(720, 1019)
+script = ExtResource("pz_counterweight")
+required_weight = 1.0
+linked_flag = &"p3_drain_gate_open"
+linked_gate_path = NodePath("../DrainageGate")
+gate_open_offset = Vector2(0, -104)
+
+[node name="DrainageCorpse" type="CharacterBody2D" parent="."]
+position = Vector2(720, 1002)
+script = ExtResource("pz_weight_prop")
+is_consumable_corpse = true
+corpse_type = &"roach"
+weight_units = 1.0
+pushable = false
+
+[node name="DrainageCrate" type="CharacterBody2D" parent="."]
+position = Vector2(520, 1002)
+script = ExtResource("pz_weight_prop")
+is_consumable_corpse = false
+weight_units = 1.0
+pushable = true
+track_half_span = 260.0
+
+[node name="HiddenCacheP3Drain" type="Area2D" parent="."]
+position = Vector2(995, 990)
+script = ExtResource("pz_hidden_cache")
+cache_id = "p3_drain_cache"
+required_flag = &"p3_drain_gate_open"
+pebble_reward = 3
+sanity_reward = 25.0
+heart_reward = 0
+whisper_text = "Weight holds the drain gate open — corpse or steel."

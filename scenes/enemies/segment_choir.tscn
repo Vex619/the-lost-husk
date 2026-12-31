@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/segment_choir.gd" id="1_choir"]
+[ext_resource type="Texture2D" path="res://assets/art/ch01/xdim/segment_choir_sheet.png" id="2_tex"]
+[ext_resource type="Script" path="res://scripts/components/uncanny_stepper.gd" id="3_stepper"]
+[ext_resource type="Script" path="res://scripts/resources/enemy_stats.gd" id="4_stats"]
+
+[sub_resource type="Resource" id="Resource_segment_choir_stats"]
+script = ExtResource("4_stats")
+max_hp = 75.0
+move_speed = 185.0
+sanity_reward = 16.0
+telegraph_time = 0.55
+recover_time = 0.65
+step_fps = 4.5
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_segment_choir"]
+size = Vector2(76, 40)
+
+[node name="SegmentChoir" type="CharacterBody2D"]
+motion_mode = 1
+script = ExtResource("1_choir")
+stats = SubResource("Resource_segment_choir_stats")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("2_tex")
+hframes = 6
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_segment_choir")
+
+[node name="UncannyStepper" type="Node" parent="." node_paths=PackedStringArray("target_sprite")]
+script = ExtResource("3_stepper")
+target_sprite = NodePath("../Sprite2D")
+step_fps = 4.5
+jitter_px = 1.2
+dissolve_duration = 0.55

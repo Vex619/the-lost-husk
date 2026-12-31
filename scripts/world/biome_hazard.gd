@@ -60,6 +60,8 @@ const COL_BONE: Color = Color("#D8E4DE")
 @export var light_drain_rate: float = 14.0
 
 var _phase_time: float = 0.0
+var _valve_paused: bool = false
+var _base_push_vector: Vector2 = Vector2.ZERO
 var _spore_cd: float = 0.0
 var _eclipse_trauma_cd: float = 0.0
 var _sfx_cd: float = 0.0
@@ -71,6 +73,7 @@ var _overlapping_players: Array[Node2D] = []
 
 
 func _ready() -> void:
+	_base_push_vector = push_vector
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	monitoring = true
 	collision_layer = 0
@@ -115,7 +118,23 @@ func _physics_process(delta: float) -> void:
 		idx -= 1
 
 
+func set_valve_paused(paused: bool) -> void:
+	_valve_paused = paused
+	queue_redraw()
+
+
+func is_valve_paused() -> bool:
+	return _valve_paused
+
+
+func set_push_reversed(reversed: bool) -> void:
+	push_vector = -_base_push_vector if reversed else _base_push_vector
+	queue_redraw()
+
+
 func is_hazard_active() -> bool:
+	if _valve_paused:
+		return false
 	var period: float = maxf(cycle_period, 0.1)
 	var t: float = fposmod(_phase_time + phase_offset, period)
 	var active_start: float = maxf(period - active_window, 0.0)
@@ -123,6 +142,8 @@ func is_hazard_active() -> bool:
 
 
 func is_telegraphing() -> bool:
+	if _valve_paused:
+		return false
 	var period: float = maxf(cycle_period, 0.1)
 	var t: float = fposmod(_phase_time + phase_offset, period)
 	var active_start: float = maxf(period - active_window, 0.0)

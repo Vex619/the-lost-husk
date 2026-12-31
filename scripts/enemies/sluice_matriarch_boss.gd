@@ -43,6 +43,7 @@ var _facing: float = -1.0
 var _hit_cooldown: float = 0.0
 var _aggroed: bool = false
 var _attack_cycle: int = 0
+var _intro_played: bool = false
 var _tick_timer: float = 14.0
 var _player: PlayerFSM = null
 var _active_ticks: Array[Node] = []
@@ -182,7 +183,8 @@ func _enter_state(state: State) -> void:
 			if _stepper != null:
 				_stepper.set_cycle(PackedInt32Array([0, 1]))
 		State.PULSE_STALK:
-			_state_timer = 0.85
+			_state_timer = 1.15 if _intro_played else 0.85
+			_intro_played = false
 			_face_player()
 			_set_tint(Color(1.0, 1.0, 1.0, 1.0))
 			if _stepper != null:
@@ -372,16 +374,18 @@ func _begin_aggro() -> void:
 		return
 	_aggroed = true
 	_set_doors_locked(true)
-	var ad: Node = get_node_or_null("/root/AudioDirector")
-	if ad != null:
-		ad.call(&"play_psycho", &"bowed_metal_sting", -5.0)
-		ad.call(&"play_sfx", &"bulkhead_slam", -5.0, 0.03)
 	var room: Node = get_parent()
-	if room != null:
-		if room.has_method(&"show_boss_title"):
+	if room != null and room.has_method(&"play_cinematic_moment"):
+		_intro_played = bool(room.call(&"play_cinematic_moment", GrandMoments.boss_matriarch(self)))
+	if not _intro_played:
+		var ad: Node = get_node_or_null("/root/AudioDirector")
+		if ad != null:
+			ad.call(&"play_psycho", &"bowed_metal_sting", -5.0)
+			ad.call(&"play_sfx", &"bulkhead_slam", -5.0, 0.03)
+		if room != null and room.has_method(&"show_boss_title"):
 			room.call(&"show_boss_title", TITLE_CARD, 3.2)
-		if room.has_method(&"show_boss_health"):
-			room.call(&"show_boss_health", TITLE_CARD, health, max_health)
+	if room != null and room.has_method(&"show_boss_health"):
+		room.call(&"show_boss_health", TITLE_CARD, health, max_health)
 
 
 func _set_doors_locked(locked: bool) -> void:

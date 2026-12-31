@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/x_dim_portal.gd" id="1_portal"]
+[ext_resource type="Texture2D" path="res://assets/art/ch01/xdim/x_dim_portal_sheet.png" id="2_tex"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_portal"]
+size = Vector2(84, 128)
+
+[sub_resource type="Gradient" id="Gradient_portal"]
+colors = PackedColorArray(1, 1, 1, 0.96, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_portal"]
+gradient = SubResource("Gradient_portal")
+width = 160
+height = 160
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[node name="XDimensionPortal" type="Area2D"]
+script = ExtResource("1_portal")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -64)
+texture = ExtResource("2_tex")
+hframes = 4
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+position = Vector2(0, -64)
+color = Color(0.55, 1, 0.84, 1)
+energy = 1.25
+texture = SubResource("GradientTexture2D_portal")
+texture_scale = 3.2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -64)
+shape = SubResource("RectangleShape2D_portal")

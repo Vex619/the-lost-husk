@@ -41,7 +41,7 @@ const ANIM_STRIPS: Dictionary[StringName, Array] = {
 	&"death": ["res://assets/player/death.png", 3, 7.0, false],
 }
 
-const FRAME_SIZE: int = 80
+const FRAME_SIZE: int = 160
 const SURFACE_TYPES: Array[StringName] = [
 	&"stone",
 	&"tile",
@@ -76,6 +76,8 @@ const PEBBLE_SCRIPT: Script = preload("res://scripts/player/pebble_projectile.gd
 const SHAPESHIFT_CONTROLLER_SCRIPT: Script = preload("res://scripts/player/shapeshift_controller.gd")
 const ABILITY_CONTROLLER_SCRIPT: Script = preload("res://scripts/player/ability_controller.gd")
 const COMBAT_VFX_SCRIPT: Script = preload("res://scripts/systems/combat_vfx.gd")
+const ACTOR_RIM_SHADER: Shader = preload("res://shaders/actor_rim_light.gdshader")
+const DIEGETIC_ARC_SHADER: Shader = preload("res://shaders/diegetic_arc_hud.gdshader")
 const PARRY_WARD_TEX_PATH: String = "res://assets/art/ch01/vfx/parry_ward_sheet.png"
 
 signal state_changed(previous_state: State, new_state: State)
@@ -84,6 +86,7 @@ signal hearts_changed(current_hearts: int, max_hearts: int)
 signal grace_state_changed(active: bool, remaining_sec: float)
 signal heal_progress_changed(progress: float, active: bool)
 signal parry_state_changed(active: bool)
+signal parry_deflected(origin: Vector2, dir: Vector2, is_cyan: bool)
 signal pebble_thrown(pebble: Node2D)
 signal melee_attack_triggered(slash_direction: Vector2)
 signal shard_attack_triggered(facing_direction: float)
@@ -107,6 +110,11 @@ const COYOTE_TICKS: int = 6
 @export var wall_probe_distance: float = 4.0
 @export var max_fall_speed: float = 960.0
 @export var corner_correction_px: float = 8.0
+@export var float_fall_speed: float = 120.0
+@export var float_brake_accel: float = 2600.0
+@export var float_horizontal_speed: float = 285.0
+@export var float_air_acceleration: float = 1450.0
+@export var float_neutral_drag: float = 1750.0
 
 @export_group("Timers")
 @export var attack_duration: float = 0.50
@@ -156,6 +164,7 @@ var is_parrying: bool = false
 var last_safe_position: Vector2 = Vector2.ZERO
 var lantern_energy_scale: float = 1.0
 var floor_traction_scale: float = 1.0
+var is_floating: bool = false
 
 var _attack_timer: float = 0.0
 var _attack_cooldown_timer: float = 0.0
@@ -176,6 +185,7 @@ var _ability_controller: Node = null
 var _last_nearby_corpse_type: StringName = &""
 var _safe_pos_timer: float = 0.0
 var _hurt_invuln_timer: float = 0.0
+var _cinematic_grace_timer: float = 0.0
 var _hurt_flash_timer: float = 0.0
 var _poison_flash_timer: float = 0.0
 var _was_hurt_visual: bool = false
@@ -184,7 +194,7 @@ var _jump_buffer_timer: float = 0.0
 var _attack_buffer_timer: float = 0.0
 var _parry_buffer_timer: float = 0.0
 var _pebble_buffer_timer: float = 0.0
-var _base_sprite_scale: Vector2 = Vector2(1.45, 1.45)
+var _base_sprite_scale: Vector2 = Vector2(0.725, 0.725)
 var _squash_scale: Vector2 = Vector2.ONE
 var _wall_coyote_timer: float = 0.0
 var _wall_stick_timer: float = 0.0
@@ -198,6 +208,13 @@ var _last_step_anim: StringName = &""
 var _last_step_frame: int = -1
 var _puff_canvas: FootPuffCanvas = null
 var _ward_visual: ParryWardVisual = null
+var _float_visual: CloakFloatVisual = null
+var _actor_rim_mat: ShaderMaterial = null
+var _float_blend: float = 0.0
+var _float_sfx_cd: float = 0.0
+var _lantern_spring: SecondOrderDynamics = null
+var _squash_spring: SecondOrderDynamics = null
+var _bank_spring: SecondOrderDynamics = null
 
 
 class ParryWardVisual extends Node2D:
@@ -209,6 +226,8 @@ class ParryWardVisual extends Node2D:
 	var heal_progress: float = 0.0
 	var facing: float = 1.0
 	var _sprite: Sprite2D = null
+	var _arc_rect: ColorRect = null
+	var _arc_mat: ShaderMaterial = null
 	var _has_tex: bool = false
 	var _anim_time: float = 0.0
 
@@ -220,6 +239,22 @@ class ParryWardVisual extends Node2D:
 		_sprite.visible = false
 		_try_load_tex()
 		add_child(_sprite)
+
+		_arc_rect = ColorRect.new()
+		_arc_rect.name = &"DiegeticHealArc"
+		_arc_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_arc_rect.position = Vector2(-42.0, -82.0)
+		_arc_rect.size = Vector2(84.0, 84.0)
+		_arc_rect.color = Color.WHITE
+		_arc_rect.visible = false
+		_arc_mat = ShaderMaterial.new()
+		_arc_mat.shader = DIEGETIC_ARC_SHADER
+		_arc_mat.set_shader_parameter(&"inner_radius", 0.36)
+		_arc_mat.set_shader_parameter(&"outer_radius", 0.44)
+		_arc_mat.set_shader_parameter(&"fill_color", Color(0.220, 0.961, 1.0, 0.92))
+		_arc_mat.set_shader_parameter(&"scrim_color", Color(0.016, 0.012, 0.020, 0.40))
+		_arc_rect.material = _arc_mat
+		add_child(_arc_rect)
 
 	func _try_load_tex() -> void:
 		if _has_tex or _sprite == null:
@@ -250,6 +285,13 @@ class ParryWardVisual extends Node2D:
 		queue_redraw()
 
 	func _sync_sprite() -> void:
+		if _arc_rect != null and _arc_mat != null:
+			if heal_progress > 0.01:
+				_arc_rect.visible = true
+				_arc_mat.set_shader_parameter(&"fill_ratio", clampf(heal_progress, 0.0, 1.0))
+				_arc_mat.set_shader_parameter(&"arc_alpha", 0.72 + 0.28 * clampf(heal_progress, 0.0, 1.0))
+			else:
+				_arc_rect.visible = false
 		if _sprite == null:
 			return
 		if not _has_tex:
@@ -341,18 +383,105 @@ class FootPuffCanvas extends Node2D:
 			draw_rect(Rect2(Vector2(roundf(pos.x), roundf(pos.y)), Vector2(px_size, px_size)), col)
 
 
+class CloakFloatVisual extends Node2D:
+	## Pure-math pixel-crisp billowing cloak canopy & ascending updraft air-wisps
+	## rendered beneath the wanderer during Space-bar Cloak Float (zero Polygon2D/Line2D).
+	const MAX_WISPS: int = 14
+
+	var _blend: float = 0.0
+	var _time: float = 0.0
+	var _glide_dir_x: float = 0.0
+	var _wisp_cd: float = 0.0
+	var _wisps: Array[Dictionary] = []
+
+	func tick(delta: float, blend: float, glide_vx: float, origin_world: Vector2) -> void:
+		var was_visible: bool = _blend > 0.01 or not _wisps.is_empty()
+		_blend = clampf(blend, 0.0, 1.0)
+		_glide_dir_x = clampf(glide_vx / 285.0, -1.0, 1.0)
+		if _blend > 0.08:
+			_time += delta
+			_wisp_cd -= delta
+			if _wisp_cd <= 0.0:
+				_wisp_cd = 0.048
+				if _wisps.size() >= MAX_WISPS:
+					_wisps.remove_at(0)
+				var lane: float = fmod(_time * 37.3 + float(_wisps.size()) * 11.7, 1.0) * 2.0 - 1.0
+				_wisps.append({
+					"pos": origin_world + Vector2(lane * 26.0, -6.0),
+					"vel": Vector2(-_glide_dir_x * 46.0 + lane * 12.0, -68.0 - absf(lane) * 24.0),
+					"life": 0.34,
+					"max_life": 0.34,
+					"w": 2.0,
+					"h": 6.0 if absf(lane) < 0.55 else 4.0,
+					"cyan": absf(lane) < 0.38,
+				})
+
+		var idx: int = _wisps.size() - 1
+		while idx >= 0:
+			var w: Dictionary = _wisps[idx]
+			var life: float = float(w["life"]) - delta
+			if life <= 0.0:
+				_wisps.remove_at(idx)
+			else:
+				var vel: Vector2 = w["vel"] as Vector2
+				w["pos"] = (w["pos"] as Vector2) + vel * delta
+				w["life"] = life
+				_wisps[idx] = w
+			idx -= 1
+
+		if _blend > 0.01 or not _wisps.is_empty() or was_visible:
+			queue_redraw()
+
+	func _draw() -> void:
+		if _blend > 0.02:
+			# Stepped billowing air cushion arcs under the wanderer's cloak hem
+			var q_t: float = floorf(_time * 10.0) / 10.0
+			var shift_x: float = -_glide_dir_x * 6.0
+			for band: int in range(2):
+				var y_off: float = -12.0 + float(band) * 7.0 + sin(q_t * 6.5 + float(band) * 1.9) * 1.5
+				var half_span: float = (26.0 - float(band) * 6.0) * (0.75 + 0.25 * _blend)
+				var alpha: float = _blend * (0.34 if band == 0 else 0.22)
+				var col: Color = Color(0.220, 0.961, 1.0, alpha) if band == 0 else Color(0.490, 0.522, 0.482, alpha)
+				var segs: int = 7
+				for s: int in range(segs):
+					var u: float = (float(s) / float(segs - 1)) * 2.0 - 1.0
+					var sx: float = roundf(shift_x + u * half_span)
+					var sy: float = roundf(y_off + u * u * 5.0 + sin(q_t * 8.0 + u * 4.0) * 1.2)
+					draw_rect(Rect2(Vector2(sx - 2.0, sy), Vector2(4.0, 2.0)), col)
+
+		for w: Dictionary in _wisps:
+			var life: float = float(w["life"])
+			var max_life: float = maxf(float(w["max_life"]), 0.001)
+			var t: float = clampf(life / max_life, 0.0, 1.0)
+			var col: Color = Color(0.220, 0.961, 1.0, t * 0.52) if bool(w["cyan"]) else Color(0.490, 0.522, 0.482, t * 0.42)
+			var p: Vector2 = (w["pos"] as Vector2) - global_position
+			draw_rect(Rect2(Vector2(roundf(p.x), roundf(p.y)), Vector2(float(w["w"]), float(w["h"]))), col)
+
+
 func _ready() -> void:
 	if animated_sprite == null:
 		animated_sprite = get_node_or_null("AnimatedSprite2D") as AnimatedSprite2D
 	if animated_sprite != null:
 		_base_sprite_scale = animated_sprite.scale
+		_actor_rim_mat = ShaderMaterial.new()
+		_actor_rim_mat.shader = ACTOR_RIM_SHADER
+		_actor_rim_mat.set_shader_parameter(&"facing_sign", facing_direction)
+		_actor_rim_mat.set_shader_parameter(&"float_glow_strength", 0.0)
+		animated_sprite.material = _actor_rim_mat
 	if lantern_light == null:
 		lantern_light = get_node_or_null("LanternLight") as PointLight2D
 	if lantern_light != null:
 		lantern_light.position = Vector2(-26.0 * facing_direction, -44.0)
+	_lantern_spring = SecondOrderDynamics.new(2.4, 0.54, 0.0, Vector3(-26.0 * facing_direction, -44.0, 0.0))
+	_squash_spring = SecondOrderDynamics.new(5.2, 0.58, 0.95, Vector3(1.0, 1.0, 0.0))
+	_bank_spring = SecondOrderDynamics.new(4.2, 0.68, 0.45, Vector3.ZERO)
 	_puff_canvas = FootPuffCanvas.new()
 	_puff_canvas.z_index = 2
 	add_child(_puff_canvas)
+	_float_visual = CloakFloatVisual.new()
+	_float_visual.name = &"CloakFloatVisual"
+	_float_visual.z_index = 1
+	add_child(_float_visual)
 	_ward_visual = ParryWardVisual.new()
 	_ward_visual.z_index = 5
 	add_child(_ward_visual)
@@ -380,11 +509,13 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	var gs_dlg: Node = get_node_or_null("/root/GameState")
-	if gs_dlg != null and bool(gs_dlg.get(&"dialogue_active")):
+	if gs_dlg != null and (bool(gs_dlg.get(&"dialogue_active")) or bool(gs_dlg.get(&"cinematic_active"))):
 		_cancel_focus_heal()
 		velocity.x = 0.0
 		if not is_on_floor():
 			velocity += get_gravity() * delta
+		elif bool(gs_dlg.get(&"cinematic_active")) and current_state != State.IDLE and current_state != State.DEATH:
+			transition_to(State.IDLE)
 		move_and_slide()
 		_update_lantern_light(delta)
 		return
@@ -405,6 +536,7 @@ func _physics_process(delta: float) -> void:
 			is_parrying = false
 			parry_state_changed.emit(false)
 	_hurt_invuln_timer = maxf(0.0, _hurt_invuln_timer - delta)
+	_cinematic_grace_timer = maxf(0.0, _cinematic_grace_timer - delta)
 	_hurt_flash_timer = maxf(0.0, _hurt_flash_timer - delta)
 	_poison_flash_timer = maxf(0.0, _poison_flash_timer - delta)
 	if animated_sprite != null:
@@ -423,12 +555,37 @@ func _physics_process(delta: float) -> void:
 		elif _was_hurt_visual:
 			animated_sprite.modulate = Color.WHITE
 			_was_hurt_visual = false
-	if _squash_scale != Vector2.ONE:
-		var squash_t: float = 1.0 - exp(-18.0 * delta)
-		_squash_scale = _squash_scale.lerp(Vector2.ONE, squash_t)
-		if absf(_squash_scale.x - 1.0) < 0.004 and absf(_squash_scale.y - 1.0) < 0.004:
+	_float_sfx_cd = maxf(0.0, _float_sfx_cd - delta)
+	if is_floating and (current_state != State.FALL or is_on_floor() or is_transformed() or _stun_timer > 0.0 or _knockback_lock_timer > 0.0):
+		is_floating = false
+	var target_float_blend: float = 1.0 if is_floating else 0.0
+	_float_blend = move_toward(_float_blend, target_float_blend, (7.5 if is_floating else 9.0) * delta)
+	if _actor_rim_mat != null:
+		_actor_rim_mat.set_shader_parameter(&"facing_sign", facing_direction)
+		_actor_rim_mat.set_shader_parameter(&"float_glow_strength", _float_blend)
+	if _float_visual != null:
+		_float_visual.tick(delta, _float_blend, velocity.x, global_position)
+
+	var target_squash: Vector2 = Vector2(1.06, 0.94) if is_floating else Vector2.ONE
+	if _squash_spring != null and (_squash_scale != target_squash or _squash_spring.get_velocity().length_squared() > 0.0001):
+		_squash_scale = _squash_spring.step_2d(delta, target_squash)
+		if target_squash == Vector2.ONE and _squash_scale.distance_to(Vector2.ONE) < 0.005 and _squash_spring.get_velocity().length() < 0.06:
 			_squash_scale = Vector2.ONE
+			_squash_spring.reset_2d(Vector2.ONE)
 		_apply_squash_scale()
+
+	if animated_sprite != null and _bank_spring != null:
+		var target_tilt: float = 0.0
+		if current_state != State.ATTACK and current_state != State.DEATH and current_state != State.WALL_SLIDE and not is_transformed():
+			if is_floating:
+				target_tilt = clampf(velocity.x / maxf(float_horizontal_speed, 1.0), -1.0, 1.0) * 0.13
+			elif is_on_floor() and absf(velocity.x) > 85.0:
+				target_tilt = clampf(velocity.x / maxf(move_speed, 1.0), -1.0, 1.0) * 0.065
+		var bank_val: float = _bank_spring.step_scalar(delta, target_tilt)
+		if absf(target_tilt) < 0.001 and absf(bank_val) < 0.003 and absf(_bank_spring.get_velocity().x) < 0.02:
+			bank_val = 0.0
+			_bank_spring.reset_scalar(0.0)
+		animated_sprite.rotation = bank_val
 	_wall_jump_lock_timer = maxf(0.0, _wall_jump_lock_timer - delta)
 	var can_buffer_input: bool = _stun_timer <= 0.0 and _knockback_lock_timer <= 0.0 and current_state != State.DEATH
 	if _is_action_just_pressed(ACTION_JUMP) and _stun_timer <= 0.0 and _knockback_lock_timer <= 0.0:
@@ -571,6 +728,14 @@ func get_coyote_ticks() -> int:
 	return _coyote_ticks
 
 
+func is_cloak_floating() -> bool:
+	return is_floating
+
+
+func get_float_blend() -> float:
+	return _float_blend
+
+
 func apply_updraft_lift(lift_accel: float, max_up_speed: float, delta: float) -> void:
 	if current_state == State.DEATH:
 		return
@@ -620,13 +785,12 @@ func is_snared() -> bool:
 func restore_sanity(amount: float) -> void:
 	if current_state == State.DEATH or amount <= 0.0:
 		return
+	var gs: Node = get_node_or_null("/root/GameState")
+	if gs != null and bool(gs.get(&"x_dim_active")):
+		return
 	var updated_sanity: float = clampf(sanity + amount, 0.0, max_sanity)
 	if updated_sanity != sanity:
 		sanity = updated_sanity
-		if sanity > 0.0 and _in_grace_phase:
-			_in_grace_phase = false
-			_grace_timer = 0.0
-			grace_state_changed.emit(false, 0.0)
 		sanity_changed.emit(sanity, max_sanity)
 
 
@@ -634,15 +798,10 @@ func set_sanity(value: float) -> void:
 	var updated_sanity: float = clampf(value, 0.0, max_sanity)
 	sanity = updated_sanity
 	if sanity <= 0.0 and current_state != State.DEATH:
-		if not _in_grace_phase:
-			_in_grace_phase = true
-			_grace_timer = grace_duration
-			_cancel_focus_heal()
-			grace_state_changed.emit(true, _grace_timer)
-	elif sanity > 0.0 and _in_grace_phase:
-		_in_grace_phase = false
-		_grace_timer = 0.0
-		grace_state_changed.emit(false, 0.0)
+		_cancel_focus_heal()
+		var gs: Node = get_node_or_null("/root/GameState")
+		if gs != null and gs.has_method(&"set_x_dim_active"):
+			gs.call(&"set_x_dim_active", true)
 	sanity_changed.emit(sanity, max_sanity)
 
 
@@ -666,11 +825,18 @@ func restore_hearts(amount: int) -> void:
 
 
 func is_in_grace_phase() -> bool:
-	return _in_grace_phase
+	return false
 
 
 func get_grace_time_remaining() -> float:
-	return _grace_timer if _in_grace_phase else 0.0
+	return 0.0
+
+
+func is_in_x_dimension() -> bool:
+	var gs: Node = get_node_or_null("/root/GameState")
+	if gs != null and bool(gs.get(&"x_dim_active")):
+		return true
+	return sanity <= 0.0
 
 
 func apply_stun(duration: float = -1.0) -> void:
@@ -879,6 +1045,8 @@ func _exit_state(state: State) -> void:
 	elif state == State.RUN:
 		_last_step_anim = &""
 		_last_step_frame = -1
+	elif state == State.FALL:
+		is_floating = false
 
 
 func _play_transition_anim(anim: StringName, dur: float) -> void:
@@ -905,12 +1073,23 @@ func _play_state_animation(state: State) -> void:
 		animated_sprite.play(anim_name)
 
 
+func grant_cinematic_grace(duration: float = 0.45) -> void:
+	_cinematic_grace_timer = maxf(_cinematic_grace_timer, maxf(duration, 0.0))
+
+
+func _is_cinematic_protected() -> bool:
+	if _cinematic_grace_timer > 0.0:
+		return true
+	var gs: Node = get_node_or_null("/root/GameState")
+	return gs != null and bool(gs.get(&"cinematic_active"))
+
+
 func is_hurt_invulnerable() -> bool:
 	return _hurt_invuln_timer > 0.0
 
 
 func take_heart_damage(heart_damage: int = 1, source_pos: Vector2 = Vector2.INF, stun_duration: float = 0.0, apply_knockback: bool = true) -> void:
-	if current_state == State.DEATH or _hurt_invuln_timer > 0.0:
+	if current_state == State.DEATH or _hurt_invuln_timer > 0.0 or _is_cinematic_protected():
 		return
 	if is_transformed() and _shapeshift_controller != null:
 		_shapeshift_controller.call(&"revert_to_normal", true)
@@ -945,7 +1124,7 @@ func take_heart_damage(heart_damage: int = 1, source_pos: Vector2 = Vector2.INF,
 
 
 func apply_poison_hit(duration: float = 3.0) -> void:
-	if current_state == State.DEATH:
+	if current_state == State.DEATH or _is_cinematic_protected():
 		return
 	apply_poison(duration)
 	_poison_flash_timer = 0.28
@@ -969,6 +1148,11 @@ func on_parry_success(attacker_pos: Vector2 = Vector2.INF) -> void:
 			parry_dir = diff.normalized()
 	if get_parent() != null:
 		COMBAT_VFX_SCRIPT.spawn_hit_sparks(get_parent(), spark_pos, &"parry", parry_dir, 1.15)
+	parry_deflected.emit(spark_pos, parry_dir, true)
+	if is_inside_tree() and get_tree() != null:
+		for plate_node: Node in get_tree().get_nodes_in_group(&"resonant_plate"):
+			if plate_node != null and is_instance_valid(plate_node) and plate_node.has_method(&"receive_parry_deflection"):
+				plate_node.call(&"receive_parry_deflection", spark_pos, parry_dir, true)
 	var gs: Node = get_node_or_null("/root/GameState")
 	if gs != null and gs.has_method(&"emit_combat_impact"):
 		gs.call(&"emit_combat_impact", spark_pos, 0.028, 0.016, 0.18, 12.0, 0.075)
@@ -993,6 +1177,8 @@ func get_visual_squash_scale() -> Vector2:
 
 func _trigger_squash(target: Vector2) -> void:
 	_squash_scale = target
+	if _squash_spring != null:
+		_squash_spring.reset_2d(target)
 	_apply_squash_scale()
 
 
@@ -1005,7 +1191,7 @@ func _apply_squash_scale() -> void:
 
 
 func take_heavy_hit(sanity_damage: float, poison_duration: float = 3.0, source_pos: Vector2 = Vector2.INF, heart_damage: int = 1, stun_duration: float = 0.0, apply_knockback: bool = true) -> void:
-	if current_state == State.DEATH or _hurt_invuln_timer > 0.0:
+	if current_state == State.DEATH or _hurt_invuln_timer > 0.0 or _is_cinematic_protected():
 		return
 	if is_transformed() and _shapeshift_controller != null:
 		_shapeshift_controller.call(&"revert_to_normal", true)
@@ -1047,14 +1233,23 @@ func _update_lantern_light(delta: float) -> void:
 	if lantern_light == null:
 		return
 	_lantern_phase += delta * 5.2
+	var float_lift_y: float = -7.0 * _float_blend
 	var target_pos: Vector2 = Vector2(
-		-26.0 * facing_direction - clampf(velocity.x * 0.025, -10.0, 10.0),
-		-44.0 - clampf(velocity.y * 0.012, -8.0, 8.0)
+		-26.0 * facing_direction - clampf(velocity.x * 0.028, -12.0, 12.0),
+		-44.0 + float_lift_y - clampf(velocity.y * 0.014, -9.0, 9.0)
 	)
-	var t: float = 1.0 - exp(-12.0 * delta)
-	lantern_light.position = lantern_light.position.lerp(target_pos, t)
-	var base_energy: float = 0.82 + 0.12 * sin(_lantern_phase) + 0.05 * cos(_lantern_phase * 2.1)
-	lantern_light.energy = base_energy * clampf(lantern_energy_scale, 0.0, 2.0)
+	if _lantern_spring != null:
+		lantern_light.position = _lantern_spring.step_2d(delta, target_pos)
+	else:
+		var t: float = 1.0 - exp(-12.0 * delta)
+		lantern_light.position = lantern_light.position.lerp(target_pos, t)
+	var gs: Node = get_node_or_null("/root/GameState")
+	var in_xdim: bool = sanity <= 0.0 or (gs != null and bool(gs.get(&"x_dim_active")))
+	if in_xdim:
+		lantern_light.energy = 0.0
+	else:
+		var base_energy: float = 0.82 + 0.12 * sin(_lantern_phase) + 0.05 * cos(_lantern_phase * 2.1)
+		lantern_light.energy = base_energy * clampf(lantern_energy_scale, 0.0, 2.0)
 
 
 func _update_foot_puffs(delta: float) -> void:
@@ -1082,20 +1277,10 @@ func _update_sanity(delta: float) -> void:
 		sanity_changed.emit(sanity, max_sanity)
 
 	if sanity <= 0.0:
-		if not _in_grace_phase:
-			_in_grace_phase = true
-			_grace_timer = grace_duration
-			_cancel_focus_heal()
-			grace_state_changed.emit(true, _grace_timer)
-		else:
-			_grace_timer = maxf(0.0, _grace_timer - delta)
-			grace_state_changed.emit(true, _grace_timer)
-			if _grace_timer <= 0.0:
-				transition_to(State.DEATH)
-	elif _in_grace_phase:
-		_in_grace_phase = false
-		_grace_timer = 0.0
-		grace_state_changed.emit(false, 0.0)
+		_cancel_focus_heal()
+		var gs: Node = get_node_or_null("/root/GameState")
+		if gs != null and gs.has_method(&"set_x_dim_active"):
+			gs.call(&"set_x_dim_active", true)
 
 
 func _update_safe_position(delta: float) -> void:
@@ -1317,6 +1502,7 @@ func _state_fall(delta: float) -> void:
 
 	if _knockback_lock_timer <= 0.0 and _jump_buffer_timer > 0.0 and _coyote_ticks > 0 and velocity.y >= 0.0 and not is_on_wall_only():
 		_cancel_focus_heal()
+		is_floating = false
 		_jump_buffer_timer = 0.0
 		_coyote_ticks = 0
 		_clear_transition_anim()
@@ -1326,26 +1512,53 @@ func _state_fall(delta: float) -> void:
 		transition_to(State.JUMP)
 		return
 
-	velocity += get_gravity() * delta
-	velocity.y = minf(velocity.y, max_fall_speed)
-
 	var input_dir: float = 0.0 if _knockback_lock_timer > 0.0 else _get_move_input()
 	_update_facing(input_dir)
-	if _knockback_lock_timer <= 0.0 and (_wall_jump_lock_timer <= 0.0 or (input_dir != 0.0 and (input_dir * signf(velocity.x)) > 0.0)):
-		velocity.x = move_toward(velocity.x, input_dir * _get_effective_move_speed(), air_acceleration * delta)
+
+	var wants_float: bool = (
+		_knockback_lock_timer <= 0.0
+		and _stun_timer <= 0.0
+		and _coyote_ticks <= 0
+		and velocity.y >= 0.0
+		and _is_float_input_held()
+	)
+	if wants_float:
+		if not is_floating:
+			is_floating = true
+			_on_cloak_float_engaged()
+		if velocity.y > float_fall_speed:
+			velocity.y = move_toward(velocity.y, float_fall_speed, float_brake_accel * delta)
+		else:
+			velocity.y = minf(velocity.y + get_gravity().y * 0.28 * delta, float_fall_speed)
+		if _wall_jump_lock_timer <= 0.0 or (input_dir != 0.0 and (input_dir * signf(velocity.x)) > 0.0):
+			if absf(input_dir) > 0.0:
+				var glide_speed: float = float_horizontal_speed * (_snare_speed_scale if _snare_timer > 0.0 else 1.0)
+				velocity.x = move_toward(velocity.x, input_dir * glide_speed, float_air_acceleration * delta)
+			else:
+				# Neutral horizontal input brakes smoothly so the wanderer floats straight down.
+				velocity.x = move_toward(velocity.x, 0.0, float_neutral_drag * delta)
+	else:
+		is_floating = false
+		velocity += get_gravity() * delta
+		velocity.y = minf(velocity.y, max_fall_speed)
+		if _knockback_lock_timer <= 0.0 and (_wall_jump_lock_timer <= 0.0 or (input_dir != 0.0 and (input_dir * signf(velocity.x)) > 0.0)):
+			velocity.x = move_toward(velocity.x, input_dir * _get_effective_move_speed(), air_acceleration * delta)
 
 	if _knockback_lock_timer <= 0.0 and _attack_buffer_timer > 0.0 and _can_attack():
+		is_floating = false
 		_attack_buffer_timer = 0.0
 		transition_to(State.ATTACK)
 		return
 
 	if is_on_floor():
+		is_floating = false
 		_on_landed(input_dir)
 		return
 
 	if velocity.y > 0.0 and _wall_jump_lock_timer <= 0.0:
 		var wall_nx: float = _detect_airborne_wall_normal_x()
 		if wall_nx != 0.0 and input_dir != 0.0 and (input_dir * wall_nx) < 0.0:
+			is_floating = false
 			transition_to(State.WALL_SLIDE)
 
 
@@ -1598,6 +1811,9 @@ func _emit_footstep() -> void:
 	var gs: Node = get_node_or_null("/root/GameState")
 	if gs != null and StringName(gs.get(&"current_room_id")) == &"P13" and ad.has_method(&"queue_echo_footstep"):
 		ad.call(&"queue_echo_footstep", 0.45)
+	var ltm: LightTrailManager = LightTrailManager.get_for_node(self)
+	if ltm != null:
+		ltm.emit_sound_event(global_position, 0.35 + speed_ratio * 0.25, &"footstep")
 
 
 func _detect_floor_surface() -> StringName:
@@ -1653,6 +1869,20 @@ func _play_land_sfx(impact_vy: float, surface: StringName) -> void:
 		ad.call(&"play_land", impact_vy, surface)
 	elif ad.has_method(&"play_sfx"):
 		ad.call(&"play_sfx", &"land_heavy", -15.5, 0.06)
+
+
+func _on_cloak_float_engaged() -> void:
+	_trigger_squash(Vector2(1.10, 0.91))
+	_spawn_puff(Vector2(0.0, -8.0), &"tile", 3, 0.0)
+	if _float_sfx_cd <= 0.0:
+		_float_sfx_cd = 0.35
+		var ad: Node = get_node_or_null("/root/AudioDirector")
+		if ad != null and ad.has_method(&"play_sfx"):
+			ad.call(&"play_sfx", &"jump_swish", -19.5, 0.04, &"SFX", 0.78)
+
+
+func _is_float_input_held() -> bool:
+	return Input.is_physical_key_pressed(KEY_SPACE) or _is_action_pressed(ACTION_JUMP)
 
 
 func _get_move_input() -> float:

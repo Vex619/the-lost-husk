@@ -12,6 +12,7 @@
 
 [ext_resource type="PackedScene" path="res://scenes/enemies/husk_crawler.tscn" id="6_crawler"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/scientist_enemy.tscn" id="scene_sci"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/guard_enemy.tscn" id="scene_guard"]
 
 [ext_resource type="PackedScene" path="res://scenes/world/gear_switch.tscn" id="7_gear"]
 
@@ -35,6 +36,7 @@
 [ext_resource type="Texture2D" path="res://assets/art/ch01/lab/containment_plaque.png" id="tex_plaque"]
 
 [ext_resource type="Texture2D" path="res://assets/art/ch01/biomes/lab_tile_oxblood_bg.png" id="tex_oxblood_bg"]
+[ext_resource type="Script" path="res://scripts/puzzles/pressure_valve.gd" id="pz_pressure_valve"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
 size = Vector2(1600, 80)
@@ -184,6 +186,9 @@ shape = SubResource("RectangleShape2D_wall")
 [node name="Crawler0" parent="." instance=ExtResource("6_crawler")]
 position = Vector2(640, 719)
 
+[node name="GuardPatrol" parent="." instance=ExtResource("scene_guard")]
+position = Vector2(900, 719)
+
 [node name="ScientistPatrol" parent="." instance=ExtResource("scene_sci")]
 position = Vector2(1160, 719)
 
@@ -232,3 +237,27 @@ position = Vector2(1420, 719)
 position = Vector2(180, 719)
 
 [node name="SanityOverlay" parent="." instance=ExtResource("5_overlay")]
+
+[node name="SealSocketCistern" type="Area2D" parent="."]
+position = Vector2(740, 640)
+script = ExtResource("pz_pressure_valve")
+watch_seal_key = &"seal_cistern"
+confirm_pitch = 0.88
+conduit_target_offset = Vector2(180, 0)
+trigger_by_attack = false
+
+[node name="SealSocketPrison" type="Area2D" parent="."]
+position = Vector2(920, 640)
+script = ExtResource("pz_pressure_valve")
+watch_seal_key = &"seal_prison"
+confirm_pitch = 1.00
+conduit_target_offset = Vector2(180, 0)
+trigger_by_attack = false
+
+[node name="SealSocketBurrow" type="Area2D" parent="."]
+position = Vector2(1100, 640)
+script = ExtResource("pz_pressure_valve")
+watch_seal_key = &"seal_burrow"
+confirm_pitch = 1.18
+conduit_target_offset = Vector2(60, 40)
+trigger_by_attack = false

@@ -61,7 +61,7 @@ func _process(delta: float) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	var gs: Node = get_node_or_null("/root/GameState")
-	if gs != null and bool(gs.get(&"dialogue_active")):
+	if gs != null and (bool(gs.get(&"dialogue_active")) or bool(gs.get(&"cinematic_active")) or bool(gs.get(&"death_overlay_active"))):
 		return
 
 	if _stack.is_empty():

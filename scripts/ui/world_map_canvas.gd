@@ -322,7 +322,7 @@ func _draw() -> void:
 			if rid == cur_id:
 				var d: Vector2 = rect.get_center() + Vector2(0.0, -rect.size.y * 0.5 - 5.0)
 				var reduced_fl: bool = gs != null and bool(gs.get(&"reduce_flashing"))
-				var pulse: float = 4.5 if reduced_fl else (5.0 if (int(Time.get_ticks_msec() / 350) % 2 == 0) else 4.0)
+				var pulse: float = 4.5 if reduced_fl else (5.0 if (int((Engine.get_physics_frames() * 1000 / 60) / 350) % 2 == 0) else 4.0)
 				var diamond := PackedVector2Array([d + Vector2(0.0, -pulse), d + Vector2(pulse, 0.0), d + Vector2(0.0, pulse), d + Vector2(-pulse, 0.0)])
 				draw_colored_polygon(diamond, OssuaryTheme.COL_CYAN)
 		else:

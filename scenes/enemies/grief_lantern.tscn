@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/grief_lantern.gd" id="1_lantern"]
+[ext_resource type="Texture2D" path="res://assets/art/ch01/xdim/grief_lantern_sheet.png" id="2_tex"]
+[ext_resource type="Script" path="res://scripts/components/uncanny_stepper.gd" id="3_stepper"]
+[ext_resource type="Script" path="res://scripts/resources/enemy_stats.gd" id="4_stats"]
+
+[sub_resource type="Resource" id="Resource_grief_lantern_stats"]
+script = ExtResource("4_stats")
+max_hp = 65.0
+move_speed = 95.0
+sanity_reward = 15.0
+telegraph_time = 0.42
+recover_time = 1.25
+step_fps = 3.5
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_grief_lantern"]
+size = Vector2(46, 62)
+
+[node name="GriefLantern" type="CharacterBody2D"]
+motion_mode = 1
+script = ExtResource("1_lantern")
+stats = SubResource("Resource_grief_lantern_stats")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("2_tex")
+hframes = 6
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_grief_lantern")
+
+[node name="UncannyStepper" type="Node" parent="." node_paths=PackedStringArray("target_sprite")]
+script = ExtResource("3_stepper")
+target_sprite = NodePath("../Sprite2D")
+step_fps = 3.5
+jitter_px = 1.1
+dissolve_duration = 0.55

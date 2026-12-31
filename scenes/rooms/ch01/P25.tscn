@@ -17,6 +17,9 @@
 [ext_resource type="Script" path="res://scripts/world/roach_crawl_vent.gd" id="mv_roach_vent"]
 [ext_resource type="Script" path="res://scripts/world/hidden_cache.gd" id="mv_hidden_cache"]
 [ext_resource type="TileSet" path="res://assets/tiles/bunker_mv_tileset.tres" id="mv_tileset"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/segment_choir.tscn" id="xdim_segment_choir"]
+[ext_resource type="Script" path="res://scripts/puzzles/light_matter_block.gd" id="pz_light_matter"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/unlit_choir_boss.tscn" id="xdim_unlit_choir_boss"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
 size = Vector2(2200, 80)
@@ -33,6 +36,9 @@ size = Vector2(280, 36)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_door"]
 size = Vector2(60, 160)
 
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p25_pillar"]
+size = Vector2(36, 96)
 [node name="Room" type="Node2D" node_paths=PackedStringArray("player", "darkness_rect")]
 script = ExtResource("1_room")
 player = NodePath("Player")
@@ -210,3 +216,49 @@ z_index = -1
 texture_filter = 1
 tile_map_data = PackedByteArray("AAAGABIAAAAEAAMAAAAGABMAAAAEAAMAAAAGABQAAAAFAAMAAAAGABUAAAAGAAMAAAAGABYAAAAHAAMAAAAHABIAAAAFAAMAAAAIABIAAAAGAAMAAAAJABIAAAAHAAMAAAAKABIAAAAEAAMAAAALABIAAAAFAAMAAAAMABIAAAAGAAMAAAANABIAAAAHAAMAAAANABMAAAAEAAMAAAANABQAAAAFAAMAAAANABUAAAAGAAMAAAANABYAAAAHAAMAAAARABAAAAAEAAMAAAASABAAAAAFAAMAAAATABAAAAAGAAMAAAAUABAAAAAHAAMAAAAVABAAAAAEAAMAAAAWABAAAAAFAAMAAAAYABEAAAAEAAMAAAAZABEAAAAFAAMAAAAaABEAAAAGAAMAAAAbABEAAAAHAAMAAAAcABEAAAAEAAMAAAAdABEAAAAFAAMAAAAmABEAAAAEAAMAAAAnABEAAAAFAAMAAAAoABEAAAAGAAMAAAApABEAAAAHAAMAAAAqABEAAAAEAAMAAAArABEAAAAFAAMAAAAsABAAAAAEAAMAAAAtABAAAAAFAAMAAAAuABAAAAAGAAMAAAAvABAAAAAHAAMAAAAwABAAAAAEAAMAAAAxABAAAAAFAAMAAAAyABAAAAAGAAMAAAA=")
 tile_set = ExtResource("mv_tileset")
+
+[node name="SegmentChoir0" parent="." instance=ExtResource("xdim_segment_choir")]
+position = Vector2(1140, 290)
+
+[node name="EclipseCoverPillar" type="StaticBody2D" parent="."]
+position = Vector2(1080, 496)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EclipseCoverPillar"]
+shape = SubResource("RectangleShape2D_p25_pillar")
+
+[node name="Visual" type="ColorRect" parent="EclipseCoverPillar"]
+offset_left = -18.0
+offset_top = -48.0
+offset_right = 18.0
+offset_bottom = 48.0
+color = Color(0.24, 0.22, 0.24, 1)
+
+[node name="EclipseWardMid" type="Area2D" parent="."]
+position = Vector2(1080, 492)
+script = ExtResource("mv_biome_hazard")
+hazard_kind = 3
+cycle_period = 4.2
+active_window = 1.25
+telegraph_window = 0.70
+phase_offset = 0.85
+
+[node name="XDimWallP25" type="StaticBody2D" parent="."]
+position = Vector2(1820, 664)
+script = ExtResource("pz_light_matter")
+block_size = Vector2(36, 112)
+require_dark_to_pass = true
+
+[node name="XDimCacheP25" type="Area2D" parent="."]
+position = Vector2(1890, 690)
+script = ExtResource("mv_hidden_cache")
+cache_id = "xdim_cache_p25"
+cache_flag = &"xdim_secret_p25_found"
+require_x_dim_active = true
+sanity_reward = 0.0
+pebble_reward = 5
+heart_reward = 1
+whisper_text = "Behind the dark rampart, the moon leaves ash and stone."
+
+[node name="UnlitChoirBoss" parent="." instance=ExtResource("xdim_unlit_choir_boss")]
+position = Vector2(1100, 240)
+portal_spawn_pos = Vector2(1300, 720)

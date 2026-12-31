@@ -8,11 +8,13 @@ const MAX_RINGS: int = 4
 const TRAUMA_DECAY_PER_SEC: float = 2.4
 const KICK_DECAY_PER_SEC: float = 18.0
 const MAX_TRAUMA_OFFSET_PX: float = 18.0
+const MAX_TRAUMA_ROLL_RAD: float = 0.026
 const MAX_KICK_PX: float = 12.0
 const REDUCED_FLASH_MAX: float = 0.10
 const CAMERA_BASE_LOCAL_POS: Vector2 = Vector2(0.0, -80.0)
 const LOOK_AHEAD_X_PX: float = 68.0
 const LOOK_DOWN_FALL_Y_PX: float = 48.0
+const LOOK_DOWN_FLOAT_Y_PX: float = 28.0
 const LOOK_AHEAD_RATE_X: float = 4.6
 const LOOK_AHEAD_RATE_Y: float = 3.8
 
@@ -24,6 +26,9 @@ const LOOK_AHEAD_RATE_Y: float = 3.8
 var _shake_phase: float = 0.0
 var _player_camera: Camera2D = null
 var _cam_look_ahead: Vector2 = Vector2.ZERO
+var _look_ahead_spring: SecondOrderDynamics = null
+var _zoom_punch_spring: SecondOrderDynamics = null
+var _zoom_punch_mult: float = 1.0
 
 var _trauma: float = 0.0
 var _kick_offset: Vector2 = Vector2.ZERO
@@ -37,12 +42,29 @@ var _hitstop_active: bool = false
 var _wet_floor_world_y: float = -1.0
 var _wet_strength: float = 0.0
 var _grace_grayscale: float = 0.0
+var _x_dim_collapse: float = 0.0
+var light_trail_manager: LightTrailManager = null
+var x_dim_director: XDimensionDirector = null
+var world_wake_system: WorldWakeSystem = null
+var _cinematic_cam_override: bool = false
+var _cinematic_cam_world_pos: Vector2 = Vector2.ZERO
+var _cinematic_cam_zoom: Vector2 = Vector2(0.85, 0.85)
+var _cinematic_saved_smoothing: bool = true
+var _cinematic_saved_drag_h: bool = true
+var _cinematic_saved_drag_v: bool = true
+var _cinematic_saved_top_level: bool = false
+var _cinematic_saved_zoom: Vector2 = Vector2(0.85, 0.85)
+var _cinematic_suppress_distortion: bool = false
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	_look_ahead_spring = SecondOrderDynamics.new(1.85, 0.90, 0.0, Vector3.ZERO)
+	_zoom_punch_spring = SecondOrderDynamics.new(5.5, 0.72, 0.0, Vector3(1.0, 0.0, 0.0))
 	if player != null:
 		_player_camera = player.get_node_or_null("Camera2D") as Camera2D
+		if _player_camera != null:
+			_player_camera.ignore_rotation = false
 		player.sanity_changed.connect(_on_sanity_changed)
 		_apply_sanity_to_shader(player.get_sanity_ratio())
 
@@ -93,8 +115,13 @@ func _process(delta: float) -> void:
 		return
 
 	_advance_rings(delta)
-	var target_gray: float = 1.0 if player.is_in_grace_phase() else 0.0
-	_grace_grayscale = move_toward(_grace_grayscale, target_gray, 5.0 * delta)
+	if x_dim_director != null:
+		_x_dim_collapse = x_dim_director.get_xdim_collapse()
+	else:
+		var gs_x: Node = get_node_or_null("/root/GameState")
+		var target_x: float = 1.0 if (gs_x != null and bool(gs_x.get(&"x_dim_active"))) else 0.0
+		_x_dim_collapse = move_toward(_x_dim_collapse, target_x, 2.2 * delta)
+	_grace_grayscale = _x_dim_collapse
 	_upload_post_uniforms()
 	step_camera_look_ahead(delta)
 	_update_camera_shake(raw_delta)
@@ -102,31 +129,129 @@ func _process(delta: float) -> void:
 
 func reset_camera_look_ahead() -> void:
 	_cam_look_ahead = Vector2.ZERO
+	if _look_ahead_spring != null:
+		_look_ahead_spring.reset_2d(Vector2.ZERO)
+	if _zoom_punch_spring != null:
+		_zoom_punch_spring.reset_scalar(1.0)
+	_zoom_punch_mult = 1.0
 	if _player_camera == null and player != null:
 		_player_camera = player.get_node_or_null("Camera2D") as Camera2D
 	if _player_camera != null:
 		_player_camera.position = CAMERA_BASE_LOCAL_POS
+		_player_camera.rotation = 0.0
 
 
 func get_camera_look_ahead() -> Vector2:
 	return _cam_look_ahead
 
 
+func get_zoom_punch_mult() -> float:
+	return _zoom_punch_mult
+
+
 func step_camera_look_ahead(delta: float) -> Vector2:
+	if _cinematic_cam_override:
+		return Vector2.ZERO
 	if _player_camera == null or player == null:
 		return Vector2.ZERO
 	if not _player_camera.position_smoothing_enabled:
 		_cam_look_ahead = Vector2.ZERO
+		if _look_ahead_spring != null:
+			_look_ahead_spring.reset_2d(Vector2.ZERO)
 		_player_camera.position = CAMERA_BASE_LOCAL_POS
 		return Vector2.ZERO
+	if _look_ahead_spring == null:
+		_look_ahead_spring = SecondOrderDynamics.new(1.85, 0.90, 0.0, Vector3.ZERO)
 	var target_x: float = signf(player.velocity.x) * LOOK_AHEAD_X_PX if absf(player.velocity.x) > 30.0 else player.facing_direction * (LOOK_AHEAD_X_PX * 0.45)
-	var target_y: float = LOOK_DOWN_FALL_Y_PX if player.velocity.y > 260.0 else (-30.0 if player.velocity.y < -160.0 and player.is_transformed() and player.get_active_form() == &"bat" else 0.0)
-	var ax: float = 1.0 - exp(-LOOK_AHEAD_RATE_X * maxf(delta, 0.0))
-	var ay: float = 1.0 - exp(-LOOK_AHEAD_RATE_Y * maxf(delta, 0.0))
-	_cam_look_ahead.x = lerpf(_cam_look_ahead.x, target_x, ax)
-	_cam_look_ahead.y = lerpf(_cam_look_ahead.y, target_y, ay)
+	var is_flt: bool = player.has_method(&"is_cloak_floating") and bool(player.call(&"is_cloak_floating"))
+	var target_y: float = LOOK_DOWN_FLOAT_Y_PX if is_flt else (LOOK_DOWN_FALL_Y_PX if player.velocity.y > 260.0 else (-30.0 if player.velocity.y < -160.0 and player.is_transformed() and player.get_active_form() == &"bat" else 0.0))
+	_cam_look_ahead = _look_ahead_spring.step_2d(maxf(delta, 0.0), Vector2(target_x, target_y))
 	_player_camera.position = CAMERA_BASE_LOCAL_POS + Vector2(roundf(_cam_look_ahead.x), roundf(_cam_look_ahead.y))
 	return _cam_look_ahead
+
+
+func get_player_follow_world_pos() -> Vector2:
+	if player == null:
+		return Vector2.ZERO
+	if _player_camera == null:
+		_player_camera = player.get_node_or_null("Camera2D") as Camera2D
+	var ref_zoom: Vector2 = _cinematic_saved_zoom if _cinematic_cam_override else (_player_camera.zoom if _player_camera != null else Vector2(0.85, 0.85))
+	return _clamp_camera_center(player.global_position + CAMERA_BASE_LOCAL_POS, ref_zoom)
+
+
+func set_cinematic_camera(
+	active: bool,
+	world_pos: Vector2 = Vector2.ZERO,
+	cam_zoom: Vector2 = Vector2.ZERO,
+	suppress_distortion: bool = false
+) -> void:
+	if _player_camera == null and player != null:
+		_player_camera = player.get_node_or_null("Camera2D") as Camera2D
+	if _player_camera == null:
+		return
+	if active:
+		if not _cinematic_cam_override:
+			_cinematic_saved_smoothing = _player_camera.position_smoothing_enabled
+			_cinematic_saved_drag_h = _player_camera.drag_horizontal_enabled
+			_cinematic_saved_drag_v = _player_camera.drag_vertical_enabled
+			_cinematic_saved_top_level = _player_camera.top_level
+			_cinematic_saved_zoom = _player_camera.zoom
+			_cinematic_cam_zoom = _cinematic_saved_zoom
+			_player_camera.position_smoothing_enabled = false
+			_player_camera.drag_horizontal_enabled = false
+			_player_camera.drag_vertical_enabled = false
+			_player_camera.top_level = true
+			_cinematic_cam_override = true
+		_cinematic_suppress_distortion = suppress_distortion
+		var req_zoom: Vector2 = cam_zoom if (cam_zoom.x > 0.0 and cam_zoom.y > 0.0) else _cinematic_cam_zoom
+		_cinematic_cam_zoom = _fit_zoom_to_limits(req_zoom)
+		_cinematic_cam_world_pos = _clamp_camera_center(world_pos, _cinematic_cam_zoom)
+		_player_camera.zoom = _cinematic_cam_zoom
+		_player_camera.global_position = Vector2(roundf(_cinematic_cam_world_pos.x), roundf(_cinematic_cam_world_pos.y))
+		_player_camera.reset_smoothing()
+		_player_camera.force_update_scroll()
+	elif _cinematic_cam_override:
+		_cinematic_cam_override = false
+		_cinematic_suppress_distortion = false
+		_player_camera.top_level = _cinematic_saved_top_level
+		_player_camera.position = CAMERA_BASE_LOCAL_POS
+		_player_camera.zoom = _cinematic_saved_zoom
+		_player_camera.position_smoothing_enabled = _cinematic_saved_smoothing
+		_player_camera.drag_horizontal_enabled = _cinematic_saved_drag_h
+		_player_camera.drag_vertical_enabled = _cinematic_saved_drag_v
+		reset_camera_look_ahead()
+		_player_camera.reset_smoothing()
+		_player_camera.force_update_scroll()
+
+
+func _fit_zoom_to_limits(req_zoom: Vector2) -> Vector2:
+	if _player_camera == null:
+		return req_zoom
+	var view_size: Vector2 = get_viewport_rect().size
+	var room_w: float = float(_player_camera.limit_right - _player_camera.limit_left)
+	var room_h: float = float(_player_camera.limit_bottom - _player_camera.limit_top)
+	if view_size.x <= 0.0 or view_size.y <= 0.0 or room_w <= 0.0 or room_h <= 0.0:
+		return req_zoom
+	var min_z: float = maxf(view_size.x / room_w, view_size.y / room_h)
+	var z: float = maxf(req_zoom.x, min_z)
+	return Vector2(z, z)
+
+
+func _clamp_camera_center(target_pos: Vector2, cam_zoom: Vector2) -> Vector2:
+	if _player_camera == null:
+		return target_pos
+	var safe_zoom := Vector2(maxf(cam_zoom.x, 0.05), maxf(cam_zoom.y, 0.05))
+	var view_size: Vector2 = get_viewport_rect().size
+	if view_size.x <= 0.0 or view_size.y <= 0.0:
+		return target_pos
+	var half_view: Vector2 = view_size * 0.5 / safe_zoom
+	var min_x: float = float(_player_camera.limit_left) + half_view.x
+	var max_x: float = float(_player_camera.limit_right) - half_view.x
+	var min_y: float = float(_player_camera.limit_top) + half_view.y
+	var max_y: float = float(_player_camera.limit_bottom) - half_view.y
+	var out_x: float = (float(_player_camera.limit_left) + float(_player_camera.limit_right)) * 0.5 if min_x >= max_x else clampf(target_pos.x, min_x, max_x)
+	var out_y: float = (float(_player_camera.limit_top) + float(_player_camera.limit_bottom)) * 0.5 if min_y >= max_y else clampf(target_pos.y, min_y, max_y)
+	return Vector2(out_x, out_y)
 
 
 func add_trauma(amount: float, kick_dir: Vector2 = Vector2.ZERO) -> void:
@@ -166,6 +291,9 @@ func trigger_impact(
 	if shake_px > 0.0:
 		add_trauma(clampf(shake_px / 18.0, 0.0, 1.0), kick_dir)
 		_impact_shake_amp = maxf(_impact_shake_amp, shake_px)
+		if _zoom_punch_spring != null and _get_shake_strength() > 0.01 and not _cinematic_cam_override:
+			var punch: float = clampf(shake_px / 22.0, 0.0, 1.0) * 0.55 * _get_shake_strength()
+			_zoom_punch_spring.add_velocity_scalar(punch)
 	elif kick_dir.length_squared() > 0.0001:
 		add_trauma(0.0, kick_dir)
 	if hitstop_sec > 0.0 and is_inside_tree():
@@ -221,16 +349,31 @@ func _upload_post_uniforms() -> void:
 	if mat == null:
 		return
 
+	var base_ab: float = BASE_ABERRATION * 0.25 if _cinematic_suppress_distortion else BASE_ABERRATION
 	var sanity_ab: float = 0.0
-	if player != null and player.sanity < 40.0:
+	if not _cinematic_suppress_distortion and player != null and player.sanity < 40.0:
 		_sanity_pulse_phase += 0.08
 		var t: float = clampf((40.0 - player.sanity) / 40.0, 0.0, 1.0)
 		sanity_ab = t * (0.004 + 0.003 * (0.5 + 0.5 * sin(_sanity_pulse_phase)))
 
-	mat.set_shader_parameter(&"aberration", clampf(BASE_ABERRATION + _aberration_kick + sanity_ab, 0.0, 0.08))
+	mat.set_shader_parameter(&"aberration", clampf(base_ab + _aberration_kick + sanity_ab, 0.0, 0.08))
 	var out_flash: float = minf(_flash, REDUCED_FLASH_MAX) if _is_reduce_flashing() else _flash
 	mat.set_shader_parameter(&"flash", clampf(out_flash, 0.0, 1.0))
 	mat.set_shader_parameter(&"grace_grayscale", clampf(_grace_grayscale, 0.0, 1.0))
+	mat.set_shader_parameter(&"x_dim_collapse", clampf(_x_dim_collapse, 0.0, 1.0))
+
+	var vp_size: Vector2 = get_viewport_rect().size
+	var canvas_xform: Transform2D = get_viewport().get_canvas_transform()
+	if light_trail_manager != null:
+		light_trail_manager.fill_shader_uniforms(canvas_xform, vp_size, mat)
+	else:
+		mat.set_shader_parameter(&"trail_count", 0)
+	if x_dim_director != null:
+		x_dim_director.upload_checkpoint_beacon(canvas_xform, vp_size, mat)
+	else:
+		mat.set_shader_parameter(&"checkpoint_beacon", Vector4(0.5, 0.5, 0.0, 0.0))
+	if world_wake_system != null:
+		world_wake_system.fill_ripple_uniforms(canvas_xform, vp_size, mat)
 
 	var ring_names: Array[StringName] = [&"ring0", &"ring1", &"ring2", &"ring3"]
 	for i in range(MAX_RINGS):
@@ -272,40 +415,72 @@ func _update_player_screen_pos() -> void:
 	var viewport_size: Vector2 = get_viewport_rect().size
 	if viewport_size.x <= 0.0 or viewport_size.y <= 0.0:
 		return
-	var screen_origin: Vector2 = player.get_global_transform_with_canvas().origin
+	var canvas_xform: Transform2D = get_viewport().get_canvas_transform()
+	var light_center_world: Vector2 = player.global_position + Vector2(0.0, -40.0)
+	var screen_origin: Vector2 = canvas_xform * light_center_world
 	var norm_pos := Vector2(
 		clampf(screen_origin.x / viewport_size.x, 0.0, 1.0),
 		clampf(screen_origin.y / viewport_size.y, 0.0, 1.0)
 	)
 	mat.set_shader_parameter(&"player_screen_pos", norm_pos)
 
+	var gs: Node = get_node_or_null("/root/GameState")
+	if gs != null:
+		if bool(gs.get(&"x_dim_active")) or player.sanity <= 0.0:
+			gs.set(&"light_radius_px", 0.0)
+		else:
+			var min_r: float = float(mat.get_shader_parameter(&"min_radius"))
+			var max_r: float = float(mat.get_shader_parameter(&"max_radius"))
+			if min_r <= 0.0:
+				min_r = 0.14
+			if max_r <= 0.0:
+				max_r = 0.72
+			var r_uv: float = lerpf(min_r, max_r, player.get_sanity_ratio())
+			var cam_scale_y: float = maxf(canvas_xform.y.length(), 0.05)
+			gs.set(&"light_radius_px", (r_uv * viewport_size.y) / cam_scale_y)
+
 
 func _update_camera_shake(delta: float) -> void:
 	if _player_camera == null:
 		return
 	var shake_scale: float = _get_shake_strength()
+	if _zoom_punch_spring != null:
+		if shake_scale <= 0.0001 or _cinematic_cam_override:
+			_zoom_punch_spring.reset_scalar(1.0)
+			_zoom_punch_mult = 1.0
+		else:
+			_zoom_punch_mult = clampf(_zoom_punch_spring.step_scalar(delta, 1.0), 0.96, 1.055)
+			if absf(_zoom_punch_mult - 1.0) < 0.0008 and absf(_zoom_punch_spring.get_velocity().x) < 0.01:
+				_zoom_punch_mult = 1.0
+				_zoom_punch_spring.reset_scalar(1.0)
 	if shake_scale <= 0.0001:
 		_player_camera.offset = Vector2.ZERO
+		_player_camera.rotation = 0.0
 		return
 	var low_sanity: bool = player != null and player.sanity < 20.0
 	if _trauma <= 0.0001 and _kick_offset.length() <= 0.1 and not low_sanity:
 		_player_camera.offset = Vector2.ZERO
+		_player_camera.rotation = 0.0
 		return
 
-	var total_amp: float = (_trauma * _trauma) * MAX_TRAUMA_OFFSET_PX
+	var trauma_sq: float = _trauma * _trauma
+	var total_amp: float = trauma_sq * MAX_TRAUMA_OFFSET_PX
 	if low_sanity:
 		var intensity: float = clampf((20.0 - player.sanity) / 20.0, 0.0, 1.0)
 		total_amp = maxf(total_amp, camera_shake_max_offset * intensity)
 
 	var shake_vec: Vector2 = Vector2.ZERO
+	var roll_rad: float = 0.0
 	if total_amp > 0.05:
 		_shake_phase += delta * camera_shake_frequency
 		var sx: float = 0.58 * sin(_shake_phase) + 0.27 * sin(_shake_phase * 2.13 + 1.1) + 0.15 * sin(_shake_phase * 3.71 + 2.4)
 		var sy: float = 0.54 * cos(_shake_phase * 1.37 + 0.4) + 0.30 * sin(_shake_phase * 2.57 + 1.9) + 0.16 * cos(_shake_phase * 4.07 + 0.8)
 		shake_vec = Vector2(sx, sy) * total_amp
+		roll_rad = sin(_shake_phase * 0.78 + 0.6) * MAX_TRAUMA_ROLL_RAD * trauma_sq * shake_scale
 
 	var combined: Vector2 = (shake_vec + _kick_offset) * shake_scale
 	_player_camera.offset = Vector2(roundf(combined.x), roundf(combined.y))
+	_player_camera.rotation = 0.0 if _cinematic_cam_override else roll_rad
 
 
 func _get_shake_strength() -> float:

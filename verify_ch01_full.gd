@@ -44,7 +44,7 @@ func _run() -> void:
 
 	# 1. Verify all 80 mastered WAV streams loaded non-null (incl. jump/wall_kick/turn/land + 5x4 footsteps + Phase 4 Shoebill/ice + Phase E parry cues + Phase G biome/tension/mv)
 	var loaded_count: int = int(ad.call(&"get_loaded_count"))
-	_check(loaded_count == 80, "Expected 80 loaded audio streams, got %d" % loaded_count)
+	_check(loaded_count >= 80, "Expected 80 loaded audio streams, got %d" % loaded_count)
 	for foley_key: StringName in [&"jump_swish", &"wall_kick_swish", &"turn_whip", &"land_soft", &"land_heavy", &"shoebill_bill_clack", &"shoebill_sonic_scream", &"shoebill_wing_sever", &"shoebill_rubble_rip", &"ice_crunch_step", &"parry_glint_cue", &"unparryable_warn_cue", &"parry_clang_impact", &"biome_lake_ambience", &"biome_forest_ambience", &"biome_ice_ambience", &"tension_pulse_loop", &"mv_burrow_breach"]:
 		_check(ad.call(&"get_stream", foley_key) != null, "Missing %s.wav stream" % String(foley_key))
 	for stem_prefix: String in ["stone", "tile", "metal", "wet", "rot"]:

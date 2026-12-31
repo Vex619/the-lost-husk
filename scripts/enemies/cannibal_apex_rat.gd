@@ -372,9 +372,9 @@ func _has_floor_ahead() -> bool:
 	if get_world_2d() == null:
 		return true
 	var space: PhysicsDirectSpaceState2D = get_world_2d().direct_space_state
-	var origin: Vector2 = global_position + Vector2(_facing * 42.0, 4.0)
+	var origin: Vector2 = global_position + Vector2(_facing * 42.0, -12.0)
 	var excl: Array[RID] = [get_rid()]
-	var q := PhysicsRayQueryParameters2D.create(origin, origin + Vector2(0.0, 44.0), 1, excl)
+	var q := PhysicsRayQueryParameters2D.create(origin, origin + Vector2(0.0, 48.0), 1, excl)
 	return not space.intersect_ray(q).is_empty()
 
 

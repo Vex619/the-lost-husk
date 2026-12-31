@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" path="res://scenes/environment/watching_eye.tscn" id="eye_scene"]
 [ext_resource type="PackedScene" path="res://scenes/effects/spore_ash.tscn" id="fx_spore"]
 [ext_resource type="Texture2D" path="res://assets/art/ch01/biomes/blood_moon_sky_bg.png" id="tex_bg"]
+[ext_resource type="Script" path="res://scripts/world/vertical_updraft.gd" id="mv_updraft"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
 size = Vector2(1600, 80)
@@ -24,6 +25,9 @@ size = Vector2(80, 560)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_door"]
 size = Vector2(60, 160)
 
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p27_pocket"]
+size = Vector2(160, 20)
 [node name="Room" type="Node2D" node_paths=PackedStringArray("player", "darkness_rect")]
 script = ExtResource("1_room")
 player = NodePath("Player")
@@ -142,3 +146,32 @@ position = Vector2(1420, 719)
 position = Vector2(180, 719)
 
 [node name="SanityOverlay" parent="." instance=ExtResource("5_overlay")]
+
+[node name="SafePocketLedge" type="StaticBody2D" parent="."]
+position = Vector2(800, 540)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SafePocketLedge"]
+shape = SubResource("RectangleShape2D_p27_pocket")
+
+[node name="Visual" type="ColorRect" parent="SafePocketLedge"]
+offset_left = -80.0
+offset_top = -10.0
+offset_right = 80.0
+offset_bottom = 10.0
+color = Color(0.32, 0.34, 0.35, 1)
+
+[node name="DescentAirflowW" type="Area2D" parent="."]
+position = Vector2(520, 720)
+script = ExtResource("mv_updraft")
+column_width = 140.0
+column_height = 480.0
+lift_acceleration = 900.0
+max_upward_speed = -260.0
+
+[node name="DescentAirflowE" type="Area2D" parent="."]
+position = Vector2(1080, 720)
+script = ExtResource("mv_updraft")
+column_width = 140.0
+column_height = 480.0
+lift_acceleration = 900.0
+max_upward_speed = -260.0

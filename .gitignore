@@ -2,8 +2,16 @@
 .godot/
 /android/
 
-# Exported binaries
+# Exported binaries and local distributables
 /build/
+/the-lost-husk-playtest.zip
+
+# Playtest harness runtime artifacts
+/playtest/out/
+/playtest/.bin/
+
+# Unrelated local scratch/showcase subproject
+/showcase_solstice_citadel/
 
 # Python cache
 __pycache__/
