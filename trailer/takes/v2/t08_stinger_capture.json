@@ -1,0 +1,174 @@
+{
+  "take_id": "t08_stinger_capture",
+  "slot_alias": "v2_11_post_title_stinger",
+  "act": "Post-Title Stinger (00:57-01:00)",
+  "description": "Post-title monochrome X-Dimension ambush stinger in R17 under 3 unblinking VaultEyes: Phantom stalks in and lunges into an aggressive crash push-in (1.55x -> 2.15x) culminating in peak-terror flash climax.",
+  "scene": "res://scenes/rooms/ch01/R17.tscn",
+  "duration_sec": 5.0,
+  "fps": 60,
+  "frames": 300,
+  "resolution": "1920x1080",
+  "crf": 14,
+  "seed": 1011,
+  "dimension": "x",
+  "x_dim_instant": true,
+  "suppress_cinematics": true,
+  "keep_player_alive": true,
+  "cam_mode": "dolly",
+  "cam_spec": "/home/dharmishthantal/the-lost-husk/trailer/replays/v2/cams/cam_t08_stinger_capture.json",
+  "replay": "/home/dharmishthantal/the-lost-husk/trailer/replays/v2/replay_t08_stinger_capture.json",
+  "action_apex_sec": 3.55,
+  "hud_keep_patterns": [],
+  "dread_clamp": {
+    "darkness_alpha_max": 0.54,
+    "x_dim_exterior_dark_max": 0.24,
+    "dread_override_max": 0.2,
+    "assimilation_vein_max": 0.0,
+    "dither_strength_low_max": 0.16,
+    "dither_strength_high_max": 0.08,
+    "grain_strength_max": 0.006,
+    "hide_xdim_checkpoint_anchor": true
+  },
+  "setup": {
+    "player_spawn": [
+      720.0,
+      719.0
+    ],
+    "player_facing": 1.0,
+    "player_sanity": 0.0,
+    "player_hearts": 5,
+    "sanity_drain_paused": true,
+    "actions": [
+      {
+        "kind": "spawn_phantom",
+        "name": "StingerPhantom",
+        "pos": [
+          1060.0,
+          620.0
+        ],
+        "sonar_revealed": true
+      }
+    ]
+  },
+  "timed_events": [
+    {
+      "frame": 110,
+      "kind": "play_psycho",
+      "key": "phantom_step",
+      "volume_db": -6.0,
+      "pitch": 0.88
+    },
+    {
+      "frame": 195,
+      "kind": "play_psycho",
+      "key": "phantom_sob",
+      "volume_db": -5.0,
+      "pitch": 0.9
+    },
+    {
+      "frame": 234,
+      "kind": "set_node_pos",
+      "node": "StingerPhantom",
+      "pos": [
+        870.0,
+        675.0
+      ]
+    },
+    {
+      "frame": 236,
+      "kind": "call_node",
+      "node": "StingerPhantom",
+      "method": "trigger_attack_flash_now"
+    },
+    {
+      "frame": 248,
+      "kind": "set_node_pos",
+      "node": "StingerPhantom",
+      "pos": [
+        845.0,
+        675.0
+      ]
+    },
+    {
+      "frame": 250,
+      "kind": "call_node",
+      "node": "StingerPhantom",
+      "method": "trigger_attack_flash_now"
+    },
+    {
+      "frame": 252,
+      "kind": "trigger_hyperglitch",
+      "strength": 0.85
+    },
+    {
+      "frame": 252,
+      "kind": "inject_flash_light",
+      "pos": [
+        845.0,
+        650.0
+      ],
+      "intensity": 1.25,
+      "radius": 420.0,
+      "color": [
+        0.92,
+        0.96,
+        0.95,
+        1.0
+      ],
+      "decay": 3.0
+    },
+    {
+      "frame": 254,
+      "kind": "play_psycho",
+      "key": "bowed_metal_sting",
+      "volume_db": -3.0,
+      "pitch": 0.78
+    },
+    {
+      "frame": 264,
+      "kind": "call_node",
+      "node": "StingerPhantom",
+      "method": "trigger_attack_flash_now"
+    },
+    {
+      "frame": 276,
+      "kind": "trigger_hyperglitch",
+      "strength": 0.92
+    },
+    {
+      "frame": 278,
+      "kind": "call_node",
+      "node": "StingerPhantom",
+      "method": "trigger_attack_flash_now"
+    },
+    {
+      "frame": 288,
+      "kind": "inject_flash_light",
+      "pos": [
+        835.0,
+        650.0
+      ],
+      "intensity": 1.35,
+      "radius": 440.0,
+      "color": [
+        0.95,
+        0.98,
+        0.97,
+        1.0
+      ],
+      "decay": 2.4
+    },
+    {
+      "frame": 292,
+      "kind": "call_node",
+      "node": "StingerPhantom",
+      "method": "trigger_attack_flash_now"
+    },
+    {
+      "frame": 296,
+      "kind": "call_node",
+      "node": "StingerPhantom",
+      "method": "trigger_attack_flash_now"
+    }
+  ]
+}

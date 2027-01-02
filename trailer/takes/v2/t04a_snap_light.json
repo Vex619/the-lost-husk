@@ -1,0 +1,44 @@
+{
+  "take_id": "t04a_snap_light",
+  "slot_alias": "v2_06a_snapcut_light",
+  "act": "Act 2.5 Signature Double Take - Light",
+  "description": "Exact-pose Light-dimension mirror of t04b_snap_xdim: identical room (P11), rng_seed=4242, shared replay, and 1.38x->1.62x Camera2D rail for frame-accurate mid-stride snap-cuts.",
+  "scene": "res://scenes/rooms/ch01/P11.tscn",
+  "duration_sec": 6.0,
+  "fps": 60,
+  "frames": 360,
+  "resolution": "1920x1080",
+  "crf": 14,
+  "seed": 4242,
+  "dimension": "light",
+  "x_dim_instant": false,
+  "suppress_cinematics": true,
+  "keep_player_alive": true,
+  "cam_mode": "dolly",
+  "cam_spec": "/home/dharmishthantal/the-lost-husk/trailer/replays/v2/cams/cam_t04_snapcut.json",
+  "replay": "/home/dharmishthantal/the-lost-husk/trailer/replays/v2/replay_t04_snapcut.json",
+  "action_apex_sec": 2.4,
+  "hud_keep_patterns": [],
+  "dread_clamp": {},
+  "setup": {
+    "player_spawn": [
+      640.0,
+      719.0
+    ],
+    "player_facing": 1.0,
+    "player_sanity": 86.0,
+    "player_hearts": 5,
+    "sanity_drain_paused": true,
+    "actions": [
+      {
+        "kind": "set_node_pos",
+        "node": "NullHound0",
+        "pos": [
+          1560.0,
+          719.0
+        ]
+      }
+    ]
+  },
+  "timed_events": []
+}

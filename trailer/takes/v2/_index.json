@@ -1,0 +1,70 @@
+{
+  "count": 13,
+  "takes": [
+    {
+      "take_id": "t01_cold_open_eye",
+      "slot_alias": "v2_01_hook_watching_eye",
+      "spec_path": "/home/dharmishthantal/the-lost-husk/trailer/takes/v2/t01_cold_open_eye.json"
+    },
+    {
+      "take_id": "t02_hide_stalk",
+      "slot_alias": "v2_02_stealth_stalker_hide",
+      "spec_path": "/home/dharmishthantal/the-lost-husk/trailer/takes/v2/t02_hide_stalk.json"
+    },
+    {
+      "take_id": "t03a_morph_form_1",
+      "slot_alias": "v2_03_morph_showcase_a",
+      "spec_path": "/home/dharmishthantal/the-lost-husk/trailer/takes/v2/t03a_morph_form_1.json"
+    },
+    {
+      "take_id": "t03b_morph_form_2",
+      "slot_alias": "v2_04_morph_showcase_b",
+      "spec_path": "/home/dharmishthantal/the-lost-husk/trailer/takes/v2/t03b_morph_form_2.json"
+    },
+    {
+      "take_id": "t03c_morph_form_3",
+      "slot_alias": "v2_05_morph_showcase_c",
+      "spec_path": "/home/dharmishthantal/the-lost-husk/trailer/takes/v2/t03c_morph_form_3.json"
+    },
+    {
+      "take_id": "t04a_snap_light",
+      "slot_alias": "v2_06a_snapcut_light",
+      "spec_path": "/home/dharmishthantal/the-lost-husk/trailer/takes/v2/t04a_snap_light.json"
+    },
+    {
+      "take_id": "t04b_snap_xdim",
+      "slot_alias": "v2_06b_snapcut_xdim",
+      "spec_path": "/home/dharmishthantal/the-lost-husk/trailer/takes/v2/t04b_snap_xdim.json"
+    },
+    {
+      "take_id": "t05_xdim_stalker",
+      "slot_alias": "v2_07_xdim_monochrome_hunt",
+      "spec_path": "/home/dharmishthantal/the-lost-husk/trailer/takes/v2/t05_xdim_stalker.json"
+    },
+    {
+      "take_id": "t06a_hazard_lasers",
+      "slot_alias": "v2_08_hazard_laser_pillars",
+      "spec_path": "/home/dharmishthantal/the-lost-husk/trailer/takes/v2/t06a_hazard_lasers.json"
+    },
+    {
+      "take_id": "t06b_hazard_beasts",
+      "slot_alias": "v2_09_hazard_beast_roller",
+      "spec_path": "/home/dharmishthantal/the-lost-husk/trailer/takes/v2/t06b_hazard_beasts.json"
+    },
+    {
+      "take_id": "t07_boss_reveal_clash",
+      "slot_alias": "v2_10_bird_boss_climax",
+      "spec_path": "/home/dharmishthantal/the-lost-husk/trailer/takes/v2/t07_boss_reveal_clash.json"
+    },
+    {
+      "take_id": "t08_stinger_capture",
+      "slot_alias": "v2_11_post_title_stinger",
+      "spec_path": "/home/dharmishthantal/the-lost-husk/trailer/takes/v2/t08_stinger_capture.json"
+    },
+    {
+      "take_id": "t09_death_quote_hold",
+      "slot_alias": "v2_12_death_quote_hold",
+      "spec_path": "/home/dharmishthantal/the-lost-husk/trailer/takes/v2/t09_death_quote_hold.json"
+    }
+  ]
+}

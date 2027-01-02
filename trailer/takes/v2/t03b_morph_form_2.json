@@ -1,0 +1,107 @@
+{
+  "take_id": "t03b_morph_form_2",
+  "slot_alias": "v2_04_morph_showcase_b",
+  "act": "Act 2 Consume & Wear",
+  "description": "Tight 1.58x->1.76x tracking on consuming fallen Bat corpse and morphing into Bat Form, launching into 360-degree flight with expanding cyan sonar rings in P5 shaft.",
+  "scene": "res://scenes/rooms/ch01/P5.tscn",
+  "duration_sec": 4.0,
+  "fps": 60,
+  "frames": 240,
+  "resolution": "1920x1080",
+  "crf": 14,
+  "seed": 1004,
+  "dimension": "light",
+  "x_dim_instant": false,
+  "suppress_cinematics": true,
+  "keep_player_alive": true,
+  "cam_mode": "dolly",
+  "cam_spec": "/home/dharmishthantal/the-lost-husk/trailer/replays/v2/cams/cam_t03b_morph_form_2.json",
+  "replay": "/home/dharmishthantal/the-lost-husk/trailer/replays/v2/replay_t03b_morph_form_2.json",
+  "action_apex_sec": 1.7,
+  "hud_keep_patterns": [],
+  "dread_clamp": {},
+  "setup": {
+    "player_spawn": [
+      680.0,
+      959.0
+    ],
+    "player_facing": 1.0,
+    "player_sanity": 92.0,
+    "player_hearts": 5,
+    "sanity_drain_paused": true,
+    "actions": [
+      {
+        "kind": "disable_node",
+        "node": "BelfryBell1"
+      },
+      {
+        "kind": "disable_node",
+        "node": "BelfryBell2"
+      },
+      {
+        "kind": "disable_node",
+        "node": "BelfryBell3"
+      },
+      {
+        "kind": "disable_node",
+        "node": "RoachUpper"
+      },
+      {
+        "kind": "disable_node",
+        "node": "RoachMid"
+      },
+      {
+        "kind": "disable_node",
+        "node": "BatUpper"
+      },
+      {
+        "kind": "prepare_corpse",
+        "node": "BatMid",
+        "pos": [
+          735.0,
+          959.0
+        ]
+      }
+    ]
+  },
+  "timed_events": [
+    {
+      "frame": 28,
+      "kind": "consume_corpse"
+    },
+    {
+      "frame": 50,
+      "kind": "shapeshift",
+      "form": "bat"
+    },
+    {
+      "frame": 52,
+      "kind": "inject_flash_light",
+      "pos": [
+        735.0,
+        910.0
+      ],
+      "intensity": 1.0,
+      "radius": 380.0,
+      "color": [
+        0.22,
+        0.96,
+        1.0,
+        1.0
+      ],
+      "decay": 4.8
+    },
+    {
+      "frame": 110,
+      "kind": "play_sfx",
+      "key": "mv_sonar_echo",
+      "volume_db": -6.0
+    },
+    {
+      "frame": 175,
+      "kind": "play_sfx",
+      "key": "mv_sonar_echo",
+      "volume_db": -7.0
+    }
+  ]
+}

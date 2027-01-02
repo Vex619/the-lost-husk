@@ -1,0 +1,67 @@
+{
+  "take_id": "t05_xdim_stalker",
+  "slot_alias": "v2_07_xdim_monochrome_hunt",
+  "act": "Act 2.5 Dread Escalation",
+  "description": "High-dread monochrome X-Dimension encounter with hostile NullHound predator lunging at player, framed at 1.50x->1.64x with subtle handheld drift and H.264-safe dread clamp.",
+  "scene": "res://scenes/rooms/ch01/P11.tscn",
+  "duration_sec": 5.0,
+  "fps": 60,
+  "frames": 300,
+  "resolution": "1920x1080",
+  "crf": 14,
+  "seed": 1007,
+  "dimension": "x",
+  "x_dim_instant": true,
+  "suppress_cinematics": true,
+  "keep_player_alive": true,
+  "cam_mode": "dolly",
+  "cam_spec": "/home/dharmishthantal/the-lost-husk/trailer/replays/v2/cams/cam_t05_xdim_stalker.json",
+  "replay": "/home/dharmishthantal/the-lost-husk/trailer/replays/v2/replay_t05_xdim_stalker.json",
+  "action_apex_sec": 2.6,
+  "hud_keep_patterns": [],
+  "dread_clamp": {
+    "darkness_alpha_max": 0.58,
+    "x_dim_exterior_dark_max": 0.28,
+    "dread_override_max": 0.24,
+    "assimilation_vein_max": 0.0,
+    "dither_strength_low_max": 0.2,
+    "dither_strength_high_max": 0.1,
+    "grain_strength_max": 0.006,
+    "hide_xdim_checkpoint_anchor": true
+  },
+  "setup": {
+    "player_spawn": [
+      1260.0,
+      719.0
+    ],
+    "player_facing": 1.0,
+    "player_sanity": 0.0,
+    "player_hearts": 5,
+    "sanity_drain_paused": true,
+    "actions": [
+      {
+        "kind": "set_node_pos",
+        "node": "NullHound0",
+        "pos": [
+          1520.0,
+          719.0
+        ]
+      }
+    ]
+  },
+  "timed_events": [
+    {
+      "frame": 45,
+      "kind": "play_sfx",
+      "key": "dry_click",
+      "volume_db": -6.0
+    },
+    {
+      "frame": 160,
+      "kind": "play_psycho",
+      "key": "bowed_metal_sting",
+      "volume_db": -10.0,
+      "pitch": 0.85
+    }
+  ]
+}

@@ -1,0 +1,450 @@
+{
+  "version": 2,
+  "project": "the-lost-husk",
+  "stage": "Stage 1 - Raw Rushes & Separated BGM-Free Audio Stems",
+  "take_count": 13,
+  "takes": [
+    {
+      "take_id": "t01_cold_open_eye",
+      "slot_alias": "v2_01_hook_watching_eye",
+      "act": "Act 1 Cold-Open Hook",
+      "scene": "res://scenes/rooms/ch01/R1.tscn",
+      "dimension": "light",
+      "description": "Watching Eye altar room (R1): slow cubic Camera2D push-in (1.35x -> 1.95x) on giant CivicFresco eye + volumetric light shaft as protagonist steps into the cyan beam and light flickers.",
+      "duration_sec": 5.0,
+      "expected_frames": 300,
+      "actual_frames": 300,
+      "resolution": "1920x1080",
+      "r_frame_rate": "60/1",
+      "pix_fmt": "yuv420p",
+      "action_apex_sec": 2.8,
+      "video_clean_mp4": "/home/dharmishthantal/the-lost-husk/trailer/renders/v2_batch/t01_cold_open_eye/video_clean.mp4",
+      "full_wav": "/home/dharmishthantal/the-lost-husk/trailer/renders/v2_batch/t01_cold_open_eye/full.wav",
+      "sfx_wav": "/home/dharmishthantal/the-lost-husk/trailer/renders/v2_batch/t01_cold_open_eye/sfx.wav",
+      "ambience_wav": "/home/dharmishthantal/the-lost-husk/trailer/renders/v2_batch/t01_cold_open_eye/ambience.wav",
+      "contact_sheet_png": "/home/dharmishthantal/the-lost-husk/trailer/renders/v2_batch/t01_cold_open_eye/contact_sheet.png",
+      "audio_stats": {
+        "full": {
+          "mean_db": -31.8,
+          "max_db": -12.1
+        },
+        "sfx": {
+          "mean_db": -35.7,
+          "max_db": -13.2
+        },
+        "ambience": {
+          "mean_db": -34.1,
+          "max_db": -22.2
+        }
+      }
+    },
+    {
+      "take_id": "t02_hide_stalk",
+      "slot_alias": "v2_02_stealth_stalker_hide",
+      "act": "Act 1 Tension",
+      "scene": "res://scenes/rooms/ch01/P10.tscn",
+      "dimension": "light",
+      "description": "Stealth tension corridor (P10): tight 1.45x->1.58x lateral Camera2D slide with subtle breathing drift as protagonist retreats into shadow while Warden Guard stalks into frame.",
+      "duration_sec": 5.0,
+      "expected_frames": 300,
+      "actual_frames": 300,
+      "resolution": "1920x1080",
+      "r_frame_rate": "60/1",
+      "pix_fmt": "yuv420p",
+      "action_apex_sec": 2.6,
+      "video_clean_mp4": "/home/dharmishthantal/the-lost-husk/trailer/renders/v2_batch/t02_hide_stalk/video_clean.mp4",
+      "full_wav": "/home/dharmishthantal/the-lost-husk/trailer/renders/v2_batch/t02_hide_stalk/full.wav",
+      "sfx_wav": "/home/dharmishthantal/the-lost-husk/trailer/renders/v2_batch/t02_hide_stalk/sfx.wav",
+      "ambience_wav": "/home/dharmishthantal/the-lost-husk/trailer/renders/v2_batch/t02_hide_stalk/ambience.wav",
+      "contact_sheet_png": "/home/dharmishthantal/the-lost-husk/trailer/renders/v2_batch/t02_hide_stalk/contact_sheet.png",
+      "audio_stats": {
+        "full": {
+          "mean_db": -18.2,
+          "max_db": -1.3
+        },
+        "sfx": {
+          "mean_db": -18.6,
+          "max_db": -1.2
+        },
+        "ambience": {
+          "mean_db": -28.6,
+          "max_db": -17.5
+        }
+      }
+    },
+    {
+      "take_id": "t03a_morph_form_1",
+      "slot_alias": "v2_03_morph_showcase_a",
+      "act": "Act 2 Consume & Wear",
+      "scene": "res://scenes/rooms/ch01/P14.tscn",
+      "dimension": "light",
+      "description": "Tight 1.62x->1.80x framing on consuming fallen Rat corpse in P14 Crypt and morphing into Rat Form, exploding into high-speed quadruped sprint and agile vault leaps.",
+      "duration_sec": 4.0,
+      "expected_frames": 240,
+      "actual_frames": 240,
+      "resolution": "1920x1080",
+      "r_frame_rate": "60/1",
+      "pix_fmt": "yuv420p",
+      "action_apex_sec": 1.65,
+      "video_clean_mp4": "/home/dharmishthantal/the-lost-husk/trailer/renders/v2_batch/t03a_morph_form_1/video_clean.mp4",
+      "full_wav": "/home/dharmishthantal/the-lost-husk/trailer/renders/v2_batch/t03a_morph_form_1/full.wav",
+      "sfx_wav": "/home/dharmishthantal/the-lost-husk/trailer/renders/v2_batch/t03a_morph_form_1/sfx.wav",
+      "ambience_wav": "/home/dharmishthantal/the-lost-husk/trailer/renders/v2_batch/t03a_morph_form_1/ambience.wav",
+      "contact_sheet_png": "/home/dharmishthantal/the-lost-husk/trailer/renders/v2_batch/t03a_morph_form_1/contact_sheet.png",
+      "audio_stats": {
+        "full": {
+          "mean_db": -24.9,
+          "max_db": -8.5
+        },
+        "sfx": {
+          "mean_db": -33.3,
+          "max_db": -8.5
+        },
+        "ambience": {
+          "mean_db": -25.6,
+          "max_db": -15.6
+        }
+      }
+    },
+    {
+      "take_id": "t03b_morph_form_2",
+      "slot_alias": "v2_04_morph_showcase_b",
+      "act": "Act 2 Consume & Wear",
+      "scene": "res://scenes/rooms/ch01/P5.tscn",
+      "dimension": "light",
+      "description": "Tight 1.58x->1.76x tracking on consuming fallen Bat corpse and morphing into Bat Form, launching into 360-degree flight with expanding cyan sonar rings in P5 shaft.",
+      "duration_sec": 4.0,
+      "expected_frames": 240,
+      "actual_frames": 240,
+      "resolution": "1920x1080",
+      "r_frame_rate": "60/1",
+      "pix_fmt": "yuv420p",
+      "action_apex_sec": 1.7,
+      "video_clean_mp4": "/home/dharmishthantal/the-lost-husk/trailer/renders/v2_batch/t03b_morph_form_2/video_clean.mp4",
+      "full_wav": "/home/dharmishthantal/the-lost-husk/trailer/renders/v2_batch/t03b_morph_form_2/full.wav",
+      "sfx_wav": "/home/dharmishthantal/the-lost-husk/trailer/renders/v2_batch/t03b_morph_form_2/sfx.wav",
+      "ambience_wav": "/home/dharmishthantal/the-lost-husk/trailer/renders/v2_batch/t03b_morph_form_2/ambience.wav",
+      "contact_sheet_png": "/home/dharmishthantal/the-lost-husk/trailer/renders/v2_batch/t03b_morph_form_2/contact_sheet.png",
+      "audio_stats": {
+        "full": {
+          "mean_db": -16.1,
+          "max_db": -3.8
+        },
+        "sfx": {
+          "mean_db": -16.2,
+          "max_db": -4.0
+        },
+        "ambience": {
+          "mean_db": -33.9,
+          "max_db": -22.2
+        }
+      }
+    },
+    {
+      "take_id": "t03c_morph_form_3",
+      "slot_alias": "v2_05_morph_showcase_c",
+      "act": "Act 2 Consume & Wear",
+      "scene": "res://scenes/rooms/ch01/P11.tscn",
+      "dimension": "light",
+      "description": "Tight 1.60x->1.78x tracking on consuming fallen Mole corpse and morphing into Mole Form, burrowing cleanly beneath the bunker floor slab and surging back out.",
+      "duration_sec": 4.0,
+      "expected_frames": 240,
+      "actual_frames": 240,
+      "resolution": "1920x1080",
+      "r_frame_rate": "60/1",
+      "pix_fmt": "yuv420p",
+      "action_apex_sec": 1.8,
+      "video_clean_mp4": "/home/dharmishthantal/the-lost-husk/trailer/renders/v2_batch/t03c_morph_form_3/video_clean.mp4",
+      "full_wav": "/home/dharmishthantal/the-lost-husk/trailer/renders/v2_batch/t03c_morph_form_3/full.wav",
+      "sfx_wav": "/home/dharmishthantal/the-lost-husk/trailer/renders/v2_batch/t03c_morph_form_3/sfx.wav",
+      "ambience_wav": "/home/dharmishthantal/the-lost-husk/trailer/renders/v2_batch/t03c_morph_form_3/ambience.wav",
+      "contact_sheet_png": "/home/dharmishthantal/the-lost-husk/trailer/renders/v2_batch/t03c_morph_form_3/contact_sheet.png",
+      "audio_stats": {
+        "full": {
+          "mean_db": -21.9,
+          "max_db": -6.1
+        },
+        "sfx": {
+          "mean_db": -22.9,
+          "max_db": -6.2
+        },
+        "ambience": {
+          "mean_db": -28.5,
+          "max_db": -17.9
+        }
+      }
+    },
+    {
+      "take_id": "t04a_snap_light",
+      "slot_alias": "v2_06a_snapcut_light",
+      "act": "Act 2.5 Signature Double Take - Light",
+      "scene": "res://scenes/rooms/ch01/P11.tscn",
+      "dimension": "light",
+      "description": "Exact-pose Light-dimension mirror of t04b_snap_xdim: identical room (P11), rng_seed=4242, shared replay, and 1.38x->1.62x Camera2D rail for frame-accurate mid-stride snap-cuts.",
+      "duration_sec": 6.0,
+      "expected_frames": 360,
+      "actual_frames": 360,
+      "resolution": "1920x1080",
+      "r_frame_rate": "60/1",
+      "pix_fmt": "yuv420p",
+      "action_apex_sec": 2.4,
+      "video_clean_mp4": "/home/dharmishthantal/the-lost-husk/trailer/renders/v2_batch/t04a_snap_light/video_clean.mp4",
+      "full_wav": "/home/dharmishthantal/the-lost-husk/trailer/renders/v2_batch/t04a_snap_light/full.wav",
+      "sfx_wav": "/home/dharmishthantal/the-lost-husk/trailer/renders/v2_batch/t04a_snap_light/sfx.wav",
+      "ambience_wav": "/home/dharmishthantal/the-lost-husk/trailer/renders/v2_batch/t04a_snap_light/ambience.wav",
+      "contact_sheet_png": "/home/dharmishthantal/the-lost-husk/trailer/renders/v2_batch/t04a_snap_light/contact_sheet.png",
+      "audio_stats": {
+        "full": {
+          "mean_db": -23.6,
+          "max_db": -4.7
+        },
+        "sfx": {
+          "mean_db": -23.7,
+          "max_db": -4.8
+        },
+        "ambience": {
+          "mean_db": -39.4,
+          "max_db": -21.2
+        }
+      }
+    },
+    {
+      "take_id": "t04b_snap_xdim",
+      "slot_alias": "v2_06b_snapcut_xdim",
+      "act": "Act 2.5 Signature Double Take - X-Dimension",
+      "scene": "res://scenes/rooms/ch01/P11.tscn",
+      "dimension": "x",
+      "description": "Exact-pose X-Dimension mirror of t04a_snap_light: identical room (P11), rng_seed=4242, shared replay, and 1.38x->1.62x Camera2D rail in crisp clamped monochrome X-Dimension.",
+      "duration_sec": 6.0,
+      "expected_frames": 360,
+      "actual_frames": 360,
+      "resolution": "1920x1080",
+      "r_frame_rate": "60/1",
+      "pix_fmt": "yuv420p",
+      "action_apex_sec": 2.4,
+      "video_clean_mp4": "/home/dharmishthantal/the-lost-husk/trailer/renders/v2_batch/t04b_snap_xdim/video_clean.mp4",
+      "full_wav": "/home/dharmishthantal/the-lost-husk/trailer/renders/v2_batch/t04b_snap_xdim/full.wav",
+      "sfx_wav": "/home/dharmishthantal/the-lost-husk/trailer/renders/v2_batch/t04b_snap_xdim/sfx.wav",
+      "ambience_wav": "/home/dharmishthantal/the-lost-husk/trailer/renders/v2_batch/t04b_snap_xdim/ambience.wav",
+      "contact_sheet_png": "/home/dharmishthantal/the-lost-husk/trailer/renders/v2_batch/t04b_snap_xdim/contact_sheet.png",
+      "audio_stats": {
+        "full": {
+          "mean_db": -19.4,
+          "max_db": -2.8
+        },
+        "sfx": {
+          "mean_db": -20.4,
+          "max_db": -3.2
+        },
+        "ambience": {
+          "mean_db": -26.4,
+          "max_db": -12.0
+        }
+      }
+    },
+    {
+      "take_id": "t05_xdim_stalker",
+      "slot_alias": "v2_07_xdim_monochrome_hunt",
+      "act": "Act 2.5 Dread Escalation",
+      "scene": "res://scenes/rooms/ch01/P11.tscn",
+      "dimension": "x",
+      "description": "High-dread monochrome X-Dimension encounter with hostile NullHound predator lunging at player, framed at 1.50x->1.64x with subtle handheld drift and H.264-safe dread clamp.",
+      "duration_sec": 5.0,
+      "expected_frames": 300,
+      "actual_frames": 300,
+      "resolution": "1920x1080",
+      "r_frame_rate": "60/1",
+      "pix_fmt": "yuv420p",
+      "action_apex_sec": 2.6,
+      "video_clean_mp4": "/home/dharmishthantal/the-lost-husk/trailer/renders/v2_batch/t05_xdim_stalker/video_clean.mp4",
+      "full_wav": "/home/dharmishthantal/the-lost-husk/trailer/renders/v2_batch/t05_xdim_stalker/full.wav",
+      "sfx_wav": "/home/dharmishthantal/the-lost-husk/trailer/renders/v2_batch/t05_xdim_stalker/sfx.wav",
+      "ambience_wav": "/home/dharmishthantal/the-lost-husk/trailer/renders/v2_batch/t05_xdim_stalker/ambience.wav",
+      "contact_sheet_png": "/home/dharmishthantal/the-lost-husk/trailer/renders/v2_batch/t05_xdim_stalker/contact_sheet.png",
+      "audio_stats": {
+        "full": {
+          "mean_db": -16.8,
+          "max_db": -1.1
+        },
+        "sfx": {
+          "mean_db": -18.7,
+          "max_db": -1.2
+        },
+        "ambience": {
+          "mean_db": -21.1,
+          "max_db": -10.6
+        }
+      }
+    },
+    {
+      "take_id": "t06a_hazard_lasers",
+      "slot_alias": "v2_08_hazard_laser_pillars",
+      "act": "Act 3 Escalation Montage",
+      "scene": "res://scenes/rooms/ch01/P25.tscn",
+      "dimension": "light",
+      "description": "Blood-Moon Vault (P25) crimson EclipseWard laser pillar gauntlet: sweeping 1.35x->1.55x lateral tracking as protagonist sprints and leaps across crumbling spans between firing red laser columns.",
+      "duration_sec": 4.5,
+      "expected_frames": 270,
+      "actual_frames": 270,
+      "resolution": "1920x1080",
+      "r_frame_rate": "60/1",
+      "pix_fmt": "yuv420p",
+      "action_apex_sec": 2.3,
+      "video_clean_mp4": "/home/dharmishthantal/the-lost-husk/trailer/renders/v2_batch/t06a_hazard_lasers/video_clean.mp4",
+      "full_wav": "/home/dharmishthantal/the-lost-husk/trailer/renders/v2_batch/t06a_hazard_lasers/full.wav",
+      "sfx_wav": "/home/dharmishthantal/the-lost-husk/trailer/renders/v2_batch/t06a_hazard_lasers/sfx.wav",
+      "ambience_wav": "/home/dharmishthantal/the-lost-husk/trailer/renders/v2_batch/t06a_hazard_lasers/ambience.wav",
+      "contact_sheet_png": "/home/dharmishthantal/the-lost-husk/trailer/renders/v2_batch/t06a_hazard_lasers/contact_sheet.png",
+      "audio_stats": {
+        "full": {
+          "mean_db": -27.7,
+          "max_db": -12.2
+        },
+        "sfx": {
+          "mean_db": -31.5,
+          "max_db": -12.2
+        },
+        "ambience": {
+          "mean_db": -30.0,
+          "max_db": -19.3
+        }
+      }
+    },
+    {
+      "take_id": "t06b_hazard_beasts",
+      "slot_alias": "v2_09_hazard_beast_roller",
+      "act": "Act 3 Escalation Montage",
+      "scene": "res://scenes/rooms/ch01/P14.tscn",
+      "dimension": "light",
+      "description": "High-energy beast & spiky hazard evasion in P14 (CannibalApexRat lunge + SpikeBuster + PoisonTrench + WatchingEyes) with dynamic 1.40x->1.60x tracking.",
+      "duration_sec": 4.5,
+      "expected_frames": 270,
+      "actual_frames": 270,
+      "resolution": "1920x1080",
+      "r_frame_rate": "60/1",
+      "pix_fmt": "yuv420p",
+      "action_apex_sec": 2.2,
+      "video_clean_mp4": "/home/dharmishthantal/the-lost-husk/trailer/renders/v2_batch/t06b_hazard_beasts/video_clean.mp4",
+      "full_wav": "/home/dharmishthantal/the-lost-husk/trailer/renders/v2_batch/t06b_hazard_beasts/full.wav",
+      "sfx_wav": "/home/dharmishthantal/the-lost-husk/trailer/renders/v2_batch/t06b_hazard_beasts/sfx.wav",
+      "ambience_wav": "/home/dharmishthantal/the-lost-husk/trailer/renders/v2_batch/t06b_hazard_beasts/ambience.wav",
+      "contact_sheet_png": "/home/dharmishthantal/the-lost-husk/trailer/renders/v2_batch/t06b_hazard_beasts/contact_sheet.png",
+      "audio_stats": {
+        "full": {
+          "mean_db": -20.0,
+          "max_db": -1.2
+        },
+        "sfx": {
+          "mean_db": -20.1,
+          "max_db": -1.0
+        },
+        "ambience": {
+          "mean_db": -25.7,
+          "max_db": -15.6
+        }
+      }
+    },
+    {
+      "take_id": "t07_boss_reveal_clash",
+      "slot_alias": "v2_10_bird_boss_climax",
+      "act": "Act 3 Climax",
+      "scene": "res://scenes/rooms/ch01/R12.tscn",
+      "dimension": "light",
+      "description": "Bird Boss arena (R12 Hollow Shoebill): immediate Frame-0 reveal + hyperglitch + continuous in-frame sonic scream, eagle dive, and wing-swing combat clash with monumental 1.48x->1.12x Camera2D pullback.",
+      "duration_sec": 8.0,
+      "expected_frames": 480,
+      "actual_frames": 480,
+      "resolution": "1920x1080",
+      "r_frame_rate": "60/1",
+      "pix_fmt": "yuv420p",
+      "action_apex_sec": 3.5,
+      "video_clean_mp4": "/home/dharmishthantal/the-lost-husk/trailer/renders/v2_batch/t07_boss_reveal_clash/video_clean.mp4",
+      "full_wav": "/home/dharmishthantal/the-lost-husk/trailer/renders/v2_batch/t07_boss_reveal_clash/full.wav",
+      "sfx_wav": "/home/dharmishthantal/the-lost-husk/trailer/renders/v2_batch/t07_boss_reveal_clash/sfx.wav",
+      "ambience_wav": "/home/dharmishthantal/the-lost-husk/trailer/renders/v2_batch/t07_boss_reveal_clash/ambience.wav",
+      "contact_sheet_png": "/home/dharmishthantal/the-lost-husk/trailer/renders/v2_batch/t07_boss_reveal_clash/contact_sheet.png",
+      "audio_stats": {
+        "full": {
+          "mean_db": -17.6,
+          "max_db": -1.2
+        },
+        "sfx": {
+          "mean_db": -17.4,
+          "max_db": -1.2
+        },
+        "ambience": {
+          "mean_db": -27.8,
+          "max_db": -16.1
+        }
+      }
+    },
+    {
+      "take_id": "t08_stinger_capture",
+      "slot_alias": "v2_11_post_title_stinger",
+      "act": "Post-Title Stinger (00:57-01:00)",
+      "scene": "res://scenes/rooms/ch01/R17.tscn",
+      "dimension": "x",
+      "description": "Post-title monochrome X-Dimension ambush stinger in R17 under 3 unblinking VaultEyes: Phantom stalks in and lunges into an aggressive crash push-in (1.55x -> 2.15x) culminating in peak-terror flash climax.",
+      "duration_sec": 5.0,
+      "expected_frames": 300,
+      "actual_frames": 300,
+      "resolution": "1920x1080",
+      "r_frame_rate": "60/1",
+      "pix_fmt": "yuv420p",
+      "action_apex_sec": 3.55,
+      "video_clean_mp4": "/home/dharmishthantal/the-lost-husk/trailer/renders/v2_batch/t08_stinger_capture/video_clean.mp4",
+      "full_wav": "/home/dharmishthantal/the-lost-husk/trailer/renders/v2_batch/t08_stinger_capture/full.wav",
+      "sfx_wav": "/home/dharmishthantal/the-lost-husk/trailer/renders/v2_batch/t08_stinger_capture/sfx.wav",
+      "ambience_wav": "/home/dharmishthantal/the-lost-husk/trailer/renders/v2_batch/t08_stinger_capture/ambience.wav",
+      "contact_sheet_png": "/home/dharmishthantal/the-lost-husk/trailer/renders/v2_batch/t08_stinger_capture/contact_sheet.png",
+      "audio_stats": {
+        "full": {
+          "mean_db": -16.4,
+          "max_db": -1.1
+        },
+        "sfx": {
+          "mean_db": -18.8,
+          "max_db": -1.2
+        },
+        "ambience": {
+          "mean_db": -20.1,
+          "max_db": -12.6
+        }
+      }
+    },
+    {
+      "take_id": "t09_death_quote_hold",
+      "slot_alias": "v2_12_death_quote_hold",
+      "act": "Atmospheric Death Quote Card",
+      "scene": "res://scenes/rooms/ch01/R1.tscn",
+      "dimension": "light",
+      "description": "Diegetic unattributed death quote hold over smoked oxblood veil + dark bunker backdrop with DeathOverlay preserved and RoomHudLayer / RiseHintLabel hidden, accompanied by death_toll sting.",
+      "duration_sec": 4.0,
+      "expected_frames": 240,
+      "actual_frames": 240,
+      "resolution": "1920x1080",
+      "r_frame_rate": "60/1",
+      "pix_fmt": "yuv420p",
+      "action_apex_sec": 1.5,
+      "video_clean_mp4": "/home/dharmishthantal/the-lost-husk/trailer/renders/v2_batch/t09_death_quote_hold/video_clean.mp4",
+      "full_wav": "/home/dharmishthantal/the-lost-husk/trailer/renders/v2_batch/t09_death_quote_hold/full.wav",
+      "sfx_wav": "/home/dharmishthantal/the-lost-husk/trailer/renders/v2_batch/t09_death_quote_hold/sfx.wav",
+      "ambience_wav": "/home/dharmishthantal/the-lost-husk/trailer/renders/v2_batch/t09_death_quote_hold/ambience.wav",
+      "contact_sheet_png": "/home/dharmishthantal/the-lost-husk/trailer/renders/v2_batch/t09_death_quote_hold/contact_sheet.png",
+      "audio_stats": {
+        "full": {
+          "mean_db": -16.4,
+          "max_db": -1.4
+        },
+        "sfx": {
+          "mean_db": -16.4,
+          "max_db": -1.2
+        },
+        "ambience": {
+          "mean_db": -34.0,
+          "max_db": -22.2
+        }
+      }
+    }
+  ]
+}

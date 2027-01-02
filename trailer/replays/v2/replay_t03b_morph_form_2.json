@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "seed": 1004,
+  "fps": 60,
+  "physics_tps": 60,
+  "total_frames": 240,
+  "events": [
+    {
+      "frame": 6,
+      "type": "action",
+      "action": "move_right",
+      "pressed": true,
+      "strength": 1.0
+    },
+    {
+      "frame": 20,
+      "type": "action",
+      "action": "move_right",
+      "pressed": false,
+      "strength": 0.0
+    },
+    {
+      "frame": 68,
+      "type": "action",
+      "action": "move_up",
+      "pressed": true,
+      "strength": 1.0
+    },
+    {
+      "frame": 68,
+      "type": "action",
+      "action": "move_right",
+      "pressed": true,
+      "strength": 1.0
+    },
+    {
+      "frame": 145,
+      "type": "action",
+      "action": "move_right",
+      "pressed": false,
+      "strength": 0.0
+    },
+    {
+      "frame": 150,
+      "type": "action",
+      "action": "move_left",
+      "pressed": true,
+      "strength": 1.0
+    },
+    {
+      "frame": 160,
+      "type": "action",
+      "action": "move_up",
+      "pressed": false,
+      "strength": 0.0
+    },
+    {
+      "frame": 165,
+      "type": "action",
+      "action": "move_up",
+      "pressed": true,
+      "strength": 1.0
+    },
+    {
+      "frame": 225,
+      "type": "action",
+      "action": "move_up",
+      "pressed": false,
+      "strength": 0.0
+    },
+    {
+      "frame": 232,
+      "type": "action",
+      "action": "move_left",
+      "pressed": false,
+      "strength": 0.0
+    }
+  ]
+}

@@ -1,0 +1,234 @@
+{
+  "master_wav": "/home/dharmishthantal/the-lost-husk/trailer/v2_edit/master_audio_48k.wav",
+  "forbidden_full_wav_used": false,
+  "sidechain_max_duck_db": -4.2,
+  "master_stats": {
+    "integrated_lufs": -14.0,
+    "true_peak_dbtp": -1.4,
+    "lra_lu": 5.2,
+    "silence_vacuum_rms_dbfs": -180.0,
+    "silence_vacuum_peak_dbfs": -180.0
+  },
+  "sfx_hygiene": {
+    "t01_cold_open_eye": {
+      "onsets": [
+        0.032,
+        0.715,
+        2.443
+      ],
+      "whoops_notched": []
+    },
+    "t02_hide_stalk": {
+      "onsets": [
+        0.032,
+        0.064,
+        0.427,
+        1.6,
+        1.995,
+        2.507,
+        4.053,
+        4.576
+      ],
+      "whoops_notched": []
+    },
+    "t03a_morph_form_1": {
+      "onsets": [
+        0.032,
+        0.832,
+        1.045,
+        2.485,
+        2.677,
+        2.795,
+        2.912,
+        2.955,
+        3.051,
+        3.328
+      ],
+      "whoops_notched": []
+    },
+    "t03b_morph_form_2": {
+      "onsets": [
+        0.032,
+        0.875,
+        1.077,
+        3.979
+      ],
+      "whoops_notched": [
+        {
+          "t0": 0.674,
+          "t1": 0.882,
+          "f_start_hz": 153,
+          "f_end_hz": 305,
+          "notch_hz": 154
+        },
+        {
+          "t0": 1.293,
+          "t1": 1.501,
+          "f_start_hz": 154,
+          "f_end_hz": 296,
+          "notch_hz": 298
+        },
+        {
+          "t0": 1.687,
+          "t1": 1.895,
+          "f_start_hz": 149,
+          "f_end_hz": 271,
+          "notch_hz": 148
+        },
+        {
+          "t0": 2.178,
+          "t1": 2.386,
+          "f_start_hz": 94,
+          "f_end_hz": 153,
+          "notch_hz": 151
+        },
+        {
+          "t0": 2.722,
+          "t1": 2.93,
+          "f_start_hz": 155,
+          "f_end_hz": 303,
+          "notch_hz": 153
+        }
+      ]
+    },
+    "t03c_morph_form_3": {
+      "onsets": [
+        0.032,
+        0.875,
+        1.077,
+        1.397,
+        2.549,
+        2.816,
+        3.595
+      ],
+      "whoops_notched": []
+    },
+    "t04a_snap_light": {
+      "onsets": [
+        0.032,
+        0.512,
+        2.347,
+        2.933,
+        3.189,
+        3.52,
+        3.872,
+        4.331,
+        5.205
+      ],
+      "whoops_notched": []
+    },
+    "t04b_snap_xdim": {
+      "onsets": [
+        0.032,
+        0.512,
+        2.336,
+        3.189,
+        3.531,
+        3.605,
+        3.712,
+        3.872,
+        4.331,
+        4.875,
+        4.971,
+        5.205
+      ],
+      "whoops_notched": [
+        {
+          "t0": 3.351,
+          "t1": 3.559,
+          "f_start_hz": 144,
+          "f_end_hz": 651,
+          "notch_hz": 75
+        }
+      ]
+    },
+    "t05_xdim_stalker": {
+      "onsets": [
+        0.032,
+        0.789,
+        0.885,
+        1.109,
+        1.696,
+        1.909,
+        2.059,
+        2.912,
+        3.104,
+        3.307,
+        4.981
+      ],
+      "whoops_notched": []
+    },
+    "t06a_hazard_lasers": {
+      "onsets": [
+        0.032,
+        0.864,
+        1.045,
+        3.285,
+        3.317,
+        4.181,
+        4.48
+      ],
+      "whoops_notched": []
+    },
+    "t06b_hazard_beasts": {
+      "onsets": [
+        0.032,
+        1.909,
+        2.325,
+        2.571,
+        3.125,
+        3.691
+      ],
+      "whoops_notched": []
+    },
+    "t07_boss_reveal_clash": {
+      "onsets": [
+        0.032,
+        0.224,
+        0.427,
+        0.469,
+        1.141,
+        1.216,
+        1.472,
+        1.728,
+        1.813,
+        2.005,
+        2.101,
+        2.165,
+        2.731,
+        3.147,
+        3.264,
+        3.36,
+        3.403,
+        3.563,
+        3.669,
+        3.925,
+        4.587,
+        4.683,
+        5.344,
+        6.101
+      ],
+      "whoops_notched": []
+    },
+    "t08_stinger_capture": {
+      "onsets": [
+        0.032,
+        0.651,
+        0.928,
+        2.016,
+        2.219,
+        2.539,
+        2.816,
+        4.981
+      ],
+      "whoops_notched": []
+    },
+    "t09_death_quote_hold": {
+      "onsets": [
+        0.032,
+        0.128
+      ],
+      "whoops_notched": []
+    }
+  }
+}

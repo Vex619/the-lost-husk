@@ -1,0 +1,205 @@
+{
+  "version": 1,
+  "seed": 1010,
+  "fps": 60,
+  "physics_tps": 60,
+  "total_frames": 480,
+  "events": [
+    {
+      "frame": 8,
+      "type": "action",
+      "action": "move_right",
+      "pressed": true,
+      "strength": 1.0
+    },
+    {
+      "frame": 54,
+      "type": "action",
+      "action": "jump",
+      "pressed": true,
+      "strength": 1.0
+    },
+    {
+      "frame": 64,
+      "type": "action",
+      "action": "attack",
+      "pressed": true,
+      "strength": 1.0
+    },
+    {
+      "frame": 68,
+      "type": "action",
+      "action": "jump",
+      "pressed": false,
+      "strength": 0.0
+    },
+    {
+      "frame": 72,
+      "type": "action",
+      "action": "move_right",
+      "pressed": false,
+      "strength": 0.0
+    },
+    {
+      "frame": 72,
+      "type": "action",
+      "action": "attack",
+      "pressed": false,
+      "strength": 0.0
+    },
+    {
+      "frame": 102,
+      "type": "action",
+      "action": "move_left",
+      "pressed": true,
+      "strength": 1.0
+    },
+    {
+      "frame": 132,
+      "type": "action",
+      "action": "jump",
+      "pressed": true,
+      "strength": 1.0
+    },
+    {
+      "frame": 148,
+      "type": "action",
+      "action": "jump",
+      "pressed": false,
+      "strength": 0.0
+    },
+    {
+      "frame": 152,
+      "type": "action",
+      "action": "move_left",
+      "pressed": false,
+      "strength": 0.0
+    },
+    {
+      "frame": 172,
+      "type": "action",
+      "action": "move_right",
+      "pressed": true,
+      "strength": 1.0
+    },
+    {
+      "frame": 204,
+      "type": "action",
+      "action": "parry",
+      "pressed": true,
+      "strength": 1.0
+    },
+    {
+      "frame": 218,
+      "type": "action",
+      "action": "parry",
+      "pressed": false,
+      "strength": 0.0
+    },
+    {
+      "frame": 224,
+      "type": "action",
+      "action": "move_right",
+      "pressed": false,
+      "strength": 0.0
+    },
+    {
+      "frame": 232,
+      "type": "action",
+      "action": "attack",
+      "pressed": true,
+      "strength": 1.0
+    },
+    {
+      "frame": 240,
+      "type": "action",
+      "action": "attack",
+      "pressed": false,
+      "strength": 0.0
+    },
+    {
+      "frame": 268,
+      "type": "action",
+      "action": "move_left",
+      "pressed": true,
+      "strength": 1.0
+    },
+    {
+      "frame": 294,
+      "type": "action",
+      "action": "jump",
+      "pressed": true,
+      "strength": 1.0
+    },
+    {
+      "frame": 310,
+      "type": "action",
+      "action": "jump",
+      "pressed": false,
+      "strength": 0.0
+    },
+    {
+      "frame": 316,
+      "type": "action",
+      "action": "attack",
+      "pressed": true,
+      "strength": 1.0
+    },
+    {
+      "frame": 324,
+      "type": "action",
+      "action": "attack",
+      "pressed": false,
+      "strength": 0.0
+    },
+    {
+      "frame": 326,
+      "type": "action",
+      "action": "move_left",
+      "pressed": false,
+      "strength": 0.0
+    },
+    {
+      "frame": 346,
+      "type": "action",
+      "action": "move_right",
+      "pressed": true,
+      "strength": 1.0
+    },
+    {
+      "frame": 384,
+      "type": "action",
+      "action": "jump",
+      "pressed": true,
+      "strength": 1.0
+    },
+    {
+      "frame": 400,
+      "type": "action",
+      "action": "jump",
+      "pressed": false,
+      "strength": 0.0
+    },
+    {
+      "frame": 408,
+      "type": "action",
+      "action": "attack",
+      "pressed": true,
+      "strength": 1.0
+    },
+    {
+      "frame": 416,
+      "type": "action",
+      "action": "attack",
+      "pressed": false,
+      "strength": 0.0
+    },
+    {
+      "frame": 418,
+      "type": "action",
+      "action": "move_right",
+      "pressed": false,
+      "strength": 0.0
+    }
+  ]
+}

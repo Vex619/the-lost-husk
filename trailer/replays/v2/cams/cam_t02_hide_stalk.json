@@ -1,0 +1,31 @@
+{
+  "dimension": "2d",
+  "default_easing": "smoothstep",
+  "clamp_to_room": true,
+  "drift_amp": [
+    4.0,
+    2.5
+  ],
+  "drift_freq": [
+    0.45,
+    0.65
+  ],
+  "keyframes": [
+    {
+      "time": 0.0,
+      "position": [
+        1135.0,
+        610.0
+      ],
+      "zoom": 1.45
+    },
+    {
+      "time": 5.0,
+      "position": [
+        1085.0,
+        600.0
+      ],
+      "zoom": 1.58
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "dimension": "2d",
+  "default_easing": "ease_in_out",
+  "clamp_to_room": true,
+  "keyframes": [
+    {
+      "time": 0.0,
+      "position": [
+        690.0,
+        560.0
+      ],
+      "zoom": 1.35
+    },
+    {
+      "time": 5.0,
+      "position": [
+        706.0,
+        520.0
+      ],
+      "zoom": 1.95,
+      "easing": [
+        0.35,
+        0.0,
+        0.25,
+        1.0
+      ]
+    }
+  ]
+}

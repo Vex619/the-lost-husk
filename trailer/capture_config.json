@@ -1,0 +1,74 @@
+{
+  "version": 2,
+  "project": "the-lost-husk",
+  "capture_defaults": {
+    "resolution": "1920x1080",
+    "fps": 60,
+    "crf": 14,
+    "pixel_format": "yuv420p",
+    "audio_sample_rate": 48000,
+    "audio_bits_per_sample": 24,
+    "audio_peak_ceiling_db": -1.0,
+    "suppress_room_entry_cinematics": true
+  },
+  "audio_buses": {
+    "master": "Master",
+    "sfx": ["SFX", "HeartSub", "Psycho", "Voices"],
+    "ambience": ["Ambience"],
+    "ambience_duck": "AmbienceDuck",
+    "bgm_mute": ["Moments", "UI", "World"]
+  },
+  "hud_hide_patterns": [
+    "RoomHudLayer",
+    "PlayerHUD",
+    "ToastLabel",
+    "BossTitleLabel",
+    "SorrowWhisperLabel",
+    "BossHealthBar",
+    "DialogueBox",
+    "PauseMenu",
+    "SettingsPanel",
+    "CinematicLayer",
+    "RiseHintLabel",
+    "Hud",
+    "HUD"
+  ],
+  "world_hide_patterns": [
+    "SignpostDecal",
+    "InteractHint",
+    "Prompt",
+    "LockedLabel",
+    "BurrowStubLabel",
+    "Hint",
+    "Line"
+  ],
+  "hud_preserve_patterns": [
+    "SanityOverlay",
+    "DarknessVignette",
+    "XDimOverlayLayer",
+    "XDimOverlay",
+    "FogOverlay",
+    "dither",
+    "shader",
+    "post",
+    "fog",
+    "vignette",
+    "sanity",
+    "x_dim",
+    "xdim",
+    "world",
+    "background",
+    "parallax"
+  ],
+  "dread_overlay_attenuation": {
+    "enabled_for_xdim": true,
+    "darkness_alpha_max": 0.64,
+    "x_dim_exterior_dark_max": 0.34,
+    "dread_override_max": 0.30,
+    "assimilation_vein_max": 0.0,
+    "dither_strength_low_max": 0.24,
+    "dither_strength_high_max": 0.12,
+    "grain_strength_max": 0.008,
+    "hide_xdim_checkpoint_anchor": true
+  }
+}

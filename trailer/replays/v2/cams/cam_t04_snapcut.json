@@ -1,0 +1,33 @@
+{
+  "dimension": "2d",
+  "default_easing": "ease_in_out",
+  "clamp_to_room": true,
+  "keyframes": [
+    {
+      "time": 0.0,
+      "target_node": "Player",
+      "target_offset": [
+        75.0,
+        -72.0
+      ],
+      "target_weight": 1.0,
+      "zoom": 1.38
+    },
+    {
+      "time": 6.0,
+      "target_node": "Player",
+      "target_offset": [
+        85.0,
+        -64.0
+      ],
+      "target_weight": 1.0,
+      "zoom": 1.62,
+      "easing": [
+        0.42,
+        0.0,
+        0.58,
+        1.0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "take_id": "t03c_morph_form_3",
+  "slot_alias": "v2_05_morph_showcase_c",
+  "act": "Act 2 Consume & Wear",
+  "description": "Tight 1.60x->1.78x tracking on consuming fallen Mole corpse and morphing into Mole Form, burrowing cleanly beneath the bunker floor slab and surging back out.",
+  "scene": "res://scenes/rooms/ch01/P11.tscn",
+  "duration_sec": 4.0,
+  "fps": 60,
+  "frames": 240,
+  "resolution": "1920x1080",
+  "crf": 14,
+  "seed": 1005,
+  "dimension": "light",
+  "x_dim_instant": false,
+  "suppress_cinematics": true,
+  "keep_player_alive": true,
+  "cam_mode": "dolly",
+  "cam_spec": "/home/dharmishthantal/the-lost-husk/trailer/replays/v2/cams/cam_t03c_morph_form_3.json",
+  "replay": "/home/dharmishthantal/the-lost-husk/trailer/replays/v2/replay_t03c_morph_form_3.json",
+  "action_apex_sec": 1.8,
+  "hud_keep_patterns": [],
+  "dread_clamp": {},
+  "setup": {
+    "player_spawn": [
+      1310.0,
+      719.0
+    ],
+    "player_facing": 1.0,
+    "player_sanity": 92.0,
+    "player_hearts": 5,
+    "sanity_drain_paused": true,
+    "actions": [
+      {
+        "kind": "disable_node",
+        "node": "Mole0"
+      },
+      {
+        "kind": "disable_node",
+        "node": "Mole2"
+      },
+      {
+        "kind": "prepare_corpse",
+        "node": "Mole1",
+        "pos": [
+          1365.0,
+          719.0
+        ]
+      }
+    ]
+  },
+  "timed_events": [
+    {
+      "frame": 28,
+      "kind": "consume_corpse"
+    },
+    {
+      "frame": 50,
+      "kind": "shapeshift",
+      "form": "mole"
+    },
+    {
+      "frame": 52,
+      "kind": "inject_flash_light",
+      "pos": [
+        1365.0,
+        690.0
+      ],
+      "intensity": 0.95,
+      "radius": 340.0,
+      "color": [
+        0.22,
+        0.96,
+        1.0,
+        1.0
+      ],
+      "decay": 5.0
+    },
+    {
+      "frame": 82,
+      "kind": "play_sfx",
+      "key": "mv_burrow_breach",
+      "volume_db": -6.0
+    },
+    {
+      "frame": 168,
+      "kind": "play_sfx",
+      "key": "mv_burrow_breach",
+      "volume_db": -5.0
+    }
+  ]
+}

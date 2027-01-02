@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "seed": 4242,
+  "fps": 60,
+  "physics_tps": 60,
+  "total_frames": 360,
+  "events": [
+    {
+      "frame": 8,
+      "type": "action",
+      "action": "move_right",
+      "pressed": true,
+      "strength": 1.0
+    },
+    {
+      "frame": 88,
+      "type": "action",
+      "action": "jump",
+      "pressed": true,
+      "strength": 1.0
+    },
+    {
+      "frame": 102,
+      "type": "action",
+      "action": "jump",
+      "pressed": false,
+      "strength": 0.0
+    },
+    {
+      "frame": 136,
+      "type": "action",
+      "action": "attack",
+      "pressed": true,
+      "strength": 1.0
+    },
+    {
+      "frame": 144,
+      "type": "action",
+      "action": "attack",
+      "pressed": false,
+      "strength": 0.0
+    },
+    {
+      "frame": 204,
+      "type": "action",
+      "action": "jump",
+      "pressed": true,
+      "strength": 1.0
+    },
+    {
+      "frame": 218,
+      "type": "action",
+      "action": "jump",
+      "pressed": false,
+      "strength": 0.0
+    },
+    {
+      "frame": 256,
+      "type": "action",
+      "action": "attack",
+      "pressed": true,
+      "strength": 1.0
+    },
+    {
+      "frame": 264,
+      "type": "action",
+      "action": "attack",
+      "pressed": false,
+      "strength": 0.0
+    },
+    {
+      "frame": 305,
+      "type": "action",
+      "action": "jump",
+      "pressed": true,
+      "strength": 1.0
+    },
+    {
+      "frame": 319,
+      "type": "action",
+      "action": "jump",
+      "pressed": false,
+      "strength": 0.0
+    },
+    {
+      "frame": 340,
+      "type": "action",
+      "action": "move_right",
+      "pressed": false,
+      "strength": 0.0
+    }
+  ]
+}

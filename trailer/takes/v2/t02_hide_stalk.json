@@ -1,0 +1,104 @@
+{
+  "take_id": "t02_hide_stalk",
+  "slot_alias": "v2_02_stealth_stalker_hide",
+  "act": "Act 1 Tension",
+  "description": "Stealth tension corridor (P10): tight 1.45x->1.58x lateral Camera2D slide with subtle breathing drift as protagonist retreats into shadow while Warden Guard stalks into frame.",
+  "scene": "res://scenes/rooms/ch01/P10.tscn",
+  "duration_sec": 5.0,
+  "fps": 60,
+  "frames": 300,
+  "resolution": "1920x1080",
+  "crf": 14,
+  "seed": 1002,
+  "dimension": "light",
+  "x_dim_instant": false,
+  "suppress_cinematics": true,
+  "keep_player_alive": true,
+  "cam_mode": "dolly",
+  "cam_spec": "/home/dharmishthantal/the-lost-husk/trailer/replays/v2/cams/cam_t02_hide_stalk.json",
+  "replay": "/home/dharmishthantal/the-lost-husk/trailer/replays/v2/replay_t02_hide_stalk.json",
+  "action_apex_sec": 2.6,
+  "hud_keep_patterns": [],
+  "dread_clamp": {},
+  "setup": {
+    "player_spawn": [
+      1035.0,
+      719.0
+    ],
+    "player_facing": 1.0,
+    "player_sanity": 52.0,
+    "player_hearts": 5,
+    "sanity_drain_paused": true,
+    "actions": [
+      {
+        "kind": "disable_node",
+        "node": "RoachLab"
+      },
+      {
+        "kind": "disable_node",
+        "node": "BatLab"
+      },
+      {
+        "kind": "disable_node",
+        "node": "ScientistLab"
+      },
+      {
+        "kind": "disable_node",
+        "node": "SeamEater0"
+      },
+      {
+        "kind": "disable_node",
+        "node": "PoisonZone"
+      },
+      {
+        "kind": "disable_node",
+        "node": "WardenResonantPlate"
+      },
+      {
+        "kind": "disable_node",
+        "node": "PebbleSupplyBox"
+      },
+      {
+        "kind": "set_node_pos",
+        "node": "GuardMiniBoss",
+        "pos": [
+          1345.0,
+          719.0
+        ]
+      },
+      {
+        "kind": "set_node_prop",
+        "node": "GuardMiniBoss",
+        "prop": "aggro_range",
+        "value": 920.0
+      }
+    ]
+  },
+  "timed_events": [
+    {
+      "frame": 70,
+      "kind": "play_sfx",
+      "key": "step_tile_01",
+      "volume_db": -12.0
+    },
+    {
+      "frame": 115,
+      "kind": "play_sfx",
+      "key": "step_tile_02",
+      "volume_db": -10.0
+    },
+    {
+      "frame": 160,
+      "kind": "play_sfx",
+      "key": "step_tile_03",
+      "volume_db": -9.0
+    },
+    {
+      "frame": 190,
+      "kind": "play_psycho",
+      "key": "heartbeat_thud",
+      "volume_db": -9.0,
+      "pitch": 0.92
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "seed": 1001,
+  "fps": 60,
+  "physics_tps": 60,
+  "total_frames": 300,
+  "events": [
+    {
+      "frame": 18,
+      "type": "action",
+      "action": "move_right",
+      "pressed": true,
+      "strength": 1.0
+    },
+    {
+      "frame": 44,
+      "type": "action",
+      "action": "move_right",
+      "pressed": false,
+      "strength": 0.0
+    }
+  ]
+}

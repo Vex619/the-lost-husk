@@ -1,0 +1,47 @@
+{
+  "dimension": "2d",
+  "default_easing": "ease_in",
+  "clamp_to_room": true,
+  "drift_amp": [
+    5.0,
+    3.0
+  ],
+  "drift_freq": [
+    0.85,
+    1.2
+  ],
+  "keyframes": [
+    {
+      "time": 0.0,
+      "target_node": "Player",
+      "target_offset": [
+        40.0,
+        -70.0
+      ],
+      "target_weight": 1.0,
+      "zoom": 1.55
+    },
+    {
+      "time": 3.4,
+      "target_node": "Player",
+      "target_offset": [
+        20.0,
+        -64.0
+      ],
+      "target_weight": 1.0,
+      "zoom": 1.78,
+      "easing": "smoothstep"
+    },
+    {
+      "time": 5.0,
+      "target_node": "Player",
+      "target_offset": [
+        10.0,
+        -56.0
+      ],
+      "target_weight": 1.0,
+      "zoom": 2.15,
+      "easing": "ease_in"
+    }
+  ]
+}

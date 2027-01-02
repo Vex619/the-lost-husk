@@ -1,0 +1,51 @@
+{
+  "take_id": "t09_death_quote_hold",
+  "slot_alias": "v2_12_death_quote_hold",
+  "act": "Atmospheric Death Quote Card",
+  "description": "Diegetic unattributed death quote hold over smoked oxblood veil + dark bunker backdrop with DeathOverlay preserved and RoomHudLayer / RiseHintLabel hidden, accompanied by death_toll sting.",
+  "scene": "res://scenes/rooms/ch01/R1.tscn",
+  "duration_sec": 4.0,
+  "fps": 60,
+  "frames": 240,
+  "resolution": "1920x1080",
+  "crf": 14,
+  "seed": 1012,
+  "dimension": "light",
+  "x_dim_instant": false,
+  "suppress_cinematics": true,
+  "keep_player_alive": false,
+  "cam_mode": "dolly",
+  "cam_spec": "/home/dharmishthantal/the-lost-husk/trailer/replays/v2/cams/cam_t09_death_quote_hold.json",
+  "replay": "",
+  "action_apex_sec": 1.5,
+  "hud_keep_patterns": [
+    "DeathOverlay"
+  ],
+  "dread_clamp": {},
+  "setup": {
+    "player_spawn": [
+      720.0,
+      719.0
+    ],
+    "player_facing": 1.0,
+    "player_sanity": 18.0,
+    "player_hearts": 5,
+    "sanity_drain_paused": true,
+    "actions": [
+      {
+        "kind": "set_node_prop",
+        "node": "HandDrawnArt/SignpostDecal",
+        "prop": "visible",
+        "value": false
+      }
+    ]
+  },
+  "timed_events": [
+    {
+      "frame": 6,
+      "kind": "trigger_death_quote",
+      "quote": "Men fear death, as children fear to go in the dark.",
+      "volume_db": -2.0
+    }
+  ]
+}

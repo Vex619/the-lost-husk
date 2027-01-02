@@ -1,0 +1,1600 @@
+{
+  "schema_version": "2.0.0",
+  "project": "The Lost Husk",
+  "subtitle": "Official Reveal Trailer v2 (Silksong-Tier Kinetic Cut)",
+  "engine": "Godot 4.7.1 Forward+",
+  "resolution": [3840, 2160],
+  "fps": 60,
+  "warmup_frames": 12,
+  "total_frames": 5760,
+  "total_duration_sec": 96.0,
+  "voiceover_policy": {
+    "mode": "zero_tts_narration",
+    "max_pa_lines": 0,
+    "rationale": "Pure Silksong-tier kinetic storytelling: zero exposition narration; narrative tension carried by environmental contrast, diegetic X-Dimension sound language, musical escalation, and razor-spare 1-4 word title cards."
+  },
+  "audio_master": {
+    "sample_rate": 48000,
+    "channels": 2,
+    "target_lufs": -14.0,
+    "true_peak_ceiling_db": -1.5,
+    "buses": [
+      "score_bus",
+      "sfx_amb_bus",
+      "sfx_xdim_bus",
+      "sfx_imp_bus"
+    ],
+    "audio_root": "assets/audio/ch01"
+  },
+  "tempo_map": {
+    "base_bpm": 120.0,
+    "time_signature": "4/4",
+    "frames_per_beat": 30,
+    "frames_per_eighth": 15,
+    "frames_per_bar": 120,
+    "total_bars": 48,
+    "acts": [
+      {
+        "act": 1,
+        "name": "Act I — Breath & Hook",
+        "feel": "half_time_sparse_pulse",
+        "effective_percussion_bpm": 60.0,
+        "start_bar": 1,
+        "end_bar": 9,
+        "start_frame": 0,
+        "end_frame": 1080,
+        "start_sec": 0.0,
+        "end_sec": 18.0,
+        "duration_frames": 1080,
+        "duration_sec": 18.0,
+        "title_cards": ["LIGHT IS SAFETY."]
+      },
+      {
+        "act": 2,
+        "name": "Act II — Kinetic Traversal, Assimilation & 4 Biomes",
+        "feel": "driving_industrial_groove",
+        "effective_percussion_bpm": 120.0,
+        "start_bar": 10,
+        "end_bar": 21,
+        "start_frame": 1080,
+        "end_frame": 2520,
+        "start_sec": 18.0,
+        "end_sec": 42.0,
+        "duration_frames": 1440,
+        "duration_sec": 24.0,
+        "title_cards": ["CONSUME THE FALLEN.", "WEAR THEIR SHAPE."]
+      },
+      {
+        "act": 3,
+        "name": "Act III — The Zero-Light Collapse",
+        "feel": "hard_silence_drop_to_stalking_sub_pulse",
+        "effective_percussion_bpm": 120.0,
+        "start_bar": 22,
+        "end_bar": 30,
+        "start_frame": 2520,
+        "end_frame": 3600,
+        "start_sec": 42.0,
+        "end_sec": 60.0,
+        "duration_frames": 1080,
+        "duration_sec": 18.0,
+        "title_cards": ["WHEN THE LIGHT DIES...", "IT WAKES."]
+      },
+      {
+        "act": 4,
+        "name": "Act IV — Boss Montage, Wing-Sever Climax, Title Slam & Dread Coda",
+        "feel": "double_time_war_percussion_with_hitstop_mute",
+        "effective_percussion_bpm": 240.0,
+        "start_bar": 31,
+        "end_bar": 48,
+        "start_frame": 3600,
+        "end_frame": 5760,
+        "start_sec": 60.0,
+        "end_sec": 96.0,
+        "duration_frames": 2160,
+        "duration_sec": 36.0,
+        "title_cards": ["THE LOST HUSK"]
+      }
+    ],
+    "bar_timestamps_sec": [
+      0.0, 2.0, 4.0, 6.0, 8.0, 10.0, 12.0, 14.0, 16.0,
+      18.0, 20.0, 22.0, 24.0, 26.0, 28.0, 30.0, 32.0, 34.0, 36.0, 38.0, 40.0,
+      42.0, 44.0, 46.0, 48.0, 50.0, 52.0, 54.0, 56.0, 58.0,
+      60.0, 62.0, 64.0, 66.0, 68.0, 70.0, 72.0, 74.0, 76.0, 78.0, 80.0, 82.0, 84.0, 86.0, 88.0, 90.0, 92.0, 94.0, 96.0
+    ]
+  },
+  "feature_coverage_manifest": {
+    "xdim_passive_monochrome": ["shot_02_lantern_boundary", "shot_03_passive_choir_preview"],
+    "xdim_zero_light_collapse": ["shot_17_zero_light_collapse", "shot_18_card_when_light_dies"],
+    "xdim_light_trails": ["shot_19_null_hound_pebble_decoy", "shot_20_wick_leech_spike_chain", "shot_21_unlit_choir_portal_escape"],
+    "xdim_ecology_counterplay": ["shot_19_null_hound_pebble_decoy", "shot_20_wick_leech_spike_chain"],
+    "xdim_portal_escape": ["shot_21_unlit_choir_portal_escape"],
+    "forms": {
+      "roach": ["shot_05_corpse_consume_hook", "shot_06_roach_360_crawl"],
+      "bat": ["shot_07_bat_sonar_cavern", "shot_15_p23_sonar_shaft"],
+      "mole": ["shot_09_mole_seam_burst"],
+      "rat": ["shot_10_rat_predator_sprint"]
+    },
+    "biomes": {
+      "black_lake": ["shot_12_biome_black_lake"],
+      "rot_forest": ["shot_13_biome_rot_forest"],
+      "black_ice_rift": ["shot_14_biome_black_ice", "shot_15_p23_sonar_shaft"],
+      "blood_moon": ["shot_16_biome_blood_moon", "shot_21_unlit_choir_portal_escape"]
+    },
+    "bosses": {
+      "sluice_matriarch": ["shot_22_boss_matriarch_tide"],
+      "rat_king": ["shot_23_boss_ratking_rupture"],
+      "unlit_choir": ["shot_21_unlit_choir_portal_escape", "shot_24_boss_choir_cyan_parry"],
+      "hollow_shoebill": ["shot_25_shoebill_p1_parry", "shot_26_shoebill_sever_p2"]
+    },
+    "cyan_parry": ["shot_11_p10_cyan_parry_plate", "shot_24_boss_choir_cyan_parry", "shot_25_shoebill_p1_parry"],
+    "wing_sever_hitstop": ["shot_26_shoebill_sever_p2"],
+    "dread_coda": ["shot_28_dread_coda_grief_lantern"]
+  },
+  "shots": [
+    {
+      "id": "shot_01_cold_wake",
+      "index": 1,
+      "act": 1,
+      "kind": "room",
+      "room": "R1",
+      "room_scene": "scenes/rooms/ch01/R1.tscn",
+      "spawn": "start",
+      "pos": [720.0, 719.0],
+      "start_frame": 0,
+      "end_frame": 270,
+      "keep_frames": 270,
+      "start_sec": 0.0,
+      "end_sec": 4.5,
+      "duration_sec": 4.5,
+      "hud_mode": "hidden",
+      "game_state": {
+        "light": 78.0,
+        "xdim": 0,
+        "hearts": 5,
+        "form": "",
+        "abilities": [],
+        "pebbles": 0,
+        "flags": []
+      },
+      "cut_in_motion_vector": {
+        "dx": 0.0,
+        "dy": 0.0,
+        "label": "black_bloom_to_lantern_ignition"
+      },
+      "cut_out_motion_vector": {
+        "dx": 0.85,
+        "dy": -0.52,
+        "label": "rising_vault_jump_right"
+      },
+      "choreography": {
+        "summary": "Cold black open; cistern bell tolls; lantern blooms inside R1 weeping fresco chamber; Subject 777 rises and leaps right into momentum.",
+        "frames": [
+          {"f": 0, "action": "hold_black_fade_in", "note": "18f exponential lantern bloom from pure #040305 black; camera zoom 0.86."},
+          {"f": 18, "action": "idle_awaken", "note": "Subject 777 rises cleanly beside fresco; warm lantern circle contrasts damp stone."},
+          {"f": 144, "action": "move_right", "note": "Decisive acceleration right across chamber (no sluggish meandering)."},
+          {"f": 244, "action": "move_right+jump", "note": "Launches into ascending arc right; cut on peak rising momentum at f270."}
+        ],
+        "target_hitstop_frame": null,
+        "target_parry_frame": null
+      },
+      "audio_cues": [
+        {"local_frame": 6, "global_sec": 0.1, "bus": "sfx_imp_bus", "stem": "assets/audio/ch01/ambience/cistern_bell.wav", "gain_db": -9.0, "note": "Cold-open solitary iron toll."},
+        {"local_frame": 18, "global_sec": 0.3, "bus": "sfx_amb_bus", "stem": "assets/audio/ch01/moments/moment_awakening.wav", "gain_db": -14.0, "note": "Warm subterranean lantern bloom bed."},
+        {"local_frame": 72, "global_sec": 1.2, "bus": "sfx_imp_bus", "stem": "assets/audio/ch01/ambience/wet_drip_01.wav", "gain_db": -15.0, "note": "Spatial drip left."},
+        {"local_frame": 156, "global_sec": 2.6, "bus": "sfx_imp_bus", "stem": "assets/audio/ch01/foley/step_stone_01.wav", "gain_db": -14.0, "note": "First boot strike."},
+        {"local_frame": 244, "global_sec": 4.067, "bus": "sfx_imp_bus", "stem": "assets/audio/ch01/foley/jump_swish.wav", "gain_db": -10.5, "note": "Vault launch carrying straight across cut."}
+      ]
+    },
+    {
+      "id": "shot_02_lantern_boundary",
+      "index": 2,
+      "act": 1,
+      "kind": "room",
+      "room": "P2",
+      "room_scene": "scenes/rooms/ch01/P2.tscn",
+      "spawn": "from_p1",
+      "pos": [1980.0, 719.0],
+      "start_frame": 270,
+      "end_frame": 540,
+      "keep_frames": 270,
+      "start_sec": 4.5,
+      "end_sec": 9.0,
+      "duration_sec": 4.5,
+      "hud_mode": "hidden",
+      "game_state": {
+        "light": 54.0,
+        "xdim": 0,
+        "hearts": 5,
+        "form": "",
+        "abilities": [],
+        "pebbles": 0,
+        "flags": []
+      },
+      "cut_in_motion_vector": {
+        "dx": 0.85,
+        "dy": 0.52,
+        "label": "landing_from_vault_right"
+      },
+      "cut_out_motion_vector": {
+        "dx": 1.0,
+        "dy": 0.0,
+        "label": "staff_probe_thrust_right"
+      },
+      "choreography": {
+        "summary": "Teaches the Light boundary without words: warm color inside the lantern ring, monochrome X-Dimension outside where passive SeamEater0 halts at the edge.",
+        "frames": [
+          {"f": 0, "action": "move_right_land", "note": "Lands cleanly from R1 vault into P2 corridor; Light=54 frames sharp warm/monochrome ring split."},
+          {"f": 48, "action": "move_right_slow", "note": "Approaches SeamEater0 (2320, 719); creature visibly crawls along crack in monochrome outside safe ring."},
+          {"f": 135, "action": "idle_observe", "note": "SeamEater0 reaches the exact Light perimeter and recoils/halts passively; rule reads instantly."},
+          {"f": 246, "action": "attack", "note": "Forward staff thrust toward boundary; cut on peak blade extension into P5 shard shot."}
+        ],
+        "target_hitstop_frame": null,
+        "target_parry_frame": null
+      },
+      "audio_cues": [
+        {"local_frame": 6, "global_sec": 4.6, "bus": "sfx_imp_bus", "stem": "assets/audio/ch01/foley/land_soft.wav", "gain_db": -12.0, "note": "Seamless landing off R1 jump."},
+        {"local_frame": 60, "global_sec": 5.5, "bus": "sfx_xdim_bus", "stem": "assets/audio/ch01/xdim/stone_scrape.wav", "gain_db": -10.0, "note": "SeamEater0 passive scraping in monochrome outer wall."},
+        {"local_frame": 144, "global_sec": 6.9, "bus": "sfx_amb_bus", "stem": "assets/audio/ch01/ambience/creepy_ambi_groan_01.wav", "gain_db": -19.0, "note": "Subterranean tension swell."},
+        {"local_frame": 246, "global_sec": 8.6, "bus": "sfx_imp_bus", "stem": "assets/audio/ch01/foley/melee_slash.wav", "gain_db": -9.5, "note": "Staff extension bridging cut to P5."}
+      ]
+    },
+    {
+      "id": "shot_03_passive_choir_preview",
+      "index": 3,
+      "act": 1,
+      "kind": "room",
+      "room": "P5",
+      "room_scene": "scenes/rooms/ch01/P5.tscn",
+      "spawn": "checkpoint",
+      "pos": [760.0, 469.0],
+      "start_frame": 540,
+      "end_frame": 810,
+      "keep_frames": 270,
+      "start_sec": 9.0,
+      "end_sec": 13.5,
+      "duration_sec": 4.5,
+      "hud_mode": "hidden",
+      "game_state": {
+        "light": 68.0,
+        "xdim": 0,
+        "hearts": 5,
+        "form": "",
+        "abilities": [],
+        "pebbles": 4,
+        "flags": []
+      },
+      "cut_in_motion_vector": {
+        "dx": 1.0,
+        "dy": 0.0,
+        "label": "projectile_release_right"
+      },
+      "cut_out_motion_vector": {
+        "dx": 0.0,
+        "dy": -0.6,
+        "label": "lantern_ring_focus_drift_up"
+      },
+      "choreography": {
+        "summary": "From inside safe Light on P5 Step1A, player attacks passive SegmentChoirPreview looping in monochrome darkness—proving creatures can be studied and struck from safety.",
+        "frames": [
+          {"f": 0, "action": "idle_aim_right", "note": "Perched on Step1A (760, 469); SegmentChoirPreview (1140, 480) loops passively in monochrome right."},
+          {"f": 48, "action": "pebble_throw", "note": "Throws pebble/shard from inside illuminated safe halo across monochrome threshold."},
+          {"f": 86, "action": "hit_confirm", "note": "Projectile strikes exposed pale segment of SegmentChoirPreview; Choir coils back without crossing Light ring."},
+          {"f": 180, "action": "camera_breathe_up", "note": "Subtle camera tilt up framing the bright circular lantern refuge against massive dark shaft."}
+        ],
+        "target_hitstop_frame": 86,
+        "target_parry_frame": null
+      },
+      "audio_cues": [
+        {"local_frame": 48, "global_sec": 9.8, "bus": "sfx_imp_bus", "stem": "assets/audio/ch01/foley/shard_fire.wav", "gain_db": -9.5, "note": "Attack fired from safe Light into monochrome X-Dim."},
+        {"local_frame": 86, "global_sec": 10.433, "bus": "sfx_xdim_bus", "stem": "assets/audio/ch01/xdim/segment_rattle.wav", "gain_db": -8.5, "note": "SegmentChoirPreview passive recoil rattle."},
+        {"local_frame": 160, "global_sec": 11.667, "bus": "sfx_amb_bus", "stem": "assets/audio/ch01/moments/moment_vista_hollow.wav", "gain_db": -15.5, "note": "Hollow belfry resonance swelling toward first title card."}
+      ]
+    },
+    {
+      "id": "shot_04_card_light_is_safety",
+      "index": 4,
+      "act": 1,
+      "kind": "card",
+      "card_mode": 1,
+      "card_text": ["LIGHT IS SAFETY."],
+      "room": null,
+      "room_scene": null,
+      "spawn": null,
+      "pos": null,
+      "start_frame": 810,
+      "end_frame": 930,
+      "keep_frames": 120,
+      "start_sec": 13.5,
+      "end_sec": 15.5,
+      "duration_sec": 2.0,
+      "hud_mode": "hidden",
+      "game_state": {
+        "light": 100.0,
+        "xdim": 0,
+        "hearts": 5,
+        "form": "",
+        "abilities": [],
+        "pebbles": 0,
+        "flags": []
+      },
+      "cut_in_motion_vector": {
+        "dx": 0.0,
+        "dy": 0.0,
+        "label": "hard_cut_obsidian_card"
+      },
+      "cut_out_motion_vector": {
+        "dx": 1.0,
+        "dy": 0.0,
+        "label": "hard_cut_to_blade_impact"
+      },
+      "choreography": {
+        "summary": "Stark 3-word thesis card establishing the rule Act III will shatter: LIGHT IS SAFETY.",
+        "frames": [
+          {"f": 0, "action": "card_slam_in", "note": "Pure obsidian SDF lantern-halo vignette; serif title 'LIGHT IS SAFETY.' locks crisp by f12."},
+          {"f": 104, "action": "card_hard_out", "note": "16f tight luminance collapse straight into melee strike."}
+        ],
+        "target_hitstop_frame": null,
+        "target_parry_frame": null
+      },
+      "audio_cues": [
+        {"local_frame": 0, "global_sec": 13.5, "bus": "sfx_imp_bus", "stem": "assets/audio/ch01/foley/shrine_vigil_chime.wav", "gain_db": -10.5, "note": "Lantern sanctuary bell harmonic on card entry."}
+      ]
+    },
+    {
+      "id": "shot_05_corpse_consume_hook",
+      "index": 5,
+      "act": 1,
+      "kind": "room",
+      "room": "P2",
+      "room_scene": "scenes/rooms/ch01/P2.tscn",
+      "spawn": "from_p1",
+      "pos": [820.0, 719.0],
+      "start_frame": 930,
+      "end_frame": 1080,
+      "keep_frames": 150,
+      "start_sec": 15.5,
+      "end_sec": 18.0,
+      "duration_sec": 2.5,
+      "hud_mode": "hidden",
+      "game_state": {
+        "light": 72.0,
+        "xdim": 0,
+        "hearts": 5,
+        "form": "",
+        "abilities": [],
+        "pebbles": 0,
+        "flags": []
+      },
+      "cut_in_motion_vector": {
+        "dx": 1.0,
+        "dy": 0.0,
+        "label": "closing_slash_right"
+      },
+      "cut_out_motion_vector": {
+        "dx": 1.0,
+        "dy": -0.25,
+        "label": "shapeshift_morph_burst_right"
+      },
+      "choreography": {
+        "summary": "Hook pivot into Act II: lethal strike on Roach0 -> immediate corpse consumption -> explosive shapeshift burst right on Bar 10 downbeat.",
+        "frames": [
+          {"f": 0, "action": "move_right+attack", "note": "Immediate lunge slash kills Roach0 (920, 719) leaving harvestable corpse."},
+          {"f": 42, "action": "consume", "note": "Subject 777 kneels and devours Roach0 corpse; Bayer dissolve particles spiral inward."},
+          {"f": 126, "action": "shapeshift", "note": "Triggers Roach transformation flash; frame 150 cuts on peak morph flare straight into 360 crawl."}
+        ],
+        "target_hitstop_frame": 16,
+        "target_parry_frame": null
+      },
+      "audio_cues": [
+        {"local_frame": 10, "global_sec": 15.667, "bus": "sfx_imp_bus", "stem": "assets/audio/ch01/foley/melee_slash.wav", "gain_db": -8.5, "note": "Lethal opener slash."},
+        {"local_frame": 16, "global_sec": 15.767, "bus": "sfx_imp_bus", "stem": "assets/audio/ch01/foley/flesh_impact.wav", "gain_db": -7.5, "note": "Roach0 kill confirm."},
+        {"local_frame": 44, "global_sec": 16.233, "bus": "sfx_imp_bus", "stem": "assets/audio/ch01/foley/bayer_dissolve.wav", "gain_db": -9.0, "note": "Corpse assimilation dissolve."},
+        {"local_frame": 126, "global_sec": 17.6, "bus": "sfx_imp_bus", "stem": "assets/audio/ch01/foley/mv_shapeshift_morph.wav", "gain_db": -6.5, "note": "Morph transient launching Act II downbeat."}
+      ]
+    },
+    {
+      "id": "shot_06_roach_360_crawl",
+      "index": 6,
+      "act": 2,
+      "kind": "room",
+      "room": "P2",
+      "room_scene": "scenes/rooms/ch01/P2.tscn",
+      "spawn": "from_p1",
+      "pos": [1040.0, 719.0],
+      "start_frame": 1080,
+      "end_frame": 1230,
+      "keep_frames": 150,
+      "start_sec": 18.0,
+      "end_sec": 20.5,
+      "duration_sec": 2.5,
+      "hud_mode": "hidden",
+      "game_state": {
+        "light": 70.0,
+        "xdim": 0,
+        "hearts": 5,
+        "form": "roach",
+        "abilities": [],
+        "pebbles": 0,
+        "flags": []
+      },
+      "cut_in_motion_vector": {
+        "dx": 1.0,
+        "dy": -0.25,
+        "label": "morph_exit_burst_right"
+      },
+      "cut_out_motion_vector": {
+        "dx": 0.0,
+        "dy": -1.0,
+        "label": "vertical_wall_climb_up"
+      },
+      "choreography": {
+        "summary": "Act II groove erupts: Roach Form climbs 90 deg up RoachDuctVault wall, rounds the lip upside-down across the ceiling, then climbs vertical masonry.",
+        "frames": [
+          {"f": 0, "action": "shapeshift+move_right", "note": "Already mid-burst in Roach Form sprinting into RoachDuctVault (1120, 664)."},
+          {"f": 34, "action": "move_up", "note": "360-degree perimeter adherence climbs vertical wall effortlessly."},
+          {"f": 88, "action": "move_left_ceiling", "note": "Wraps upside-down onto duct underside, then rockets vertically up side wall at f128."}
+        ],
+        "target_hitstop_frame": null,
+        "target_parry_frame": null
+      },
+      "audio_cues": [
+        {"local_frame": 0, "global_sec": 18.0, "bus": "sfx_imp_bus", "stem": "assets/audio/ch01/foley/bulkhead_slam.wav", "gain_db": -8.0, "note": "Act II Bar 10 percussion drop anchor."},
+        {"local_frame": 36, "global_sec": 18.6, "bus": "sfx_imp_bus", "stem": "assets/audio/ch01/foley/step_stone_02.wav", "gain_db": -14.0, "note": "Rapid wall-scuttle cadence."},
+        {"local_frame": 72, "global_sec": 19.2, "bus": "sfx_imp_bus", "stem": "assets/audio/ch01/foley/turn_whip.wav", "gain_db": -11.5, "note": "90-degree ceiling wrap accent."}
+      ]
+    },
+    {
+      "id": "shot_07_bat_sonar_cavern",
+      "index": 7,
+      "act": 2,
+      "kind": "room",
+      "room": "P5",
+      "room_scene": "scenes/rooms/ch01/P5.tscn",
+      "spawn": "checkpoint",
+      "pos": [750.0, 959.0],
+      "start_frame": 1230,
+      "end_frame": 1380,
+      "keep_frames": 150,
+      "start_sec": 20.5,
+      "end_sec": 23.0,
+      "duration_sec": 2.5,
+      "hud_mode": "hidden",
+      "game_state": {
+        "light": 76.0,
+        "xdim": 0,
+        "hearts": 5,
+        "form": "bat",
+        "abilities": [],
+        "pebbles": 0,
+        "flags": []
+      },
+      "cut_in_motion_vector": {
+        "dx": 0.0,
+        "dy": -1.0,
+        "label": "vertical_ascent_continuity"
+      },
+      "cut_out_motion_vector": {
+        "dx": 0.45,
+        "dy": -0.89,
+        "label": "sonar_wingbeat_climb_up_right"
+      },
+      "choreography": {
+        "summary": "Vertical motion match into Bat Form surging up P5 belfry; acoustic sonar rings light up BelfryBell1/2/3 suspended in darkness.",
+        "frames": [
+          {"f": 0, "action": "shapeshift+move_up", "note": "Snaps into Bat Form rising straight up from P5 hub floor."},
+          {"f": 38, "action": "move_up+attack_sonar", "note": "Emits wide sonar wave echoing off BelfryBell1 (640, 860) and BelfryBell2 (960, 740)."},
+          {"f": 102, "action": "move_up+move_right", "note": "Weaves past BatMid/BelfryBell3 (600, 610) carrying diagonal upward momentum into card cut."}
+        ],
+        "target_hitstop_frame": null,
+        "target_parry_frame": null
+      },
+      "audio_cues": [
+        {"local_frame": 4, "global_sec": 20.567, "bus": "sfx_imp_bus", "stem": "assets/audio/ch01/foley/mv_shapeshift_morph.wav", "gain_db": -8.0, "note": "Bat morph wing snap."},
+        {"local_frame": 16, "global_sec": 20.767, "bus": "sfx_amb_bus", "stem": "assets/audio/ch01/foley/mv_updraft_gust.wav", "gain_db": -12.0, "note": "Vertical belfry draft."},
+        {"local_frame": 38, "global_sec": 21.133, "bus": "sfx_imp_bus", "stem": "assets/audio/ch01/foley/mv_sonar_echo.wav", "gain_db": -7.5, "note": "Hero sonar ping lighting up belfry bells."}
+      ]
+    },
+    {
+      "id": "shot_08_card_consume_wear",
+      "index": 8,
+      "act": 2,
+      "kind": "card",
+      "card_mode": 2,
+      "card_text": ["CONSUME THE FALLEN.", "WEAR THEIR SHAPE."],
+      "room": null,
+      "room_scene": null,
+      "spawn": null,
+      "pos": null,
+      "start_frame": 1380,
+      "end_frame": 1470,
+      "keep_frames": 90,
+      "start_sec": 23.0,
+      "end_sec": 24.5,
+      "duration_sec": 1.5,
+      "hud_mode": "hidden",
+      "game_state": {
+        "light": 100.0,
+        "xdim": 0,
+        "hearts": 5,
+        "form": "",
+        "abilities": [],
+        "pebbles": 0,
+        "flags": []
+      },
+      "cut_in_motion_vector": {
+        "dx": 0.0,
+        "dy": 0.0,
+        "label": "percussion_smash_card"
+      },
+      "cut_out_motion_vector": {
+        "dx": 0.0,
+        "dy": 1.0,
+        "label": "slam_down_into_mole_dive"
+      },
+      "choreography": {
+        "summary": "Razor-fast 2-beat/1-beat rhythmic punch card: CONSUME THE FALLEN. -> hard cut -> WEAR THEIR SHAPE.",
+        "frames": [
+          {"f": 0, "action": "card_line_1", "note": "'CONSUME THE FALLEN.' slams in full-scale on beat."},
+          {"f": 45, "action": "card_line_2", "note": "Hard zero-fade swap to 'WEAR THEIR SHAPE.' with verdigris hairline flash."}
+        ],
+        "target_hitstop_frame": null,
+        "target_parry_frame": null
+      },
+      "audio_cues": [
+        {"local_frame": 0, "global_sec": 23.0, "bus": "sfx_imp_bus", "stem": "assets/audio/ch01/foley/bulkhead_slam.wav", "gain_db": -7.5, "note": "Line 1 drum slam."},
+        {"local_frame": 45, "global_sec": 23.75, "bus": "sfx_imp_bus", "stem": "assets/audio/ch01/foley/gear_tendon_snap.wav", "gain_db": -7.0, "note": "Line 2 organic tendon snap."}
+      ]
+    },
+    {
+      "id": "shot_09_mole_seam_burst",
+      "index": 9,
+      "act": 2,
+      "kind": "room",
+      "room": "P11",
+      "room_scene": "scenes/rooms/ch01/P11.tscn",
+      "spawn": "from_p5",
+      "pos": [820.0, 719.0],
+      "start_frame": 1470,
+      "end_frame": 1620,
+      "keep_frames": 150,
+      "start_sec": 24.5,
+      "end_sec": 27.0,
+      "duration_sec": 2.5,
+      "hud_mode": "hidden",
+      "game_state": {
+        "light": 74.0,
+        "xdim": 0,
+        "hearts": 5,
+        "form": "mole",
+        "abilities": [],
+        "pebbles": 0,
+        "flags": []
+      },
+      "cut_in_motion_vector": {
+        "dx": 0.25,
+        "dy": 0.96,
+        "label": "burrow_plunge_down"
+      },
+      "cut_out_motion_vector": {
+        "dx": 0.78,
+        "dy": -0.62,
+        "label": "explosive_subfloor_breach_up_right"
+      },
+      "choreography": {
+        "summary": "Mole Form plunges into MoleLoopSeamW, streaks underground beneath patrolling Mole1, and erupts explosively from SubFloorSeam.",
+        "frames": [
+          {"f": 0, "action": "shapeshift+move_down", "note": "Instantly dives into MoleLoopSeamW (860, 720) kicking stone dust."},
+          {"f": 34, "action": "move_right_burrowed", "note": "Glowing buried seam trail zips beneath Mole1 (1240, 719) with floor vibration ripples."},
+          {"f": 108, "action": "jump+move_right_breach", "note": "Violent upward eruption out of SubFloorSeam (1460, 720); cuts mid-air at peak apex."}
+        ],
+        "target_hitstop_frame": 112,
+        "target_parry_frame": null
+      },
+      "audio_cues": [
+        {"local_frame": 8, "global_sec": 24.633, "bus": "sfx_imp_bus", "stem": "assets/audio/ch01/foley/mv_shapeshift_morph.wav", "gain_db": -8.5, "note": "Mole form plunge."},
+        {"local_frame": 108, "global_sec": 26.3, "bus": "sfx_imp_bus", "stem": "assets/audio/ch01/foley/mv_burrow_breach.wav", "gain_db": -6.0, "note": "Subfloor masonry eruption."}
+      ]
+    },
+    {
+      "id": "shot_10_rat_predator_sprint",
+      "index": 10,
+      "act": 2,
+      "kind": "room",
+      "room": "P14",
+      "room_scene": "scenes/rooms/ch01/P14.tscn",
+      "spawn": "from_p5",
+      "pos": [640.0, 559.0],
+      "start_frame": 1620,
+      "end_frame": 1770,
+      "keep_frames": 150,
+      "start_sec": 27.0,
+      "end_sec": 29.5,
+      "duration_sec": 2.5,
+      "hud_mode": "hidden",
+      "game_state": {
+        "light": 76.0,
+        "xdim": 0,
+        "hearts": 5,
+        "form": "rat",
+        "abilities": [],
+        "pebbles": 4,
+        "flags": []
+      },
+      "cut_in_motion_vector": {
+        "dx": 0.85,
+        "dy": 0.52,
+        "label": "landing_into_sprint_right"
+      },
+      "cut_out_motion_vector": {
+        "dx": 1.0,
+        "dy": 0.0,
+        "label": "full_speed_dash_right"
+      },
+      "choreography": {
+        "summary": "Lands straight from Mole breach into Rat Form sprint across P14, outrunning Cannibal Apex Rat stalking Regular Rats in bounded ecology.",
+        "frames": [
+          {"f": 0, "action": "shapeshift+move_right", "note": "Hits floor in Rat Form sprinting full tilt right."},
+          {"f": 54, "action": "move_right+jump", "note": "Leaps cleanly over feeding ApexRat0 (1140, 559) chasing Rat1 (980, 559)."},
+          {"f": 110, "action": "move_right_human_exit", "note": "Reverts mid-stride into full-speed sprint straight into P10 clash."}
+        ],
+        "target_hitstop_frame": null,
+        "target_parry_frame": null
+      },
+      "audio_cues": [
+        {"local_frame": 6, "global_sec": 27.1, "bus": "sfx_imp_bus", "stem": "assets/audio/ch01/voices/evp_rat_chitter.wav", "gain_db": -10.5, "note": "Rat sprint + Apex Rat frenzy chitter."},
+        {"local_frame": 54, "global_sec": 27.9, "bus": "sfx_imp_bus", "stem": "assets/audio/ch01/foley/jump_swish.wav", "gain_db": -10.0, "note": "Clean leap over predator ecology."}
+      ]
+    },
+    {
+      "id": "shot_11_p10_cyan_parry_plate",
+      "index": 11,
+      "act": 2,
+      "kind": "room",
+      "room": "P10",
+      "room_scene": "scenes/rooms/ch01/P10.tscn",
+      "spawn": "from_p5",
+      "pos": [1100.0, 719.0],
+      "start_frame": 1770,
+      "end_frame": 1950,
+      "keep_frames": 180,
+      "start_sec": 29.5,
+      "end_sec": 32.5,
+      "duration_sec": 3.0,
+      "hud_mode": "hidden",
+      "game_state": {
+        "light": 80.0,
+        "xdim": 0,
+        "hearts": 5,
+        "form": "",
+        "abilities": ["static_pulse"],
+        "pebbles": 8,
+        "flags": []
+      },
+      "cut_in_motion_vector": {
+        "dx": 1.0,
+        "dy": 0.0,
+        "label": "sprint_into_guard_clash_right"
+      },
+      "cut_out_motion_vector": {
+        "dx": 0.92,
+        "dy": -0.38,
+        "label": "counter_slash_arc_right"
+      },
+      "choreography": {
+        "summary": "Showcases Nine Sols-inspired cyan parry + native puzzle resonance: GuardMiniBoss cyan baton strike deflected into WardenResonantPlate.",
+        "frames": [
+          {"f": 0, "action": "move_right", "note": "Skids to stance beside WardenResonantPlate (1140, 668) as GuardMiniBoss (1320, 719) closes."},
+          {"f": 52, "action": "guard_cyan_telegraph", "note": "Guard baton flashes electric #38F5FF cyan glint."},
+          {"f": 78, "action": "parry", "note": "Frame-perfect cyan parry triggers 4f hitstop; resonant wave arcs directly into WardenResonantPlate, unlocking mechanism and staggering Guard."},
+          {"f": 138, "action": "move_right+attack", "note": "Riposte cleave sweeps right; cuts on peak slash arc into Black Lake."}
+        ],
+        "target_hitstop_frame": 78,
+        "target_parry_frame": 78
+      },
+      "audio_cues": [
+        {"local_frame": 52, "global_sec": 30.367, "bus": "sfx_imp_bus", "stem": "assets/audio/ch01/foley/parry_glint_cue.wav", "gain_db": -6.5, "note": "Cyan parryable strike glint."},
+        {"local_frame": 78, "global_sec": 30.8, "bus": "sfx_imp_bus", "stem": "assets/audio/ch01/foley/parry_clang_impact.wav", "gain_db": -4.0, "note": "Hero steel-ring parry + resonant plate surge."},
+        {"local_frame": 92, "global_sec": 31.033, "bus": "sfx_imp_bus", "stem": "assets/audio/ch01/foley/mv_cache_unlock.wav", "gain_db": -8.5, "note": "Resonant plate mechanism activation."},
+        {"local_frame": 138, "global_sec": 31.8, "bus": "sfx_imp_bus", "stem": "assets/audio/ch01/foley/melee_slash.wav", "gain_db": -7.5, "note": "Riposte slash carrying into 4-biome blitz."}
+      ]
+    },
+    {
+      "id": "shot_12_biome_black_lake",
+      "index": 12,
+      "act": 2,
+      "kind": "room",
+      "room": "P16",
+      "room_scene": "scenes/rooms/ch01/P16.tscn",
+      "spawn": "from_p17",
+      "pos": [760.0, 559.0],
+      "start_frame": 1950,
+      "end_frame": 2070,
+      "keep_frames": 120,
+      "start_sec": 32.5,
+      "end_sec": 34.5,
+      "duration_sec": 2.0,
+      "hud_mode": "hidden",
+      "game_state": {
+        "light": 88.0,
+        "xdim": 0,
+        "hearts": 5,
+        "form": "",
+        "abilities": ["static_pulse"],
+        "pebbles": 8,
+        "flags": []
+      },
+      "cut_in_motion_vector": {
+        "dx": 0.92,
+        "dy": -0.38,
+        "label": "aerial_slash_continuity_right"
+      },
+      "cut_out_motion_vector": {
+        "dx": 0.88,
+        "dy": -0.47,
+        "label": "vault_jump_right"
+      },
+      "choreography": {
+        "summary": "Biome Flash 1/4 — Wing I: Black Lake. Leaping across flooded grates over turquoise undertow, slashing Leech1 amid ambient lightning.",
+        "frames": [
+          {"f": 0, "action": "move_right+attack", "note": "Follows P10 slash across CatwalkW (760, 580) toward CisternGrateSpanW (945, 580)."},
+          {"f": 32, "action": "lightning_flash", "note": "Turquoise cistern lightning illuminates flooded vault and CurrentValveP16."},
+          {"f": 64, "action": "move_right+jump", "note": "Vaults off CatwalkMid (1120, 500) slashing Leech1 below; cuts on rising arc."}
+        ],
+        "target_hitstop_frame": 76,
+        "target_parry_frame": null
+      },
+      "audio_cues": [
+        {"local_frame": 0, "global_sec": 32.5, "bus": "sfx_amb_bus", "stem": "assets/audio/ch01/ambience/biome_lake_ambience.wav", "gain_db": -10.5, "note": "Black Lake cavern acoustics."},
+        {"local_frame": 32, "global_sec": 33.033, "bus": "sfx_imp_bus", "stem": "assets/audio/ch01/foley/mv_hazard_undertow.wav", "gain_db": -9.5, "note": "Undertow surge."},
+        {"local_frame": 64, "global_sec": 33.567, "bus": "sfx_imp_bus", "stem": "assets/audio/ch01/foley/jump_swish.wav", "gain_db": -9.5, "note": "Vault into Rot-Forest."}
+      ]
+    },
+    {
+      "id": "shot_13_biome_rot_forest",
+      "index": 13,
+      "act": 2,
+      "kind": "room",
+      "room": "P19",
+      "room_scene": "scenes/rooms/ch01/P19.tscn",
+      "spawn": "from_p18",
+      "pos": [460.0, 521.0],
+      "start_frame": 2070,
+      "end_frame": 2160,
+      "keep_frames": 90,
+      "start_sec": 34.5,
+      "end_sec": 36.0,
+      "duration_sec": 1.5,
+      "hud_mode": "hidden",
+      "game_state": {
+        "light": 74.0,
+        "xdim": 0,
+        "hearts": 5,
+        "form": "",
+        "abilities": ["static_pulse"],
+        "pebbles": 8,
+        "flags": []
+      },
+      "cut_in_motion_vector": {
+        "dx": 0.88,
+        "dy": 0.47,
+        "label": "landing_cleave_right"
+      },
+      "cut_out_motion_vector": {
+        "dx": 1.0,
+        "dy": 0.0,
+        "label": "dash_slash_right"
+      },
+      "choreography": {
+        "summary": "Biome Flash 2/4 — Wing II: Rot-Forest. 1.5s kinetic flash slicing Stalker0 and pale AshWeaver0 tripwire threads through amber spore clouds.",
+        "frames": [
+          {"f": 0, "action": "move_right_land", "note": "Hits WalkwayW (530, 540) running full speed right."},
+          {"f": 24, "action": "move_right+attack", "note": "Cleaves through Stalker0 (620, 521) with spore burst and snapping AshWeaver filaments."},
+          {"f": 64, "action": "move_right+attack", "note": "Second lunging cut carries pure horizontal velocity right into Black-Ice Rift."}
+        ],
+        "target_hitstop_frame": 30,
+        "target_parry_frame": null
+      },
+      "audio_cues": [
+        {"local_frame": 0, "global_sec": 34.5, "bus": "sfx_amb_bus", "stem": "assets/audio/ch01/ambience/biome_forest_ambience.wav", "gain_db": -10.5, "note": "Rot-Forest organic canopy."},
+        {"local_frame": 24, "global_sec": 34.9, "bus": "sfx_imp_bus", "stem": "assets/audio/ch01/foley/mv_hazard_spore.wav", "gain_db": -9.0, "note": "Spore burst on Stalker hit."},
+        {"local_frame": 30, "global_sec": 35.0, "bus": "sfx_imp_bus", "stem": "assets/audio/ch01/foley/flesh_impact.wav", "gain_db": -7.5, "note": "Heavy cleave impact."}
+      ]
+    },
+    {
+      "id": "shot_14_biome_black_ice",
+      "index": 14,
+      "act": 2,
+      "kind": "room",
+      "room": "P22",
+      "room_scene": "scenes/rooms/ch01/P22.tscn",
+      "spawn": "from_p14",
+      "pos": [760.0, 419.0],
+      "start_frame": 2160,
+      "end_frame": 2250,
+      "keep_frames": 90,
+      "start_sec": 36.0,
+      "end_sec": 37.5,
+      "duration_sec": 1.5,
+      "hud_mode": "hidden",
+      "game_state": {
+        "light": 76.0,
+        "xdim": 0,
+        "hearts": 5,
+        "form": "",
+        "abilities": ["static_pulse"],
+        "pebbles": 8,
+        "flags": []
+      },
+      "cut_in_motion_vector": {
+        "dx": 1.0,
+        "dy": 0.0,
+        "label": "sprint_onto_ice_bridge_right"
+      },
+      "cut_out_motion_vector": {
+        "dx": 0.25,
+        "dy": 0.96,
+        "label": "shattered_ice_vertical_drop"
+      },
+      "choreography": {
+        "summary": "Biome Flash 3/4 — Wing III: Black-Ice Rift. Sprints onto IceBridge0 as frost lightning fractures it; player plunges cleanly downward as bridge collapses over Skater0/1.",
+        "frames": [
+          {"f": 0, "action": "move_right", "note": "Sprints off Step0 (760, 438) straight onto brittle IceBridge0 (1120, 438)."},
+          {"f": 28, "action": "lightning_flash+attack", "note": "Frost lightning strikes; slash shatters IceBridge0 into falling permafrost shards."},
+          {"f": 62, "action": "drop_down", "note": "Plunges vertically through collapsing span past Skater0/1; cuts on fast downward drop."}
+        ],
+        "target_hitstop_frame": 34,
+        "target_parry_frame": null
+      },
+      "audio_cues": [
+        {"local_frame": 0, "global_sec": 36.0, "bus": "sfx_amb_bus", "stem": "assets/audio/ch01/ambience/biome_ice_ambience.wav", "gain_db": -10.5, "note": "Black-Ice Rift wind."},
+        {"local_frame": 10, "global_sec": 36.167, "bus": "sfx_imp_bus", "stem": "assets/audio/ch01/foley/ice_crunch_step.wav", "gain_db": -9.5, "note": "Permafrost boot crunch."},
+        {"local_frame": 28, "global_sec": 36.467, "bus": "sfx_imp_bus", "stem": "assets/audio/ch01/foley/mv_hazard_frost.wav", "gain_db": -9.0, "note": "Frost crack lightning."},
+        {"local_frame": 42, "global_sec": 36.7, "bus": "sfx_imp_bus", "stem": "assets/audio/ch01/foley/mv_bridge_crumble.wav", "gain_db": -7.0, "note": "Ice bridge collapse launching downward cut."}
+      ]
+    },
+    {
+      "id": "shot_15_p23_sonar_shaft",
+      "index": 15,
+      "act": 2,
+      "kind": "room",
+      "room": "P23",
+      "room_scene": "scenes/rooms/ch01/P23.tscn",
+      "spawn": "from_p22",
+      "pos": [480.0, 709.0],
+      "start_frame": 2250,
+      "end_frame": 2370,
+      "keep_frames": 120,
+      "start_sec": 37.5,
+      "end_sec": 39.5,
+      "duration_sec": 2.0,
+      "hud_mode": "hidden",
+      "game_state": {
+        "light": 64.0,
+        "xdim": 0,
+        "hearts": 5,
+        "form": "bat",
+        "abilities": ["static_pulse"],
+        "pebbles": 8,
+        "flags": []
+      },
+      "cut_in_motion_vector": {
+        "dx": 0.25,
+        "dy": 0.96,
+        "label": "vertical_drop_into_bat_catch"
+      },
+      "cut_out_motion_vector": {
+        "dx": 0.85,
+        "dy": -0.52,
+        "label": "bat_pull_up_right"
+      },
+      "choreography": {
+        "summary": "Seamless plunge from P22 into P23 deep sonar shaft: snaps into Bat Form mid-fall, pings sonar across ceiling anchors while dodging passive HollowDiver0 silhouette.",
+        "frames": [
+          {"f": 0, "action": "fall_to_shapeshift", "note": "Continues exact P22 fall velocity; snaps Bat wings open at f14 catching air."},
+          {"f": 30, "action": "sonar_pulse", "note": "Acoustic ring lights P23 shaft ledges and HollowDiver0 (720, 640) looping in outer monochrome."},
+          {"f": 76, "action": "move_up+move_right", "note": "Sharp upward banking swoop right out of frame into Blood-Moon."}
+        ],
+        "target_hitstop_frame": null,
+        "target_parry_frame": null
+      },
+      "audio_cues": [
+        {"local_frame": 14, "global_sec": 37.733, "bus": "sfx_imp_bus", "stem": "assets/audio/ch01/foley/mv_updraft_gust.wav", "gain_db": -9.5, "note": "Mid-air Bat catch."},
+        {"local_frame": 30, "global_sec": 38.0, "bus": "sfx_imp_bus", "stem": "assets/audio/ch01/foley/mv_sonar_echo.wav", "gain_db": -7.0, "note": "Cavern shaft sonar echo."}
+      ]
+    },
+    {
+      "id": "shot_16_biome_blood_moon",
+      "index": 16,
+      "act": 2,
+      "kind": "room",
+      "room": "P25",
+      "room_scene": "scenes/rooms/ch01/P25.tscn",
+      "spawn": "from_p9",
+      "pos": [640.0, 719.0],
+      "start_frame": 2370,
+      "end_frame": 2520,
+      "keep_frames": 150,
+      "start_sec": 39.5,
+      "end_sec": 42.0,
+      "duration_sec": 2.5,
+      "hud_mode": "hidden",
+      "game_state": {
+        "light": 14.0,
+        "xdim": 0,
+        "hearts": 5,
+        "form": "",
+        "abilities": ["static_pulse"],
+        "pebbles": 6,
+        "flags": ["r12_gate_open"]
+      },
+      "cut_in_motion_vector": {
+        "dx": 0.85,
+        "dy": -0.52,
+        "label": "landing_under_blood_moon_right"
+      },
+      "cut_out_motion_vector": {
+        "dx": 0.4,
+        "dy": 0.15,
+        "label": "lantern_choking_stagger_right"
+      },
+      "choreography": {
+        "summary": "Biome Flash 4/4 — Wing IV: Blood-Moon & Pre-Collapse Riser. Sweeping crimson eclipse beam + Wraith0 dive graze drains Light from 14 toward 2; lantern radius violently contracts into Bar 22 cutoff.",
+        "frames": [
+          {"f": 0, "action": "move_right+jump", "note": "Vaults onto Blood-Moon bridge under scarlet sky and sweeping eclipse beam."},
+          {"f": 48, "action": "move_right+attack", "note": "Clashes with diving Wraith0 (780, 320); ambient lightning cracks crimson."},
+          {"f": 96, "action": "light_drain_surge", "note": "Light rapidly drains 14 -> 2 as eclipse beam grazes; lantern circle chokes inward while score builds high-tension riser to hard cutoff at f150 (0:42.000)."}
+        ],
+        "target_hitstop_frame": 56,
+        "target_parry_frame": null
+      },
+      "audio_cues": [
+        {"local_frame": 0, "global_sec": 39.5, "bus": "sfx_amb_bus", "stem": "assets/audio/ch01/ambience/biome_bloodmoon_wind.wav", "gain_db": -8.5, "note": "Howling Blood-Moon gale."},
+        {"local_frame": 48, "global_sec": 40.3, "bus": "sfx_imp_bus", "stem": "assets/audio/ch01/foley/mv_hazard_eclipse.wav", "gain_db": -8.0, "note": "Sweeping eclipse beam burn."},
+        {"local_frame": 96, "global_sec": 41.1, "bus": "sfx_imp_bus", "stem": "assets/audio/ch01/foley/hyperglitch_tear.wav", "gain_db": -10.5, "note": "Lantern collapse instability tear rising to Bar 22 hard silence."}
+      ]
+    },
+    {
+      "id": "shot_17_zero_light_collapse",
+      "index": 17,
+      "act": 3,
+      "kind": "room",
+      "room": "P11",
+      "room_scene": "scenes/rooms/ch01/P11.tscn",
+      "spawn": "from_p5",
+      "pos": [1280.0, 719.0],
+      "start_frame": 2520,
+      "end_frame": 2730,
+      "keep_frames": 210,
+      "start_sec": 42.0,
+      "end_sec": 45.5,
+      "duration_sec": 3.5,
+      "hud_mode": "diegetic_visible",
+      "game_state": {
+        "light": 1.5,
+        "xdim": 1,
+        "hearts": 5,
+        "form": "",
+        "abilities": ["static_pulse"],
+        "pebbles": 6,
+        "flags": []
+      },
+      "cut_in_motion_vector": {
+        "dx": 0.4,
+        "dy": 0.15,
+        "label": "collapse_halt_center"
+      },
+      "cut_out_motion_vector": {
+        "dx": -0.95,
+        "dy": -0.3,
+        "label": "pebble_throw_windup"
+      },
+      "choreography": {
+        "summary": "THE KILLER HOOK: Hard audio cut (short_silence.wav) on Bar 22 Beat 1. Diegetic eclipse HUD is VISIBLE as Light drains 1.5 -> 0 and snaps to 'X-DIM  0'. Safe boundary dies; dormant NullHound0 snaps hostile.",
+        "frames": [
+          {"f": 0, "action": "light_to_zero_transition", "note": "RoomHudLayer VISIBLE. Light drains final 1.5 -> 0 by f18; top-left bar collapses into 4-notch hollow eclipse sigil reading 'X-DIM  0'."},
+          {"f": 18, "action": "xdim_boundary_collapse", "note": "Score MUTES DEAD; short_silence vacuum; lantern ring extinguishes into oppressive monochrome darkness; hand animation plays."},
+          {"f": 96, "action": "null_hound_awaken", "note": "Off-right NullHound0 (1540, 719) snaps upright from passive patrol into predatory crouch; eyeless head locks on with dry_click."},
+          {"f": 186, "action": "windup_pebble", "note": "Subject 777 coils arm back for pebble decoy throw right before card snap."}
+        ],
+        "target_hitstop_frame": 18,
+        "target_parry_frame": null
+      },
+      "audio_cues": [
+        {"local_frame": 0, "global_sec": 42.0, "bus": "sfx_xdim_bus", "stem": "assets/audio/ch01/xdim/short_silence.wav", "gain_db": -3.0, "note": "HARD SCORE CUT + canonical Zero-Light vacuum drop."},
+        {"local_frame": 96, "global_sec": 43.6, "bus": "sfx_xdim_bus", "stem": "assets/audio/ch01/xdim/dry_click.wav", "gain_db": -4.5, "note": "NullHound0 target acquisition click in dead silence."},
+        {"local_frame": 132, "global_sec": 44.2, "bus": "sfx_amb_bus", "stem": "assets/audio/ch01/psycho/heartbeat_thud.wav", "gain_db": -7.5, "note": "First menacing sub-pulse heartbeat restarting tension."}
+      ]
+    },
+    {
+      "id": "shot_18_card_when_light_dies",
+      "index": 18,
+      "act": 3,
+      "kind": "card",
+      "card_mode": 3,
+      "card_text": ["WHEN THE LIGHT DIES...", "IT WAKES."],
+      "room": null,
+      "room_scene": null,
+      "spawn": null,
+      "pos": null,
+      "start_frame": 2730,
+      "end_frame": 2850,
+      "keep_frames": 120,
+      "start_sec": 45.5,
+      "end_sec": 47.5,
+      "duration_sec": 2.0,
+      "hud_mode": "hidden",
+      "game_state": {
+        "light": 0.0,
+        "xdim": 1,
+        "hearts": 5,
+        "form": "",
+        "abilities": [],
+        "pebbles": 0,
+        "flags": []
+      },
+      "cut_in_motion_vector": {
+        "dx": 0.0,
+        "dy": 0.0,
+        "label": "pitch_black_monochrome_card"
+      },
+      "cut_out_motion_vector": {
+        "dx": -0.95,
+        "dy": -0.3,
+        "label": "hard_cut_to_pebble_release"
+      },
+      "choreography": {
+        "summary": "Chilling monochrome card on heartbeat & bowed metal: WHEN THE LIGHT DIES... -> hard snap -> IT WAKES.",
+        "frames": [
+          {"f": 0, "action": "card_line_1", "note": "Stark chalk-white 'WHEN THE LIGHT DIES...' on dead black."},
+          {"f": 60, "action": "card_line_2", "note": "Hard snap to larger 'IT WAKES.' with subtle hairline glitch shimmer."}
+        ],
+        "target_hitstop_frame": null,
+        "target_parry_frame": null
+      },
+      "audio_cues": [
+        {"local_frame": 0, "global_sec": 45.5, "bus": "sfx_amb_bus", "stem": "assets/audio/ch01/psycho/heartbeat_thud.wav", "gain_db": -6.5, "note": "Sub heartbeat under Line 1."},
+        {"local_frame": 60, "global_sec": 46.5, "bus": "sfx_imp_bus", "stem": "assets/audio/ch01/psycho/bowed_metal_sting.wav", "gain_db": -7.0, "note": "Horror metal shriek on 'IT WAKES.'"}
+      ]
+    },
+    {
+      "id": "shot_19_null_hound_pebble_decoy",
+      "index": 19,
+      "act": 3,
+      "kind": "room",
+      "room": "P11",
+      "room_scene": "scenes/rooms/ch01/P11.tscn",
+      "spawn": "from_p5",
+      "pos": [1300.0, 719.0],
+      "start_frame": 2850,
+      "end_frame": 3030,
+      "keep_frames": 180,
+      "start_sec": 47.5,
+      "end_sec": 50.5,
+      "duration_sec": 3.0,
+      "hud_mode": "hidden",
+      "game_state": {
+        "light": 0.0,
+        "xdim": 1,
+        "hearts": 5,
+        "form": "",
+        "abilities": ["static_pulse"],
+        "pebbles": 6,
+        "flags": []
+      },
+      "cut_in_motion_vector": {
+        "dx": -0.95,
+        "dy": -0.3,
+        "label": "pebble_throw_release_left"
+      },
+      "cut_out_motion_vector": {
+        "dx": 0.82,
+        "dy": -0.57,
+        "label": "vault_over_pouncing_hound_right"
+      },
+      "choreography": {
+        "summary": "Pitch-black X-Dim counterplay: pebble throw carves a bright temporary light trail left; NullHound0 locks onto the clink (dry_click) and commits its non-homing pounce into the decoy as player vaults right.",
+        "frames": [
+          {"f": 0, "action": "pebble_throw_left", "note": "Throws pebble left; temporary white light trail reveals local stone tiles and fades quickly (information, not safety)."},
+          {"f": 42, "action": "pebble_impact_decoy", "note": "Pebble strikes floor at x=1020; NullHound0 triggers dry_click and launches non-homing pounce left toward sound."},
+          {"f": 92, "action": "move_right+jump", "note": "Subject 777 vaults high right directly over the committed hound silhouette; cuts on rising arc."}
+        ],
+        "target_hitstop_frame": null,
+        "target_parry_frame": null
+      },
+      "audio_cues": [
+        {"local_frame": 42, "global_sec": 48.2, "bus": "sfx_imp_bus", "stem": "assets/audio/ch01/foley/pickup_vial_clink.wav", "gain_db": -8.0, "note": "Pebble acoustic decoy clink on stone."},
+        {"local_frame": 48, "global_sec": 48.3, "bus": "sfx_xdim_bus", "stem": "assets/audio/ch01/xdim/dry_click.wav", "gain_db": -4.0, "note": "NullHound0 sound-lock click."},
+        {"local_frame": 92, "global_sec": 49.033, "bus": "sfx_imp_bus", "stem": "assets/audio/ch01/foley/jump_swish.wav", "gain_db": -8.5, "note": "Vault over pouncing hound into P14."}
+      ]
+    },
+    {
+      "id": "shot_20_wick_leech_spike_chain",
+      "index": 20,
+      "act": 3,
+      "kind": "room",
+      "room": "P14",
+      "room_scene": "scenes/rooms/ch01/P14.tscn",
+      "spawn": "from_p5",
+      "pos": [920.0, 559.0],
+      "start_frame": 3030,
+      "end_frame": 3270,
+      "keep_frames": 240,
+      "start_sec": 50.5,
+      "end_sec": 54.5,
+      "duration_sec": 4.0,
+      "hud_mode": "hidden",
+      "game_state": {
+        "light": 0.0,
+        "xdim": 1,
+        "hearts": 5,
+        "form": "",
+        "abilities": ["static_pulse"],
+        "pebbles": 4,
+        "flags": []
+      },
+      "cut_in_motion_vector": {
+        "dx": 0.82,
+        "dy": 0.57,
+        "label": "landing_slash_trail_right"
+      },
+      "cut_out_motion_vector": {
+        "dx": 0.7,
+        "dy": -0.7,
+        "label": "blast_propelled_leap_up_right"
+      },
+      "choreography": {
+        "summary": "Showcases X-Dim trail hunting + bounded ecology chain: MeleeSlash light trail draws WickLeech0 surging down the fading arc; player kills SpikeBuster0 whose death_rattle blast detonates straight into the incoming WickLeech0!",
+        "frames": [
+          {"f": 0, "action": "move_right+attack", "note": "Lands swinging right; luminous MeleeSlash temporary light trail exposes WickLeech0 (1320, 310) locking onto the trail."},
+          {"f": 46, "action": "move_left+attack", "note": "Back-dashes toward SpikeBuster0 (760, 559) and lands lethal strike; WickLeech0 surges visibly down the player's fading slash trail."},
+          {"f": 108, "action": "spike_buster_fuse", "note": "SpikeBuster0 enters white-hot delayed death fuse (death_rattle); player leaps clear right."},
+          {"f": 174, "action": "spike_buster_detonate", "note": "Radial 8-ray spike detonation illuminates entire room in stark monochrome, blasting WickLeech0 mid-lunge! Cuts on leap up-right."}
+        ],
+        "target_hitstop_frame": 174,
+        "target_parry_frame": null
+      },
+      "audio_cues": [
+        {"local_frame": 10, "global_sec": 50.667, "bus": "sfx_imp_bus", "stem": "assets/audio/ch01/foley/melee_slash.wav", "gain_db": -7.0, "note": "Slash lighting temporary trail for WickLeech0."},
+        {"local_frame": 56, "global_sec": 51.433, "bus": "sfx_imp_bus", "stem": "assets/audio/ch01/foley/flesh_impact.wav", "gain_db": -7.0, "note": "Fatal strike on SpikeBuster0."},
+        {"local_frame": 108, "global_sec": 52.3, "bus": "sfx_xdim_bus", "stem": "assets/audio/ch01/xdim/death_rattle.wav", "gain_db": -3.5, "note": "SpikeBuster0 delayed death fuse warning."},
+        {"local_frame": 174, "global_sec": 53.4, "bus": "sfx_imp_bus", "stem": "assets/audio/ch01/foley/bulkhead_slam.wav", "gain_db": -4.5, "note": "Radial spike blast hitting WickLeech0."}
+      ]
+    },
+    {
+      "id": "shot_21_unlit_choir_portal_escape",
+      "index": 21,
+      "act": 3,
+      "kind": "room",
+      "room": "P25",
+      "room_scene": "scenes/rooms/ch01/P25.tscn",
+      "spawn": "from_p9",
+      "pos": [1040.0, 719.0],
+      "start_frame": 3270,
+      "end_frame": 3600,
+      "keep_frames": 330,
+      "start_sec": 54.5,
+      "end_sec": 60.0,
+      "duration_sec": 5.5,
+      "hud_mode": "diegetic_visible",
+      "game_state": {
+        "light": 0.0,
+        "xdim": 1,
+        "hearts": 5,
+        "form": "",
+        "abilities": ["static_pulse"],
+        "pebbles": 4,
+        "flags": ["r12_gate_open"]
+      },
+      "cut_in_motion_vector": {
+        "dx": 0.7,
+        "dy": -0.7,
+        "label": "aerial_leap_into_choir_arena"
+      },
+      "cut_out_motion_vector": {
+        "dx": 0.96,
+        "dy": -0.28,
+        "label": "portal_burst_into_100pct_color"
+      },
+      "choreography": {
+        "summary": "Act III Payoff: Facing The Unlit Choir in pitch dark -> shard trail + exposed core finisher -> XDimensionPortal blooms -> HUD shifts X-DIM 0 to PORTAL -> player leaps through Portal exploding back into 100% Full-Color Light on Bar 31 Beat 1!",
+        "frames": [
+          {"f": 0, "action": "pebble_throw_up_right", "note": "Lands in P25 as UnlitChoirBoss (1100, 240) looms in dark with bright exposed nodes; pebble/shard trail cracks final core."},
+          {"f": 84, "action": "jump+attack_finisher", "note": "Aerial finisher shatters UnlitChoirBoss exposed core (6f hitstop); boss dissolves."},
+          {"f": 150, "action": "portal_spawn", "note": "XDimensionPortal ignites brilliantly at (1300, 720); diegetic HUD shifts from 'X-DIM  0' to 'PORTAL'."},
+          {"f": 240, "action": "move_right+jump_portal", "note": "Subject 777 sprints and leaps headlong into XDimensionPortal at f294 (0:59.400)."},
+          {"f": 294, "action": "color_explosion_100pct", "note": "Light snaps 0 -> 100%; warm full color floods frame outward as music explodes into Act IV double-time at f330 (1:00.000)!"}
+        ],
+        "target_hitstop_frame": 88,
+        "target_parry_frame": null
+      },
+      "audio_cues": [
+        {"local_frame": 12, "global_sec": 54.7, "bus": "sfx_xdim_bus", "stem": "assets/audio/ch01/xdim/segment_rattle.wav", "gain_db": -6.0, "note": "Unlit Choir exposed core rattle."},
+        {"local_frame": 28, "global_sec": 54.967, "bus": "sfx_amb_bus", "stem": "assets/audio/ch01/voices/evp_choir_weep_01.wav", "gain_db": -12.0, "note": "Spectral choir resonance."},
+        {"local_frame": 88, "global_sec": 55.967, "bus": "sfx_imp_bus", "stem": "assets/audio/ch01/foley/hyperglitch_tear.wav", "gain_db": -7.5, "note": "Unlit Choir core shatter."},
+        {"local_frame": 150, "global_sec": 57.0, "bus": "sfx_imp_bus", "stem": "assets/audio/ch01/foley/shrine_vigil_chime.wav", "gain_db": -6.0, "note": "XDimensionPortal ignition bloom."},
+        {"local_frame": 294, "global_sec": 59.4, "bus": "sfx_imp_bus", "stem": "assets/audio/ch01/foley/door_fade_whoosh.wav", "gain_db": -5.0, "note": "Portal leap whoosh surging into 100% Light Act IV downbeat."}
+      ]
+    },
+    {
+      "id": "shot_22_boss_matriarch_tide",
+      "index": 22,
+      "act": 4,
+      "kind": "room",
+      "room": "R16",
+      "room_scene": "scenes/rooms/ch01/R16.tscn",
+      "spawn": "from_p17",
+      "pos": [1120.0, 719.0],
+      "start_frame": 3600,
+      "end_frame": 3840,
+      "keep_frames": 240,
+      "start_sec": 60.0,
+      "end_sec": 64.0,
+      "duration_sec": 4.0,
+      "hud_mode": "hidden",
+      "game_state": {
+        "light": 95.0,
+        "xdim": 0,
+        "hearts": 5,
+        "form": "",
+        "abilities": ["static_pulse", "volatile_rupture"],
+        "pebbles": 8,
+        "flags": []
+      },
+      "cut_in_motion_vector": {
+        "dx": 0.96,
+        "dy": -0.28,
+        "label": "full_color_burst_into_boss_arena"
+      },
+      "cut_out_motion_vector": {
+        "dx": -0.85,
+        "dy": 0.52,
+        "label": "aerial_downward_cleave"
+      },
+      "choreography": {
+        "summary": "Act IV double-time percussion erupts in blazing full color! Boss 1/4: Sluice Matriarch erupts caustic volley + tide wave; player vaults the crest and hammers double aerial slashes.",
+        "frames": [
+          {"f": 0, "action": "move_left+jump", "note": "Explodes out of 100% Light portal flash straight into R16 confronting SluiceMatriarchBoss (780, 719)."},
+          {"f": 72, "action": "matriarch_tide_volley", "note": "Matriarch unleashes caustic volley & cistern wave; Subject 777 clears wave crest with aerial jump."},
+          {"f": 146, "action": "move_left+attack", "note": "First heavy aerial strike lands on shell; double-time snare accents every swing."},
+          {"f": 212, "action": "move_left+attack", "note": "Plunging downward cleave; cuts on exact blade impact into Rat King."}
+        ],
+        "target_hitstop_frame": 218,
+        "target_parry_frame": null
+      },
+      "audio_cues": [
+        {"local_frame": 0, "global_sec": 60.0, "bus": "sfx_imp_bus", "stem": "assets/audio/ch01/foley/bulkhead_slam.wav", "gain_db": -4.5, "note": "Act IV Bar 31 double-time detonation."},
+        {"local_frame": 4, "global_sec": 60.067, "bus": "sfx_amb_bus", "stem": "assets/audio/ch01/moments/moment_boss_matriarch.wav", "gain_db": -12.0, "note": "Sluice Matriarch brass/cistern swell."},
+        {"local_frame": 146, "global_sec": 62.433, "bus": "sfx_imp_bus", "stem": "assets/audio/ch01/foley/melee_slash.wav", "gain_db": -6.5, "note": "Aerial slash 1."},
+        {"local_frame": 152, "global_sec": 62.533, "bus": "sfx_imp_bus", "stem": "assets/audio/ch01/foley/flesh_impact.wav", "gain_db": -5.5, "note": "Shell impact 1."},
+        {"local_frame": 218, "global_sec": 63.633, "bus": "sfx_imp_bus", "stem": "assets/audio/ch01/foley/flesh_impact.wav", "gain_db": -5.0, "note": "Cleave hit bridging cut to Rat King."}
+      ]
+    },
+    {
+      "id": "shot_23_boss_ratking_rupture",
+      "index": 23,
+      "act": 4,
+      "kind": "room",
+      "room": "R15",
+      "room_scene": "scenes/rooms/ch01/R15.tscn",
+      "spawn": "from_p14",
+      "pos": [820.0, 679.0],
+      "start_frame": 3840,
+      "end_frame": 4080,
+      "keep_frames": 240,
+      "start_sec": 64.0,
+      "end_sec": 68.0,
+      "duration_sec": 4.0,
+      "hud_mode": "hidden",
+      "game_state": {
+        "light": 90.0,
+        "xdim": 0,
+        "hearts": 5,
+        "form": "",
+        "abilities": ["static_pulse", "volatile_rupture"],
+        "pebbles": 8,
+        "flags": []
+      },
+      "cut_in_motion_vector": {
+        "dx": 0.85,
+        "dy": 0.52,
+        "label": "landing_impact_into_cast"
+      },
+      "cut_out_motion_vector": {
+        "dx": 0.9,
+        "dy": -0.44,
+        "label": "upward_leap_into_parry_guard"
+      },
+      "choreography": {
+        "summary": "Boss 2/4: The Rat King charges with bone-spike eruption; Subject 777 detonates Volatile Rupture AoE mid-swarm, blowing boss and rats apart before leaping into parry.",
+        "frames": [
+          {"f": 0, "action": "move_right_land", "note": "Lands facing RatKingBoss (1240, 679) and surging ApexRat0 (980, 679)."},
+          {"f": 64, "action": "ability_cast", "note": "Casts Volatile Rupture (scientist-corpse ability) just as Rat King roll-charge closes."},
+          {"f": 84, "action": "volatile_rupture_detonate", "note": "Massive AoE blast shockwave staggers Rat King and scatters RatPrey across burrow (5f hitstop)."},
+          {"f": 182, "action": "move_right+jump", "note": "Vaults into rising guard stance carrying upward kinetic arc straight into Unlit Choir parry."}
+        ],
+        "target_hitstop_frame": 84,
+        "target_parry_frame": null
+      },
+      "audio_cues": [
+        {"local_frame": 0, "global_sec": 64.0, "bus": "sfx_amb_bus", "stem": "assets/audio/ch01/moments/moment_boss_ratking.wav", "gain_db": -12.0, "note": "Rat King burrow swell."},
+        {"local_frame": 18, "global_sec": 64.3, "bus": "sfx_amb_bus", "stem": "assets/audio/ch01/voices/evp_rat_chitter.wav", "gain_db": -10.5, "note": "Swarm chitter."},
+        {"local_frame": 84, "global_sec": 65.4, "bus": "sfx_imp_bus", "stem": "assets/audio/ch01/foley/hyperglitch_tear.wav", "gain_db": -7.0, "note": "Volatile Rupture AoE detonation."},
+        {"local_frame": 86, "global_sec": 65.433, "bus": "sfx_imp_bus", "stem": "assets/audio/ch01/foley/bulkhead_slam.wav", "gain_db": -5.5, "note": "Low-end rupture shockwave."}
+      ]
+    },
+    {
+      "id": "shot_24_boss_choir_cyan_parry",
+      "index": 24,
+      "act": 4,
+      "kind": "room",
+      "room": "P25",
+      "room_scene": "scenes/rooms/ch01/P25.tscn",
+      "spawn": "from_p9",
+      "pos": [1020.0, 719.0],
+      "start_frame": 4080,
+      "end_frame": 4260,
+      "keep_frames": 180,
+      "start_sec": 68.0,
+      "end_sec": 71.0,
+      "duration_sec": 3.0,
+      "hud_mode": "hidden",
+      "game_state": {
+        "light": 0.0,
+        "xdim": 1,
+        "hearts": 5,
+        "form": "",
+        "abilities": ["static_pulse", "volatile_rupture"],
+        "pebbles": 6,
+        "flags": ["r12_gate_open"]
+      },
+      "cut_in_motion_vector": {
+        "dx": 0.9,
+        "dy": -0.44,
+        "label": "landing_in_parry_stance"
+      },
+      "cut_out_motion_vector": {
+        "dx": 1.0,
+        "dy": 0.0,
+        "label": "cyan_parry_shockwave_burst"
+      },
+      "choreography": {
+        "summary": "Boss 3/4: Rapid-fire 3.0s flashback slash into The Unlit Choir's cyan Crest Lash — frame-exact #38F5FF cyan parry ignites the pitch-black frame and match-cuts straight on the spark into Hollow Shoebill!",
+        "frames": [
+          {"f": 0, "action": "idle_parry_ready", "note": "UnlitChoirBoss (1100, 240) coils above in monochrome void; executes _start_cyan_crest_lash()."},
+          {"f": 72, "action": "cyan_crest_glint", "note": "Electric #38F5FF cyan rim flashes along full segmented silhouette."},
+          {"f": 108, "action": "parry", "note": "Frame-perfect cyan parry erupts radial cyan shockwave across pure darkness (5f hitstop), staggering the Choir."},
+          {"f": 156, "action": "move_right+attack", "note": "Counter-surge drives straight into the cyan flash cut to R12."}
+        ],
+        "target_hitstop_frame": 108,
+        "target_parry_frame": 108
+      },
+      "audio_cues": [
+        {"local_frame": 12, "global_sec": 68.2, "bus": "sfx_xdim_bus", "stem": "assets/audio/ch01/xdim/segment_rattle.wav", "gain_db": -6.0, "note": "Unlit Choir coil snap."},
+        {"local_frame": 72, "global_sec": 69.2, "bus": "sfx_imp_bus", "stem": "assets/audio/ch01/foley/parry_glint_cue.wav", "gain_db": -5.5, "note": "Cyan crest lash warning glint."},
+        {"local_frame": 108, "global_sec": 69.8, "bus": "sfx_imp_bus", "stem": "assets/audio/ch01/foley/parry_clang_impact.wav", "gain_db": -3.0, "note": "Electric cyan parry ringing straight into Shoebill."}
+      ]
+    },
+    {
+      "id": "shot_25_shoebill_p1_parry",
+      "index": 25,
+      "act": 4,
+      "kind": "room",
+      "room": "R12",
+      "room_scene": "scenes/rooms/ch01/R12.tscn",
+      "spawn": "from_p9",
+      "pos": [860.0, 799.0],
+      "start_frame": 4260,
+      "end_frame": 4500,
+      "keep_frames": 240,
+      "start_sec": 71.0,
+      "end_sec": 75.0,
+      "duration_sec": 4.0,
+      "hud_mode": "hidden",
+      "game_state": {
+        "light": 100.0,
+        "xdim": 0,
+        "hearts": 5,
+        "form": "",
+        "abilities": ["static_pulse", "volatile_rupture"],
+        "pebbles": 6,
+        "flags": ["seal_cistern", "seal_prison", "seal_burrow", "r12_gate_open"]
+      },
+      "cut_in_motion_vector": {
+        "dx": 1.0,
+        "dy": 0.0,
+        "label": "parry_spark_carry_into_r12"
+      },
+      "cut_out_motion_vector": {
+        "dx": 0.75,
+        "dy": -0.66,
+        "label": "upward_sever_leap_right"
+      },
+      "choreography": {
+        "summary": "Boss 4/4 (Climax Setup): Hollow Shoebill Phase 1 sonic scream -> eagle wing sweep -> cyan parry stagger -> Subject 777 leaps upward into killing arc.",
+        "frames": [
+          {"f": 0, "action": "shoebill_scream", "note": "HollowShoebillBoss (1320, 420) spreads vast wings in R12 abyss; triggers trigger_sonic_scream_now() at f12."},
+          {"f": 104, "action": "shoebill_wing_swing", "note": "Boss dives into trigger_wing_swing_now() cyan-parryable sweep."},
+          {"f": 150, "action": "parry", "note": "Second consecutive trailer cyan parry (matched to Choir parry grammar) knocks Shoebill off balance (5f hitstop)."},
+          {"f": 212, "action": "move_right+jump", "note": "Subject 777 springs high toward left wing joint; cuts mid-leap straight into sever blow."}
+        ],
+        "target_hitstop_frame": 150,
+        "target_parry_frame": 150
+      },
+      "audio_cues": [
+        {"local_frame": 0, "global_sec": 71.0, "bus": "sfx_amb_bus", "stem": "assets/audio/ch01/moments/moment_boss_shoebill.wav", "gain_db": -11.0, "note": "Shoebill apex boss dread brass."},
+        {"local_frame": 12, "global_sec": 71.2, "bus": "sfx_imp_bus", "stem": "assets/audio/ch01/psycho/shoebill_sonic_scream.wav", "gain_db": -5.5, "note": "Sonic scream shockwave."},
+        {"local_frame": 126, "global_sec": 73.1, "bus": "sfx_imp_bus", "stem": "assets/audio/ch01/foley/parry_glint_cue.wav", "gain_db": -5.5, "note": "Phase 1 wing-swing cyan glint."},
+        {"local_frame": 150, "global_sec": 73.5, "bus": "sfx_imp_bus", "stem": "assets/audio/ch01/foley/parry_clang_impact.wav", "gain_db": -3.0, "note": "Boss parry clang locking downbeat before sever."},
+        {"local_frame": 212, "global_sec": 74.533, "bus": "sfx_imp_bus", "stem": "assets/audio/ch01/foley/jump_swish.wav", "gain_db": -7.5, "note": "Upward leap carrying into wing sever."}
+      ]
+    },
+    {
+      "id": "shot_26_shoebill_sever_p2",
+      "index": 26,
+      "act": 4,
+      "kind": "room",
+      "room": "R12",
+      "room_scene": "scenes/rooms/ch01/R12.tscn",
+      "spawn": "from_p9",
+      "pos": [880.0, 799.0],
+      "start_frame": 4500,
+      "end_frame": 5040,
+      "keep_frames": 540,
+      "start_sec": 75.0,
+      "end_sec": 84.0,
+      "duration_sec": 9.0,
+      "hud_mode": "hidden",
+      "game_state": {
+        "light": 95.0,
+        "xdim": 0,
+        "hearts": 5,
+        "form": "",
+        "abilities": ["static_pulse", "volatile_rupture"],
+        "pebbles": 6,
+        "flags": ["seal_cistern", "seal_prison", "seal_burrow", "r12_gate_open"]
+      },
+      "cut_in_motion_vector": {
+        "dx": 0.75,
+        "dy": -0.66,
+        "label": "upward_sever_leap_apex"
+      },
+      "cut_out_motion_vector": {
+        "dx": -1.0,
+        "dy": 0.15,
+        "label": "broken_wing_lunge_into_black_smash"
+      },
+      "choreography": {
+        "summary": "THE SIGNATURE CLIMAX: Upward slash triggers THE WING-SEVER HITSTOP at f60 (1:16.000, Bar 39 Beat 1) — ALL MUSIC CUTS DEAD to single metallic-bone crack + sub drop + #A63434 arc -> music erupts back for Phase 2 concrete rubble rip & ferocious broken-wing lunge -> SMASH CUT PURE BLACK!",
+        "frames": [
+          {"f": 0, "action": "move_right+jump+attack", "note": "Carries aerial leap; double-time drums crescendo to a choking 24f riser into f60."},
+          {"f": 60, "action": "wing_sever_hitstop", "note": "EXACT BAR 39 BEAT 1 (1:16.000): Score CUTS TO ZERO. take_damage triggers GrandMoments.shoebill_wing_sever; crimson #A63434 sever arc + 10-frame hitstop freeze + single razor metallic crack & sub drop!"},
+          {"f": 105, "action": "severed_wing_impact", "note": "Severed left wing slams onto R12 stone floor in hushed aftermath."},
+          {"f": 210, "action": "music_reentry_phase2", "note": "Bar 40 Beat 3 (1:18.500): Double-time orchestra slams back at max intensity as Shoebill rises in broken-wing Phase 2."},
+          {"f": 240, "action": "rubble_rip_throw", "note": "trigger_rubble_throw_now() tears bunker concrete out of floor; player parries/cleaves forward."},
+          {"f": 450, "action": "broken_wing_lunge", "note": "Phase 2 Shoebill charges berserk across R12 snapping beak toward camera; fills frame at f539 -> SMASH CUT PURE BLACK at Bar 43 Beat 1 (1:24.000)!"}
+        ],
+        "target_hitstop_frame": 60,
+        "target_parry_frame": 346
+      },
+      "audio_cues": [
+        {"local_frame": 54, "global_sec": 75.9, "bus": "sfx_imp_bus", "stem": "assets/audio/ch01/foley/melee_slash.wav", "gain_db": -5.5, "note": "Blade swing immediately before score mute."},
+        {"local_frame": 60, "global_sec": 76.0, "bus": "sfx_imp_bus", "stem": "assets/audio/ch01/foley/shoebill_wing_sever.wav", "gain_db": -2.0, "note": "SCORE MUTES DEAD — solitary metallic-bone wing-sever crack + sub drop."},
+        {"local_frame": 62, "global_sec": 76.033, "bus": "sfx_amb_bus", "stem": "assets/audio/ch01/moments/moment_wing_sever.wav", "gain_db": -11.0, "note": "Hollow sub-harmonic wing-sever resonance."},
+        {"local_frame": 105, "global_sec": 76.75, "bus": "sfx_imp_bus", "stem": "assets/audio/ch01/foley/land_heavy.wav", "gain_db": -4.5, "note": "Severed wing hitting bunker floor."},
+        {"local_frame": 240, "global_sec": 79.0, "bus": "sfx_imp_bus", "stem": "assets/audio/ch01/foley/shoebill_rubble_rip.wav", "gain_db": -3.0, "note": "Phase 2 concrete slab rip."},
+        {"local_frame": 346, "global_sec": 80.767, "bus": "sfx_imp_bus", "stem": "assets/audio/ch01/foley/parry_clang_impact.wav", "gain_db": -3.5, "note": "Desperate Phase 2 parry."},
+        {"local_frame": 486, "global_sec": 83.1, "bus": "sfx_imp_bus", "stem": "assets/audio/ch01/foley/shoebill_bill_clack.wav", "gain_db": -3.5, "note": "Ferocious bill-clack lunge straight into black smash cut."}
+      ]
+    },
+    {
+      "id": "shot_27_title_slam",
+      "index": 27,
+      "act": 4,
+      "kind": "card",
+      "card_mode": 4,
+      "card_text": ["THE LOST HUSK", "CHAPTER 01"],
+      "room": null,
+      "room_scene": null,
+      "spawn": null,
+      "pos": null,
+      "start_frame": 5040,
+      "end_frame": 5490,
+      "keep_frames": 450,
+      "start_sec": 84.0,
+      "end_sec": 91.5,
+      "duration_sec": 7.5,
+      "hud_mode": "hidden",
+      "game_state": {
+        "light": 100.0,
+        "xdim": 0,
+        "hearts": 5,
+        "form": "",
+        "abilities": [],
+        "pebbles": 0,
+        "flags": []
+      },
+      "cut_in_motion_vector": {
+        "dx": 0.0,
+        "dy": 0.0,
+        "label": "smash_cut_black_to_4k_title_slam"
+      },
+      "cut_out_motion_vector": {
+        "dx": 0.0,
+        "dy": 0.0,
+        "label": "ring_out_to_dead_black_breath"
+      },
+      "choreography": {
+        "summary": "4K Title Slam: Twin steel slashes ignite 'THE LOST HUSK' over dark volumetric SDF emblem, settling with split rust/verdigris rule and stark 'CHAPTER 01' line before ringing out into 0.5s dead black silence.",
+        "frames": [
+          {"f": 0, "action": "twin_slash_flash", "note": "Bar 43 Beat 1 (1:24.000): Smash black -> twin diagonal steel slashes ignite 4K SDF emblem."},
+          {"f": 24, "action": "title_lock", "note": "'THE LOST HUSK' slams in (scale 1.05 -> 1.00 ease-out) with split #A63434 / #32423B divider rule."},
+          {"f": 180, "action": "tag_reveal", "note": "Subtle tracked mono tag 'CHAPTER 01  ·  LINUX & WINDOWS' fades in cleanly beneath."},
+          {"f": 390, "action": "fade_to_black", "note": "30f fade to pure black; f420..450 (0.5s) absolute black silence breath before dread coda."}
+        ],
+        "target_hitstop_frame": 24,
+        "target_parry_frame": null
+      },
+      "audio_cues": [
+        {"local_frame": 0, "global_sec": 84.0, "bus": "sfx_imp_bus", "stem": "assets/audio/ch01/foley/melee_slash.wav", "gain_db": -5.5, "note": "Twin steel title slash L."},
+        {"local_frame": 8, "global_sec": 84.133, "bus": "sfx_imp_bus", "stem": "assets/audio/ch01/ambience/cistern_bell.wav", "gain_db": -5.0, "note": "Monolithic iron bell ring-out."},
+        {"local_frame": 10, "global_sec": 84.167, "bus": "sfx_imp_bus", "stem": "assets/audio/ch01/foley/hyperglitch_tear.wav", "gain_db": -12.0, "note": "Emblem ignition shimmer."},
+        {"local_frame": 24, "global_sec": 84.4, "bus": "sfx_imp_bus", "stem": "assets/audio/ch01/moments/death_toll.wav", "gain_db": -8.0, "note": "Deep title-lock reverberant toll fading cleanly by 91.0s."}
+      ]
+    },
+    {
+      "id": "shot_28_dread_coda_grief_lantern",
+      "index": 28,
+      "act": 4,
+      "kind": "room",
+      "room": "P6",
+      "room_scene": "scenes/rooms/ch01/P6.tscn",
+      "spawn": "from_p5",
+      "pos": [1220.0, 719.0],
+      "start_frame": 5490,
+      "end_frame": 5760,
+      "keep_frames": 270,
+      "start_sec": 91.5,
+      "end_sec": 96.0,
+      "duration_sec": 4.5,
+      "hud_mode": "hidden",
+      "game_state": {
+        "light": 0.0,
+        "xdim": 1,
+        "hearts": 5,
+        "form": "",
+        "abilities": [],
+        "pebbles": 0,
+        "flags": []
+      },
+      "cut_in_motion_vector": {
+        "dx": 0.0,
+        "dy": 0.0,
+        "label": "quiet_dark_fade_up"
+      },
+      "cut_out_motion_vector": {
+        "dx": 0.0,
+        "dy": 0.0,
+        "label": "hard_cut_black_end"
+      },
+      "choreography": {
+        "summary": "4.5s Quiet Dread Coda — subverts Act I's 'LIGHT IS SAFETY.' In dead-quiet pitch-black P6, GriefLantern0 pulses like a distant checkpoint; Subject 777 steps closer -> pulse stutters wrong, hum sags, sac snaps hostile -> HARD CUT TO BLACK.",
+        "frames": [
+          {"f": 0, "action": "still_dark_beacon", "note": "Zero music. Dim floating GriefLantern0 (1460, 580) beckons softly in darkness like a safe Light Checkpoint."},
+          {"f": 60, "action": "move_right_hesitant", "note": "Subject 777 takes two slow, hopeful footsteps toward the glow."},
+          {"f": 176, "action": "grief_lantern_betrayal", "note": "Lantern pulse stutters irregularly, shadow bends the wrong way, hum flatlines -> GriefLantern0 snaps wide into hostile burst telegraph."},
+          {"f": 240, "action": "hard_black_cut", "note": "HARD ZERO-FADE CUT TO PURE BLACK at 1:35.500; 30f dead black silence to 1:36.000."}
+        ],
+        "target_hitstop_frame": 238,
+        "target_parry_frame": null
+      },
+      "audio_cues": [
+        {"local_frame": 12, "global_sec": 91.7, "bus": "sfx_amb_bus", "stem": "assets/audio/ch01/psycho/uncomfortable_beep_pulse.wav", "gain_db": -16.0, "note": "False-beacon irregular checkpoint-like hum."},
+        {"local_frame": 72, "global_sec": 92.7, "bus": "sfx_imp_bus", "stem": "assets/audio/ch01/foley/step_stone_03.wav", "gain_db": -15.5, "note": "Hesitant footstep 1."},
+        {"local_frame": 118, "global_sec": 93.467, "bus": "sfx_imp_bus", "stem": "assets/audio/ch01/foley/step_stone_04.wav", "gain_db": -15.5, "note": "Hesitant footstep 2."},
+        {"local_frame": 176, "global_sec": 94.433, "bus": "sfx_amb_bus", "stem": "assets/audio/ch01/psycho/flatline_sag.wav", "gain_db": -10.5, "note": "False hum bends pitch downward in dread."},
+        {"local_frame": 228, "global_sec": 95.3, "bus": "sfx_xdim_bus", "stem": "assets/audio/ch01/xdim/dry_click.wav", "gain_db": -4.0, "note": "Hostile snap 12f before hard black cut."},
+        {"local_frame": 240, "global_sec": 95.5, "bus": "sfx_xdim_bus", "stem": "assets/audio/ch01/xdim/short_silence.wav", "gain_db": -6.0, "note": "Hard vacuum black cutoff."}
+      ]
+    }
+  ]
+}

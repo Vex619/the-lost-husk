@@ -10,6 +10,21 @@
 /playtest/out/
 /playtest/.bin/
 
+# Trailer capture & rendered media outputs (keep scripts/configs/replays/takes/reports)
+captures/
+/trailer/renders/
+/trailer/exports/*.mp4
+/trailer/exports/qa/*.png
+/trailer/exports/qa/*.png.import
+/trailer/v2_edit/segments/
+/trailer/v2_edit/rendered_cards/
+/trailer/v2_edit/*.mp4
+/trailer/v2_edit/*.wav
+/trailer/v2_edit/*.wav.import
+/trailer/v2_edit/_steam_icon_*.png
+/trailer/v2_edit/_steam_icon_*.png.import
+/trailer/v2_edit/concat_list.txt
+
 # Unrelated local scratch/showcase subproject
 /showcase_solstice_citadel/
 

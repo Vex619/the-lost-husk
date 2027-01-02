@@ -1,0 +1,76 @@
+{
+  "take_id": "t06b_hazard_beasts",
+  "slot_alias": "v2_09_hazard_beast_roller",
+  "act": "Act 3 Escalation Montage",
+  "description": "High-energy beast & spiky hazard evasion in P14 (CannibalApexRat lunge + SpikeBuster + PoisonTrench + WatchingEyes) with dynamic 1.40x->1.60x tracking.",
+  "scene": "res://scenes/rooms/ch01/P14.tscn",
+  "duration_sec": 4.5,
+  "fps": 60,
+  "frames": 270,
+  "resolution": "1920x1080",
+  "crf": 14,
+  "seed": 1009,
+  "dimension": "light",
+  "x_dim_instant": false,
+  "suppress_cinematics": true,
+  "keep_player_alive": true,
+  "cam_mode": "dolly",
+  "cam_spec": "/home/dharmishthantal/the-lost-husk/trailer/replays/v2/cams/cam_t06b_hazard_beasts.json",
+  "replay": "/home/dharmishthantal/the-lost-husk/trailer/replays/v2/replay_t06b_hazard_beasts.json",
+  "action_apex_sec": 2.2,
+  "hud_keep_patterns": [],
+  "dread_clamp": {},
+  "setup": {
+    "player_spawn": [
+      540.0,
+      559.0
+    ],
+    "player_facing": 1.0,
+    "player_sanity": 78.0,
+    "player_hearts": 5,
+    "sanity_drain_paused": true,
+    "actions": [
+      {
+        "kind": "set_node_pos",
+        "node": "SpikeBuster0",
+        "pos": [
+          820.0,
+          559.0
+        ]
+      },
+      {
+        "kind": "set_node_pos",
+        "node": "ApexRat0",
+        "pos": [
+          1040.0,
+          559.0
+        ]
+      },
+      {
+        "kind": "set_node_prop",
+        "node": "ApexRat0",
+        "prop": "aggro_range",
+        "value": 720.0
+      }
+    ]
+  },
+  "timed_events": [
+    {
+      "frame": 88,
+      "kind": "inject_flash_light",
+      "pos": [
+        960.0,
+        500.0
+      ],
+      "intensity": 0.85,
+      "radius": 380.0,
+      "color": [
+        0.32,
+        0.96,
+        0.88,
+        1.0
+      ],
+      "decay": 4.5
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "take_id": "t03a_morph_form_1",
+  "slot_alias": "v2_03_morph_showcase_a",
+  "act": "Act 2 Consume & Wear",
+  "description": "Tight 1.62x->1.80x framing on consuming fallen Rat corpse in P14 Crypt and morphing into Rat Form, exploding into high-speed quadruped sprint and agile vault leaps.",
+  "scene": "res://scenes/rooms/ch01/P14.tscn",
+  "duration_sec": 4.0,
+  "fps": 60,
+  "frames": 240,
+  "resolution": "1920x1080",
+  "crf": 14,
+  "seed": 1003,
+  "dimension": "light",
+  "x_dim_instant": false,
+  "suppress_cinematics": true,
+  "keep_player_alive": true,
+  "cam_mode": "dolly",
+  "cam_spec": "/home/dharmishthantal/the-lost-husk/trailer/replays/v2/cams/cam_t03a_morph_form_1.json",
+  "replay": "/home/dharmishthantal/the-lost-husk/trailer/replays/v2/replay_t03a_morph_form_1.json",
+  "action_apex_sec": 1.65,
+  "hud_keep_patterns": [],
+  "dread_clamp": {},
+  "setup": {
+    "player_spawn": [
+      780.0,
+      559.0
+    ],
+    "player_facing": 1.0,
+    "player_sanity": 90.0,
+    "player_hearts": 5,
+    "sanity_drain_paused": true,
+    "actions": [
+      {
+        "kind": "disable_node",
+        "node": "ToP5"
+      },
+      {
+        "kind": "disable_node",
+        "node": "ToP22"
+      },
+      {
+        "kind": "disable_node",
+        "node": "PoisonTrench0"
+      },
+      {
+        "kind": "disable_node",
+        "node": "PoisonTrench1"
+      },
+      {
+        "kind": "disable_node",
+        "node": "SpikeBuster0"
+      },
+      {
+        "kind": "disable_node",
+        "node": "ApexRat0"
+      },
+      {
+        "kind": "disable_node",
+        "node": "Rat1"
+      },
+      {
+        "kind": "disable_node",
+        "node": "Rat2"
+      },
+      {
+        "kind": "disable_node",
+        "node": "WickLeech0"
+      },
+      {
+        "kind": "disable_node",
+        "node": "GraveTender0"
+      },
+      {
+        "kind": "prepare_corpse",
+        "node": "Rat0",
+        "pos": [
+          835.0,
+          559.0
+        ]
+      }
+    ]
+  },
+  "timed_events": [
+    {
+      "frame": 26,
+      "kind": "consume_corpse"
+    },
+    {
+      "frame": 48,
+      "kind": "shapeshift",
+      "form": "rat"
+    },
+    {
+      "frame": 50,
+      "kind": "inject_flash_light",
+      "pos": [
+        835.0,
+        520.0
+      ],
+      "intensity": 1.0,
+      "radius": 340.0,
+      "color": [
+        0.22,
+        0.96,
+        1.0,
+        1.0
+      ],
+      "decay": 5.0
+    }
+  ]
+}

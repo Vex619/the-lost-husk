@@ -1,0 +1,105 @@
+{
+  "take_id": "t06a_hazard_lasers",
+  "slot_alias": "v2_08_hazard_laser_pillars",
+  "act": "Act 3 Escalation Montage",
+  "description": "Blood-Moon Vault (P25) crimson EclipseWard laser pillar gauntlet: sweeping 1.35x->1.55x lateral tracking as protagonist sprints and leaps across crumbling spans between firing red laser columns.",
+  "scene": "res://scenes/rooms/ch01/P25.tscn",
+  "duration_sec": 4.5,
+  "fps": 60,
+  "frames": 270,
+  "resolution": "1920x1080",
+  "crf": 14,
+  "seed": 1008,
+  "dimension": "light",
+  "x_dim_instant": false,
+  "suppress_cinematics": true,
+  "keep_player_alive": true,
+  "cam_mode": "dolly",
+  "cam_spec": "/home/dharmishthantal/the-lost-husk/trailer/replays/v2/cams/cam_t06a_hazard_lasers.json",
+  "replay": "/home/dharmishthantal/the-lost-husk/trailer/replays/v2/replay_t06a_hazard_lasers.json",
+  "action_apex_sec": 2.3,
+  "hud_keep_patterns": [],
+  "dread_clamp": {},
+  "setup": {
+    "player_spawn": [
+      500.0,
+      540.0
+    ],
+    "player_facing": 1.0,
+    "player_sanity": 82.0,
+    "player_hearts": 5,
+    "sanity_drain_paused": true,
+    "actions": [
+      {
+        "kind": "call_node",
+        "node": "EclipseWardW",
+        "method": "force_phase_time",
+        "args": [
+          2.2
+        ]
+      },
+      {
+        "kind": "call_node",
+        "node": "EclipseWardMid",
+        "method": "force_phase_time",
+        "args": [
+          2.1
+        ]
+      },
+      {
+        "kind": "call_node",
+        "node": "EclipseWardE",
+        "method": "force_phase_time",
+        "args": [
+          1.8
+        ]
+      }
+    ]
+  },
+  "timed_events": [
+    {
+      "frame": 15,
+      "kind": "call_node",
+      "node": "EclipseWardW",
+      "method": "force_phase_time",
+      "args": [
+        2.4
+      ]
+    },
+    {
+      "frame": 95,
+      "kind": "call_node",
+      "node": "EclipseWardMid",
+      "method": "force_phase_time",
+      "args": [
+        2.9
+      ]
+    },
+    {
+      "frame": 165,
+      "kind": "call_node",
+      "node": "EclipseWardE",
+      "method": "force_phase_time",
+      "args": [
+        2.4
+      ]
+    },
+    {
+      "frame": 170,
+      "kind": "inject_flash_light",
+      "pos": [
+        1460.0,
+        460.0
+      ],
+      "intensity": 0.9,
+      "radius": 520.0,
+      "color": [
+        0.85,
+        0.22,
+        0.26,
+        1.0
+      ],
+      "decay": 3.5
+    }
+  ]
+}

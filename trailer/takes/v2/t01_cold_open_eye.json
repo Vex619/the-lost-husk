@@ -1,0 +1,100 @@
+{
+  "take_id": "t01_cold_open_eye",
+  "slot_alias": "v2_01_hook_watching_eye",
+  "act": "Act 1 Cold-Open Hook",
+  "description": "Watching Eye altar room (R1): slow cubic Camera2D push-in (1.35x -> 1.95x) on giant CivicFresco eye + volumetric light shaft as protagonist steps into the cyan beam and light flickers.",
+  "scene": "res://scenes/rooms/ch01/R1.tscn",
+  "duration_sec": 5.0,
+  "fps": 60,
+  "frames": 300,
+  "resolution": "1920x1080",
+  "crf": 14,
+  "seed": 1001,
+  "dimension": "light",
+  "x_dim_instant": false,
+  "suppress_cinematics": true,
+  "keep_player_alive": false,
+  "cam_mode": "dolly",
+  "cam_spec": "/home/dharmishthantal/the-lost-husk/trailer/replays/v2/cams/cam_t01_cold_open_eye.json",
+  "replay": "/home/dharmishthantal/the-lost-husk/trailer/replays/v2/replay_t01_cold_open_eye.json",
+  "action_apex_sec": 2.8,
+  "hud_keep_patterns": [],
+  "dread_clamp": {},
+  "setup": {
+    "player_spawn": [
+      585.0,
+      719.0
+    ],
+    "player_facing": 1.0,
+    "player_sanity": 82.0,
+    "player_hearts": 5,
+    "sanity_drain_paused": true,
+    "actions": [
+      {
+        "kind": "set_node_prop",
+        "node": "HandDrawnArt/SignpostDecal",
+        "prop": "visible",
+        "value": false
+      }
+    ]
+  },
+  "timed_events": [
+    {
+      "frame": 75,
+      "kind": "inject_flash_light",
+      "pos": [
+        720.0,
+        520.0
+      ],
+      "intensity": 0.95,
+      "radius": 440.0,
+      "color": [
+        0.28,
+        0.96,
+        1.0,
+        1.0
+      ],
+      "decay": 3.4
+    },
+    {
+      "frame": 145,
+      "kind": "play_sfx",
+      "key": "eye_wet_blink",
+      "volume_db": -10.0
+    },
+    {
+      "frame": 168,
+      "kind": "inject_flash_light",
+      "pos": [
+        710.0,
+        440.0
+      ],
+      "intensity": 1.15,
+      "radius": 460.0,
+      "color": [
+        0.36,
+        0.98,
+        1.0,
+        1.0
+      ],
+      "decay": 3.0
+    },
+    {
+      "frame": 235,
+      "kind": "inject_flash_light",
+      "pos": [
+        700.0,
+        420.0
+      ],
+      "intensity": 0.85,
+      "radius": 420.0,
+      "color": [
+        0.24,
+        0.92,
+        0.96,
+        1.0
+      ],
+      "decay": 3.6
+    }
+  ]
+}

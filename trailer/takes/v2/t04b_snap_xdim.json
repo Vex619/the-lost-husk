@@ -1,0 +1,53 @@
+{
+  "take_id": "t04b_snap_xdim",
+  "slot_alias": "v2_06b_snapcut_xdim",
+  "act": "Act 2.5 Signature Double Take - X-Dimension",
+  "description": "Exact-pose X-Dimension mirror of t04a_snap_light: identical room (P11), rng_seed=4242, shared replay, and 1.38x->1.62x Camera2D rail in crisp clamped monochrome X-Dimension.",
+  "scene": "res://scenes/rooms/ch01/P11.tscn",
+  "duration_sec": 6.0,
+  "fps": 60,
+  "frames": 360,
+  "resolution": "1920x1080",
+  "crf": 14,
+  "seed": 4242,
+  "dimension": "x",
+  "x_dim_instant": true,
+  "suppress_cinematics": true,
+  "keep_player_alive": true,
+  "cam_mode": "dolly",
+  "cam_spec": "/home/dharmishthantal/the-lost-husk/trailer/replays/v2/cams/cam_t04_snapcut.json",
+  "replay": "/home/dharmishthantal/the-lost-husk/trailer/replays/v2/replay_t04_snapcut.json",
+  "action_apex_sec": 2.4,
+  "hud_keep_patterns": [],
+  "dread_clamp": {
+    "darkness_alpha_max": 0.58,
+    "x_dim_exterior_dark_max": 0.28,
+    "dread_override_max": 0.24,
+    "assimilation_vein_max": 0.0,
+    "dither_strength_low_max": 0.2,
+    "dither_strength_high_max": 0.1,
+    "grain_strength_max": 0.006,
+    "hide_xdim_checkpoint_anchor": true
+  },
+  "setup": {
+    "player_spawn": [
+      640.0,
+      719.0
+    ],
+    "player_facing": 1.0,
+    "player_sanity": 0.0,
+    "player_hearts": 5,
+    "sanity_drain_paused": true,
+    "actions": [
+      {
+        "kind": "set_node_pos",
+        "node": "NullHound0",
+        "pos": [
+          1560.0,
+          719.0
+        ]
+      }
+    ]
+  },
+  "timed_events": []
+}

@@ -1,0 +1,120 @@
+{
+  "take_id": "t07_boss_reveal_clash",
+  "slot_alias": "v2_10_bird_boss_climax",
+  "act": "Act 3 Climax",
+  "description": "Bird Boss arena (R12 Hollow Shoebill): immediate Frame-0 reveal + hyperglitch + continuous in-frame sonic scream, eagle dive, and wing-swing combat clash with monumental 1.48x->1.12x Camera2D pullback.",
+  "scene": "res://scenes/rooms/ch01/R12.tscn",
+  "duration_sec": 8.0,
+  "fps": 60,
+  "frames": 480,
+  "resolution": "1920x1080",
+  "crf": 14,
+  "seed": 1010,
+  "dimension": "light",
+  "x_dim_instant": false,
+  "suppress_cinematics": true,
+  "keep_player_alive": true,
+  "cam_mode": "dolly",
+  "cam_spec": "/home/dharmishthantal/the-lost-husk/trailer/replays/v2/cams/cam_t07_boss_reveal_clash.json",
+  "replay": "/home/dharmishthantal/the-lost-husk/trailer/replays/v2/replay_t07_boss_reveal_clash.json",
+  "action_apex_sec": 3.5,
+  "hud_keep_patterns": [],
+  "dread_clamp": {},
+  "setup": {
+    "player_spawn": [
+      865.0,
+      799.0
+    ],
+    "player_facing": 1.0,
+    "player_sanity": 85.0,
+    "player_hearts": 5,
+    "sanity_drain_paused": true,
+    "actions": [
+      {
+        "kind": "set_node_pos",
+        "node": "HollowShoebillBoss",
+        "pos": [
+          1115.0,
+          520.0
+        ]
+      }
+    ]
+  },
+  "timed_events": [
+    {
+      "frame": 10,
+      "kind": "trigger_hyperglitch",
+      "strength": 0.78
+    },
+    {
+      "frame": 12,
+      "kind": "call_node",
+      "node": "HollowShoebillBoss",
+      "method": "trigger_sonic_scream_now"
+    },
+    {
+      "frame": 14,
+      "kind": "inject_flash_light",
+      "pos": [
+        1115.0,
+        520.0
+      ],
+      "intensity": 1.15,
+      "radius": 580.0,
+      "color": [
+        0.85,
+        0.22,
+        0.24,
+        1.0
+      ],
+      "decay": 3.0
+    },
+    {
+      "frame": 96,
+      "kind": "call_node",
+      "node": "HollowShoebillBoss",
+      "method": "trigger_eagle_dive_now"
+    },
+    {
+      "frame": 188,
+      "kind": "call_node",
+      "node": "HollowShoebillBoss",
+      "method": "trigger_wing_swing_now"
+    },
+    {
+      "frame": 280,
+      "kind": "call_node",
+      "node": "HollowShoebillBoss",
+      "method": "trigger_sonic_scream_now"
+    },
+    {
+      "frame": 282,
+      "kind": "inject_flash_light",
+      "pos": [
+        1020.0,
+        520.0
+      ],
+      "intensity": 1.1,
+      "radius": 580.0,
+      "color": [
+        0.88,
+        0.22,
+        0.24,
+        1.0
+      ],
+      "decay": 3.0
+    },
+    {
+      "frame": 362,
+      "kind": "call_node",
+      "node": "HollowShoebillBoss",
+      "method": "trigger_eagle_dive_now"
+    },
+    {
+      "frame": 438,
+      "kind": "call_node",
+      "node": "HollowShoebillBoss",
+      "method": "trigger_wing_swing_now"
+    }
+  ]
+}
