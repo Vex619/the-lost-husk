@@ -1,0 +1,261 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/savage_run/savage_sector_room.gd" id="1_room"]
+[ext_resource type="Script" path="res://scripts/world/greybox_solid.gd" id="2_solid"]
+[ext_resource type="Script" path="res://scripts/world/door_trigger.gd" id="3_door"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="4_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/sanity_overlay.tscn" id="5_overlay"]
+[ext_resource type="Script" path="res://scripts/world/bunker_atmosphere.gd" id="6_atmo"]
+[ext_resource type="Script" path="res://scripts/world/pixel_backdrop.gd" id="7_backdrop"]
+[ext_resource type="Script" path="res://scripts/environment/rot_prop.gd" id="8_rot"]
+[ext_resource type="PackedScene" path="res://scenes/effects/spore_ash.tscn" id="9_spore"]
+[ext_resource type="Texture2D" path="res://assets/art/ch01/biomes/lab_tile_oxblood_bg.png" id="10_bg"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/briar_stalker.tscn" id="11_stalker"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/bunker_brute.tscn" id="12_brute"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/rime_skater.tscn" id="13_skater"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/spike_buster.tscn" id="14_buster"]
+[ext_resource type="PackedScene" path="res://scenes/world/gear_switch.tscn" id="15_gear"]
+[ext_resource type="Script" path="res://scripts/world/kill_zone.gd" id="16_kill"]
+[ext_resource type="Script" path="res://scripts/world/biome_hazard.gd" id="17_hazard"]
+[ext_resource type="Script" path="res://scenes/savage_run/savage_moving_platform.gd" id="18_platform"]
+[ext_resource type="Script" path="res://scenes/savage_run/savage_laser_beam.gd" id="19_laser"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ceil"]
+size = Vector2(2800, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
+size = Vector2(80, 960)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_entry"]
+size = Vector2(440, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mid"]
+size = Vector2(680, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_end"]
+size = Vector2(460, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pit1"]
+size = Vector2(720, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pit2"]
+size = Vector2(340, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_door"]
+size = Vector2(60, 160)
+
+[node name="Room" type="Node2D" node_paths=PackedStringArray("player", "darkness_rect")]
+script = ExtResource("1_room")
+player = NodePath("Player")
+darkness_rect = NodePath("SanityOverlay/DarknessVignette")
+room_id = &"SR_04"
+room_size = Vector2(2800, 960)
+sector_index = 4
+sector_tag = "SECTOR 04 // LASER FOUNDRY"
+kill_floor_y = 1040.0
+
+[node name="PixelBackdrop" type="Node2D" parent="."]
+script = ExtResource("7_backdrop")
+room_size = Vector2(2800, 960)
+theme = &"oxblood_lab"
+tiled_bg_texture = ExtResource("10_bg")
+mist_centers = PackedVector2Array(540, 420, 1480, 380, 2380, 420)
+lantern_positions = PackedVector2Array(360, 200, 1400, 180, 2460, 200)
+
+[node name="BunkerAtmosphere" type="Node2D" parent="."]
+script = ExtResource("6_atmo")
+room_size = Vector2(2800, 960)
+shaft_x_positions = PackedFloat32Array(340, 1400, 2480)
+shaft_color = Color(0.14, 0.22, 0.20, 0.04)
+fog_alpha = 0.34
+fog_color = Color(0.12, 0.19, 0.18, 1)
+fog_pixel_size = 4.0
+fog_bayer_mode = 2
+fog_step_fps = 6.0
+fog_light_points = PackedVector2Array(340, 660, 1580, 580, 2480, 580)
+wet_floor_world_y = 880.0
+wet_strength = 0.32
+
+[node name="RotProps" type="Node2D" parent="."]
+
+[node name="FoundryArch0" type="Node2D" parent="RotProps"]
+script = ExtResource("8_rot")
+position = Vector2(1580, 640)
+z_index = -5
+kind = 3
+prop_seed = 401
+prop_scale = 1.15
+
+[node name="FoundryArch1" type="Node2D" parent="RotProps"]
+script = ExtResource("8_rot")
+position = Vector2(2480, 640)
+z_index = -5
+kind = 3
+prop_seed = 402
+prop_scale = 1.15
+
+[node name="SporeAsh0" parent="RotProps" instance=ExtResource("9_spore")]
+position = Vector2(900, 420)
+
+[node name="SporeAsh1" parent="RotProps" instance=ExtResource("9_spore")]
+position = Vector2(2040, 420)
+
+[node name="Solids" type="StaticBody2D" parent="."]
+script = ExtResource("2_solid")
+
+[node name="Ceiling" type="CollisionShape2D" parent="Solids"]
+position = Vector2(1400, 40)
+shape = SubResource("RectangleShape2D_ceil")
+
+[node name="LeftWall" type="CollisionShape2D" parent="Solids"]
+position = Vector2(40, 480)
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="RightWall" type="CollisionShape2D" parent="Solids"]
+position = Vector2(2760, 480)
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="EntryDeck" type="CollisionShape2D" parent="Solids"]
+position = Vector2(300, 760)
+shape = SubResource("RectangleShape2D_entry")
+
+[node name="CrossfireDeck" type="CollisionShape2D" parent="Solids"]
+position = Vector2(1580, 680)
+shape = SubResource("RectangleShape2D_mid")
+
+[node name="WardenDeck" type="CollisionShape2D" parent="Solids"]
+position = Vector2(2490, 680)
+shape = SubResource("RectangleShape2D_end")
+
+[node name="SumpPit1" type="Area2D" parent="."]
+script = ExtResource("16_kill")
+position = Vector2(880, 920)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SumpPit1"]
+shape = SubResource("RectangleShape2D_pit1")
+
+[node name="SumpPit2" type="Area2D" parent="."]
+script = ExtResource("16_kill")
+position = Vector2(2090, 920)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SumpPit2"]
+shape = SubResource("RectangleShape2D_pit2")
+
+[node name="MovingRig1" type="AnimatableBody2D" parent="."]
+script = ExtResource("18_platform")
+position = Vector2(620, 720)
+platform_size = Vector2(170, 28)
+move_offset = Vector2(220, 0)
+cycle_speed = 1.45
+
+[node name="MovingRig2" type="AnimatableBody2D" parent="."]
+script = ExtResource("18_platform")
+position = Vector2(1010, 690)
+platform_size = Vector2(170, 28)
+move_offset = Vector2(0, -120)
+cycle_speed = 1.65
+phase_offset = 1.1
+
+[node name="MovingRig3" type="AnimatableBody2D" parent="."]
+script = ExtResource("18_platform")
+position = Vector2(1980, 645)
+platform_size = Vector2(160, 28)
+move_offset = Vector2(180, 0)
+cycle_speed = 1.55
+phase_offset = 0.6
+
+[node name="FoundryLaserA" type="Area2D" parent="."]
+script = ExtResource("19_laser")
+position = Vector2(720, 88)
+beam_length = 740.0
+beam_width = 18.0
+beam_angle_deg = 90.0
+cycle_period = 2.4
+active_window = 0.95
+telegraph_window = 0.55
+sweep_offset = Vector2(160, 0)
+sweep_speed = 1.4
+
+[node name="FoundryLaserB" type="Area2D" parent="."]
+script = ExtResource("19_laser")
+position = Vector2(1060, 88)
+beam_length = 740.0
+beam_width = 18.0
+beam_angle_deg = 90.0
+cycle_period = 2.4
+active_window = 0.95
+telegraph_window = 0.55
+phase_offset = 1.2
+
+[node name="FoundryLaserC" type="Area2D" parent="."]
+script = ExtResource("19_laser")
+position = Vector2(1580, 88)
+beam_length = 550.0
+beam_width = 18.0
+beam_angle_deg = 90.0
+cycle_period = 2.5
+active_window = 1.0
+telegraph_window = 0.55
+sweep_offset = Vector2(220, 0)
+sweep_speed = 1.5
+phase_offset = 0.5
+
+[node name="FoundryLaserD" type="Area2D" parent="."]
+script = ExtResource("19_laser")
+position = Vector2(2100, 88)
+beam_length = 740.0
+beam_width = 18.0
+beam_angle_deg = 90.0
+cycle_period = 2.2
+active_window = 0.9
+telegraph_window = 0.55
+phase_offset = 1.1
+
+[node name="BrittleIceZone" type="Area2D" parent="."]
+script = ExtResource("17_hazard")
+position = Vector2(1580, 594)
+hazard_kind = 2
+hazard_size = Vector2(220, 92)
+cycle_period = 3.0
+active_window = 1.4
+telegraph_window = 0.5
+
+[node name="BriarStalker" parent="." instance=ExtResource("11_stalker")]
+position = Vector2(1460, 638)
+
+[node name="RimeSkater" parent="." instance=ExtResource("13_skater")]
+position = Vector2(1700, 638)
+
+[node name="SpikeBuster" parent="." instance=ExtResource("14_buster")]
+position = Vector2(1840, 638)
+
+[node name="BunkerBrute" parent="." instance=ExtResource("12_brute")]
+position = Vector2(2460, 638)
+
+[node name="BulkheadSwitch" parent="." instance=ExtResource("15_gear")]
+position = Vector2(2600, 595)
+switch_flag = &"sr_s4_bulkhead"
+group_flag_list = PackedStringArray("sr_s4_bulkhead")
+unlock_flag = &"sr_s4_exit_open"
+unlocked_prompt = "BULKHEAD OVERRIDDEN"
+
+[node name="ToSector5" type="Area2D" parent="."]
+position = Vector2(2690, 560)
+script = ExtResource("3_door")
+target_scene = "res://scenes/savage_run/s05_shattered_spire.tscn"
+target_spawn = &"start"
+locked_flag = &"sr_s4_exit_open"
+locked_message = "STRIKE BULKHEAD SWITCH TO OPEN"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ToSector5"]
+shape = SubResource("RectangleShape2D_door")
+
+[node name="Spawns" type="Node2D" parent="."]
+
+[node name="start" type="Marker2D" parent="Spawns"]
+position = Vector2(160, 718)
+
+[node name="Player" parent="." instance=ExtResource("4_player")]
+position = Vector2(160, 718)
+
+[node name="SanityOverlay" parent="." instance=ExtResource("5_overlay")]

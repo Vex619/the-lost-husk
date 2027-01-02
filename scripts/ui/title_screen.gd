@@ -12,6 +12,7 @@ var _continue_btn: Button = null
 var _continue_meta_wrap: MarginContainer = null
 var _continue_meta_lbl: Label = null
 var _new_btn: Button = null
+var _savage_btn: Button = null
 var _load_btn: Button = null
 var _settings_btn: Button = null
 var _quit_btn: Button = null
@@ -228,6 +229,13 @@ func _build_ui() -> void:
 	_new_btn.pressed.connect(_on_new_descent_pressed)
 	menu_col.add_child(_new_btn)
 
+	_savage_btn = _make_menu_button(&"SavageRunButton", "SAVAGE RUN")
+	_savage_btn.add_theme_color_override(&"font_color", Color("#39FF14"))
+	_savage_btn.add_theme_color_override(&"font_hover_color", Color("#E6ECE8"))
+	_savage_btn.add_theme_color_override(&"font_focus_color", Color("#39FF14"))
+	_savage_btn.pressed.connect(_on_savage_run_pressed)
+	menu_col.add_child(_savage_btn)
+
 	_load_btn = _make_menu_button(&"LoadArchiveButton", "LOAD ARCHIVE")
 	_load_btn.pressed.connect(_on_load_pressed)
 	menu_col.add_child(_load_btn)
@@ -299,7 +307,7 @@ func _refresh_save_state() -> void:
 
 func _wire_focus_loop() -> void:
 	var visible_btns: Array[Button] = []
-	for b: Button in [_continue_btn, _new_btn, _load_btn, _settings_btn, _quit_btn]:
+	for b: Button in [_continue_btn, _new_btn, _savage_btn, _load_btn, _settings_btn, _quit_btn]:
 		if b != null and b.visible:
 			visible_btns.append(b)
 	for i: int in range(visible_btns.size()):
@@ -343,6 +351,12 @@ func _start_new_run() -> void:
 	var gs: Node = get_node_or_null("/root/GameState")
 	if gs != null and gs.has_method(&"reset_run"):
 		gs.call(&"reset_run")
+
+
+func _on_savage_run_pressed() -> void:
+	var mgr_script: Script = load("res://scenes/savage_run/savage_run_manager.gd") as Script
+	if mgr_script != null:
+		mgr_script.call(&"start_new_run", get_tree())
 
 
 func _on_load_pressed() -> void:

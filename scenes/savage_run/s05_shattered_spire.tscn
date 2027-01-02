@@ -1,0 +1,188 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/savage_run/savage_sector_room.gd" id="1_room"]
+[ext_resource type="Script" path="res://scripts/world/greybox_solid.gd" id="2_solid"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="3_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/sanity_overlay.tscn" id="4_overlay"]
+[ext_resource type="Script" path="res://scripts/world/bunker_atmosphere.gd" id="5_atmo"]
+[ext_resource type="Script" path="res://scripts/world/pixel_backdrop.gd" id="6_backdrop"]
+[ext_resource type="Script" path="res://scripts/environment/rot_prop.gd" id="7_rot"]
+[ext_resource type="Script" path="res://scripts/environment/hand_drawn_prop.gd" id="8_hd"]
+[ext_resource type="PackedScene" path="res://scenes/environment/watching_eye.tscn" id="9_eye"]
+[ext_resource type="PackedScene" path="res://scenes/effects/spore_ash.tscn" id="10_spore"]
+[ext_resource type="Texture2D" path="res://assets/art/ch01/biomes/blood_moon_sky_bg.png" id="11_bg"]
+[ext_resource type="Texture2D" path="res://assets/art/ch01/murals/containment_rib_arch.png" id="12_arch"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/hollow_shoebill_boss.tscn" id="13_boss"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/eclipse_wraith.tscn" id="14_wraith"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/segment_choir.tscn" id="15_choir"]
+[ext_resource type="Script" path="res://scenes/savage_run/savage_laser_beam.gd" id="16_laser"]
+[ext_resource type="Script" path="res://scenes/savage_run/savage_extraction_gate.gd" id="17_extract"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
+size = Vector2(2000, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ceil"]
+size = Vector2(2000, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
+size = Vector2(80, 880)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ledge"]
+size = Vector2(240, 36)
+
+[node name="Room" type="Node2D" node_paths=PackedStringArray("player", "darkness_rect")]
+script = ExtResource("1_room")
+player = NodePath("Player")
+darkness_rect = NodePath("SanityOverlay/DarknessVignette")
+room_id = &"SR_05"
+room_size = Vector2(2000, 880)
+base_dread_override = 0.28
+tighten_vignette_scale = 0.90
+sector_index = 5
+sector_tag = "SECTOR 05 // SHATTERED SPIRE"
+kill_floor_y = 980.0
+
+[node name="PixelBackdrop" type="Node2D" parent="."]
+script = ExtResource("6_backdrop")
+room_size = Vector2(2000, 880)
+theme = &"blood_moon_sky"
+tiled_bg_texture = ExtResource("11_bg")
+mist_centers = PackedVector2Array(520, 420, 1000, 380, 1480, 420)
+lantern_positions = PackedVector2Array(420, 190, 1000, 180, 1580, 190)
+
+[node name="BunkerAtmosphere" type="Node2D" parent="."]
+script = ExtResource("5_atmo")
+room_size = Vector2(2000, 880)
+shaft_x_positions = PackedFloat32Array(440, 1000, 1560)
+shaft_color = Color(0.24, 0.14, 0.16, 0.045)
+fog_alpha = 0.36
+fog_color = Color(0.14, 0.10, 0.12, 1)
+fog_pixel_size = 4.0
+fog_bayer_mode = 2
+fog_step_fps = 6.0
+fog_light_points = PackedVector2Array(440, 740, 1000, 740, 1560, 740)
+wet_floor_world_y = 800.0
+wet_strength = 0.36
+
+[node name="HandDrawnArt" type="Node2D" parent="."]
+
+[node name="SpireRibArch" type="Node2D" parent="HandDrawnArt"]
+position = Vector2(1000, 800)
+script = ExtResource("8_hd")
+texture = ExtResource("12_arch")
+layer_preset = -7
+prop_scale = Vector2(1.32, 1.32)
+biome_tag = &"lab"
+
+[node name="SpireEye0" parent="HandDrawnArt" instance=ExtResource("9_eye")]
+z_index = -3
+position = Vector2(640, 680)
+scale = Vector2(0.24, 0.24)
+eye_seed = 501
+
+[node name="SpireEye1" parent="HandDrawnArt" instance=ExtResource("9_eye")]
+z_index = -3
+position = Vector2(1000, 660)
+scale = Vector2(0.28, 0.28)
+eye_seed = 502
+
+[node name="SpireEye2" parent="HandDrawnArt" instance=ExtResource("9_eye")]
+z_index = -3
+position = Vector2(1360, 680)
+scale = Vector2(0.24, 0.24)
+eye_seed = 503
+
+[node name="RotProps" type="Node2D" parent="."]
+
+[node name="SpireArchW" type="Node2D" parent="RotProps"]
+position = Vector2(360, 800)
+z_index = -5
+script = ExtResource("7_rot")
+kind = 3
+prop_seed = 510
+prop_scale = 1.2
+
+[node name="SpireArchE" type="Node2D" parent="RotProps"]
+position = Vector2(1640, 800)
+z_index = -5
+script = ExtResource("7_rot")
+kind = 3
+prop_seed = 511
+prop_scale = 1.2
+
+[node name="SporeAshSpire" parent="RotProps" instance=ExtResource("10_spore")]
+position = Vector2(1000, 440)
+
+[node name="Solids" type="StaticBody2D" parent="."]
+script = ExtResource("2_solid")
+palette_preset = &"oxblood"
+
+[node name="Floor" type="CollisionShape2D" parent="Solids"]
+position = Vector2(1000, 840)
+shape = SubResource("RectangleShape2D_floor")
+
+[node name="Ceiling" type="CollisionShape2D" parent="Solids"]
+position = Vector2(1000, 40)
+shape = SubResource("RectangleShape2D_ceil")
+
+[node name="LeftWall" type="CollisionShape2D" parent="Solids"]
+position = Vector2(40, 440)
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="RightWall" type="CollisionShape2D" parent="Solids"]
+position = Vector2(1960, 440)
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="EvadeLedgeL" type="CollisionShape2D" parent="Solids"]
+position = Vector2(520, 622)
+shape = SubResource("RectangleShape2D_ledge")
+
+[node name="EvadeLedgeR" type="CollisionShape2D" parent="Solids"]
+position = Vector2(1480, 622)
+shape = SubResource("RectangleShape2D_ledge")
+
+[node name="SpireLaserW" type="Area2D" parent="."]
+script = ExtResource("16_laser")
+position = Vector2(700, 88)
+beam_length = 710.0
+beam_width = 18.0
+beam_angle_deg = 90.0
+cycle_period = 4.2
+active_window = 0.90
+telegraph_window = 0.70
+phase_offset = 0.0
+
+[node name="SpireLaserE" type="Area2D" parent="."]
+script = ExtResource("16_laser")
+position = Vector2(1300, 88)
+beam_length = 710.0
+beam_width = 18.0
+beam_angle_deg = 90.0
+cycle_period = 4.2
+active_window = 0.90
+telegraph_window = 0.70
+phase_offset = 2.1
+
+[node name="EclipseWraith" parent="." instance=ExtResource("14_wraith")]
+position = Vector2(860, 260)
+
+[node name="SegmentChoir" parent="." instance=ExtResource("15_choir")]
+position = Vector2(1440, 250)
+
+[node name="HollowShoebillBoss" parent="." instance=ExtResource("13_boss")]
+position = Vector2(1320, 420)
+
+[node name="ExtractionGate" type="Area2D" parent="."]
+script = ExtResource("17_extract")
+position = Vector2(1830, 725)
+required_boss_flag = &"r12_boss_dead"
+
+[node name="Spawns" type="Node2D" parent="."]
+
+[node name="start" type="Marker2D" parent="Spawns"]
+position = Vector2(180, 799)
+
+[node name="Player" parent="." instance=ExtResource("3_player")]
+position = Vector2(180, 799)
+
+[node name="SanityOverlay" parent="." instance=ExtResource("4_overlay")]

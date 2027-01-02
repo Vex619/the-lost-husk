@@ -1,0 +1,220 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/savage_run/savage_sector_room.gd" id="1_room"]
+[ext_resource type="Script" path="res://scripts/world/greybox_solid.gd" id="2_solid"]
+[ext_resource type="Script" path="res://scripts/world/door_trigger.gd" id="3_door"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="4_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/sanity_overlay.tscn" id="5_overlay"]
+[ext_resource type="Script" path="res://scripts/world/bunker_atmosphere.gd" id="6_atmo"]
+[ext_resource type="Script" path="res://scripts/world/pixel_backdrop.gd" id="7_backdrop"]
+[ext_resource type="Script" path="res://scripts/environment/rot_prop.gd" id="8_rot"]
+[ext_resource type="Script" path="res://scripts/environment/hand_drawn_prop.gd" id="9_hd"]
+[ext_resource type="PackedScene" path="res://scenes/environment/watching_eye.tscn" id="10_eye"]
+[ext_resource type="PackedScene" path="res://scenes/effects/viscous_drip.tscn" id="11_drip"]
+[ext_resource type="Texture2D" path="res://assets/art/ch01/biomes/septic_burrow_bg.png" id="12_bg"]
+[ext_resource type="Texture2D" path="res://assets/art/ch01/murals/crypt_bone_pile.png" id="13_bones"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/rat_king_boss.tscn" id="14_ratking"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/regular_rat.tscn" id="15_rat"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/cannibal_apex_rat.tscn" id="16_apex"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/borrowed_face.tscn" id="17_borrowed"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/null_hound.tscn" id="18_hound"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/wick_leech.tscn" id="19_wick"]
+[ext_resource type="PackedScene" path="res://scenes/world/poison_zone.tscn" id="20_poison"]
+[ext_resource type="Script" path="res://scripts/world/biome_hazard.gd" id="21_hazard"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
+size = Vector2(2000, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ceil"]
+size = Vector2(2000, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
+size = Vector2(80, 1080)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_drop_top"]
+size = Vector2(360, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_drop_mid"]
+size = Vector2(280, 36)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ledge"]
+size = Vector2(240, 36)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_door"]
+size = Vector2(60, 160)
+
+[node name="Room" type="Node2D" node_paths=PackedStringArray("player", "darkness_rect")]
+script = ExtResource("1_room")
+player = NodePath("Player")
+darkness_rect = NodePath("SanityOverlay/DarknessVignette")
+room_id = &"SR_03"
+room_size = Vector2(2000, 1080)
+base_dread_override = 0.24
+sector_index = 3
+sector_tag = "SECTOR 03 // RAT KING PIT"
+kill_floor_y = 1180.0
+
+[node name="PixelBackdrop" type="Node2D" parent="."]
+script = ExtResource("7_backdrop")
+room_size = Vector2(2000, 1080)
+theme = &"oxblood_burrow"
+tiled_bg_texture = ExtResource("12_bg")
+mist_centers = PackedVector2Array(420, 460, 1020, 740, 1580, 740)
+lantern_positions = PackedVector2Array(360, 200, 980, 560, 1600, 560)
+
+[node name="BunkerAtmosphere" type="Node2D" parent="."]
+script = ExtResource("6_atmo")
+room_size = Vector2(2000, 1080)
+shaft_x_positions = PackedFloat32Array(320, 960, 1560)
+shaft_color = Color(0.133, 0.188, 0.169, 0.04)
+fog_alpha = 0.46
+fog_color = Color(0.133, 0.188, 0.169, 1)
+fog_pixel_size = 4.0
+fog_bayer_mode = 2
+fog_step_fps = 6.0
+fog_light_points = PackedVector2Array(320, 940, 960, 940, 1560, 940)
+wet_floor_world_y = 1000.0
+wet_strength = 0.40
+
+[node name="HandDrawnArt" type="Node2D" parent="."]
+
+[node name="BonePileL" type="Node2D" parent="HandDrawnArt"]
+position = Vector2(760, 1002)
+script = ExtResource("9_hd")
+texture = ExtResource("13_bones")
+layer_preset = -3
+prop_scale = Vector2(0.92, 0.92)
+biome_tag = &"civic"
+
+[node name="BonePileR" type="Node2D" parent="HandDrawnArt"]
+position = Vector2(1420, 1002)
+script = ExtResource("9_hd")
+texture = ExtResource("13_bones")
+layer_preset = -3
+prop_scale = Vector2(0.96, 0.96)
+biome_tag = &"civic"
+
+[node name="PitEye0" parent="HandDrawnArt" instance=ExtResource("10_eye")]
+position = Vector2(680, 920)
+scale = Vector2(0.26, 0.26)
+z_index = -2
+eye_seed = 301
+
+[node name="PitEye1" parent="HandDrawnArt" instance=ExtResource("10_eye")]
+position = Vector2(1260, 920)
+scale = Vector2(0.26, 0.26)
+z_index = -2
+eye_seed = 302
+
+[node name="RotProps" type="Node2D" parent="."]
+
+[node name="BurrowArchW" type="Node2D" parent="RotProps"]
+position = Vector2(540, 1000)
+z_index = -5
+script = ExtResource("8_rot")
+kind = 3
+prop_seed = 310
+prop_scale = 1.1
+
+[node name="BurrowArchE" type="Node2D" parent="RotProps"]
+position = Vector2(1480, 1000)
+z_index = -5
+script = ExtResource("8_rot")
+kind = 3
+prop_seed = 311
+prop_scale = 1.1
+
+[node name="Drip0" parent="RotProps" instance=ExtResource("11_drip")]
+position = Vector2(720, 120)
+
+[node name="Drip1" parent="RotProps" instance=ExtResource("11_drip")]
+position = Vector2(1380, 120)
+
+[node name="Solids" type="StaticBody2D" parent="."]
+script = ExtResource("2_solid")
+palette_preset = &"oxblood"
+
+[node name="Floor" type="CollisionShape2D" parent="Solids"]
+position = Vector2(1000, 1040)
+shape = SubResource("RectangleShape2D_floor")
+
+[node name="Ceiling" type="CollisionShape2D" parent="Solids"]
+position = Vector2(1000, 40)
+shape = SubResource("RectangleShape2D_ceil")
+
+[node name="LeftWall" type="CollisionShape2D" parent="Solids"]
+position = Vector2(40, 540)
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="RightWall" type="CollisionShape2D" parent="Solids"]
+position = Vector2(1960, 540)
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="DropTopDeck" type="CollisionShape2D" parent="Solids"]
+position = Vector2(260, 340)
+shape = SubResource("RectangleShape2D_drop_top")
+
+[node name="DropMidDeck" type="CollisionShape2D" parent="Solids"]
+position = Vector2(480, 660)
+shape = SubResource("RectangleShape2D_drop_mid")
+
+[node name="EvadeLedgeL" type="CollisionShape2D" parent="Solids"]
+position = Vector2(680, 822)
+shape = SubResource("RectangleShape2D_ledge")
+
+[node name="EvadeLedgeR" type="CollisionShape2D" parent="Solids"]
+position = Vector2(1360, 822)
+shape = SubResource("RectangleShape2D_ledge")
+
+[node name="DropEclipseBeam" type="Area2D" parent="."]
+script = ExtResource("21_hazard")
+position = Vector2(480, 594)
+hazard_kind = 3
+hazard_size = Vector2(140, 96)
+cycle_period = 2.4
+active_window = 1.2
+telegraph_window = 0.45
+light_drain_rate = 32.0
+
+[node name="PoisonZone" parent="." instance=ExtResource("20_poison")]
+position = Vector2(540, 996)
+
+[node name="BorrowedFace" parent="." instance=ExtResource("17_borrowed")]
+position = Vector2(500, 640)
+
+[node name="NullHound" parent="." instance=ExtResource("18_hound")]
+position = Vector2(660, 998)
+
+[node name="WickLeech" parent="." instance=ExtResource("19_wick")]
+position = Vector2(820, 760)
+
+[node name="RegularRat" parent="." instance=ExtResource("15_rat")]
+position = Vector2(920, 998)
+
+[node name="CannibalApexRat" parent="." instance=ExtResource("16_apex")]
+position = Vector2(1100, 998)
+
+[node name="RatKingBoss" parent="." node_paths=PackedStringArray("exit_door") instance=ExtResource("14_ratking")]
+position = Vector2(1400, 998)
+exit_door = NodePath("../ToSector4")
+
+[node name="ToSector4" type="Area2D" parent="."]
+position = Vector2(1910, 920)
+script = ExtResource("3_door")
+target_scene = "res://scenes/savage_run/s04_laser_foundry.tscn"
+target_spawn = &"start"
+locked_flag = &"seal_burrow"
+locked_message = "SEALED UNTIL RAT KING FALLS"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ToSector4"]
+shape = SubResource("RectangleShape2D_door")
+
+[node name="Spawns" type="Node2D" parent="."]
+
+[node name="start" type="Marker2D" parent="Spawns"]
+position = Vector2(180, 318)
+
+[node name="Player" parent="." instance=ExtResource("4_player")]
+position = Vector2(180, 318)
+
+[node name="SanityOverlay" parent="." instance=ExtResource("5_overlay")]

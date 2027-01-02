@@ -1,0 +1,241 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/savage_run/savage_sector_room.gd" id="1_room"]
+[ext_resource type="Script" path="res://scripts/world/greybox_solid.gd" id="2_solid"]
+[ext_resource type="Script" path="res://scripts/world/door_trigger.gd" id="3_door"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="4_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/sanity_overlay.tscn" id="5_overlay"]
+[ext_resource type="Script" path="res://scripts/world/bunker_atmosphere.gd" id="6_atmo"]
+[ext_resource type="Script" path="res://scripts/world/pixel_backdrop.gd" id="7_backdrop"]
+[ext_resource type="Script" path="res://scripts/environment/rot_prop.gd" id="8_rot"]
+[ext_resource type="Script" path="res://scripts/environment/hand_drawn_prop.gd" id="9_hd"]
+[ext_resource type="PackedScene" path="res://scenes/environment/watching_eye.tscn" id="10_eye"]
+[ext_resource type="PackedScene" path="res://scenes/effects/spore_ash.tscn" id="11_spore"]
+[ext_resource type="PackedScene" path="res://scenes/effects/viscous_drip.tscn" id="12_drip"]
+[ext_resource type="Texture2D" path="res://assets/art/ch01/biomes/cistern_sluice_bg.png" id="13_bg"]
+[ext_resource type="Texture2D" path="res://assets/art/ch01/murals/civic_fresco_weeping.png" id="14_fresco"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/briar_stalker.tscn" id="15_stalker"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/guard_enemy.tscn" id="16_guard"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/husk_crawler.tscn" id="17_crawler"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/seam_eater.tscn" id="18_seam_eater"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/weeping_watcher.tscn" id="19_watcher"]
+[ext_resource type="Script" path="res://scenes/savage_run/savage_laser_beam.gd" id="20_laser"]
+[ext_resource type="Script" path="res://scenes/savage_run/savage_stealth_cover.gd" id="21_cover"]
+[ext_resource type="Script" path="res://scenes/savage_run/savage_xdim_gate.gd" id="22_xdim_gate"]
+[ext_resource type="Script" path="res://scripts/world/biome_hazard.gd" id="23_hazard"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
+size = Vector2(2600, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ceil"]
+size = Vector2(2600, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
+size = Vector2(80, 800)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_altar"]
+size = Vector2(280, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_perch"]
+size = Vector2(200, 36)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gate_top"]
+size = Vector2(60, 420)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_door"]
+size = Vector2(60, 160)
+
+[node name="Room" type="Node2D" node_paths=PackedStringArray("player", "darkness_rect")]
+script = ExtResource("1_room")
+player = NodePath("Player")
+darkness_rect = NodePath("SanityOverlay/DarknessVignette")
+room_id = &"SR_01"
+room_size = Vector2(2600, 800)
+sector_index = 1
+sector_tag = "SECTOR 01 // SUNKEN BUNKER"
+kill_floor_y = 920.0
+
+[node name="PixelBackdrop" type="Node2D" parent="."]
+script = ExtResource("7_backdrop")
+room_size = Vector2(2600, 800)
+theme = &"oxblood_cistern"
+tiled_bg_texture = ExtResource("13_bg")
+mist_centers = PackedVector2Array(420, 420, 1280, 440, 2120, 420)
+lantern_positions = PackedVector2Array(360, 200, 1100, 210, 1980, 200)
+
+[node name="BunkerAtmosphere" type="Node2D" parent="."]
+script = ExtResource("6_atmo")
+room_size = Vector2(2600, 800)
+shaft_x_positions = PackedFloat32Array(340, 960, 1640, 2240)
+shaft_color = Color(0.133, 0.188, 0.169, 0.04)
+fog_alpha = 0.40
+fog_color = Color(0.133, 0.188, 0.169, 1)
+fog_pixel_size = 4.0
+fog_bayer_mode = 2
+fog_step_fps = 6.0
+fog_light_points = PackedVector2Array(340, 680, 960, 680, 1640, 680, 2240, 680)
+wet_floor_world_y = 720.0
+wet_strength = 0.36
+
+[node name="HandDrawnArt" type="Node2D" parent="."]
+
+[node name="AltarFresco" type="Node2D" parent="HandDrawnArt"]
+script = ExtResource("9_hd")
+position = Vector2(300, 390)
+texture = ExtResource("14_fresco")
+layer_preset = -7
+biome_tag = &"civic"
+prop_scale = Vector2(0.84, 0.84)
+anchor_bottom = false
+tint = Color(0.86, 0.90, 0.88, 0.88)
+
+[node name="AltarEyeL" parent="HandDrawnArt" instance=ExtResource("10_eye")]
+z_index = -3
+position = Vector2(210, 410)
+scale = Vector2(0.32, 0.32)
+eye_seed = 101
+
+[node name="AltarEyeC" parent="HandDrawnArt" instance=ExtResource("10_eye")]
+z_index = -3
+position = Vector2(300, 375)
+scale = Vector2(0.42, 0.42)
+eye_seed = 102
+
+[node name="AltarEyeR" parent="HandDrawnArt" instance=ExtResource("10_eye")]
+z_index = -3
+position = Vector2(390, 410)
+scale = Vector2(0.32, 0.32)
+eye_seed = 103
+
+[node name="RotProps" type="Node2D" parent="."]
+
+[node name="AltarArch" type="Node2D" parent="RotProps"]
+script = ExtResource("8_rot")
+position = Vector2(300, 540)
+z_index = -5
+kind = 3
+prop_seed = 110
+prop_scale = 1.05
+
+[node name="BridgeArch" type="Node2D" parent="RotProps"]
+script = ExtResource("8_rot")
+position = Vector2(1180, 720)
+z_index = -5
+kind = 3
+prop_seed = 114
+prop_scale = 1.15
+
+[node name="SporeAsh0" parent="RotProps" instance=ExtResource("11_spore")]
+position = Vector2(680, 440)
+
+[node name="SporeAsh1" parent="RotProps" instance=ExtResource("11_spore")]
+position = Vector2(1820, 440)
+
+[node name="Drip0" parent="RotProps" instance=ExtResource("12_drip")]
+position = Vector2(960, 120)
+
+[node name="Solids" type="StaticBody2D" parent="."]
+script = ExtResource("2_solid")
+palette_preset = &"oxblood"
+
+[node name="Floor" type="CollisionShape2D" parent="Solids"]
+position = Vector2(1300, 760)
+shape = SubResource("RectangleShape2D_floor")
+
+[node name="Ceiling" type="CollisionShape2D" parent="Solids"]
+position = Vector2(1300, 40)
+shape = SubResource("RectangleShape2D_ceil")
+
+[node name="LeftWall" type="CollisionShape2D" parent="Solids"]
+position = Vector2(40, 400)
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="RightWall" type="CollisionShape2D" parent="Solids"]
+position = Vector2(2560, 400)
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="AltarLedge" type="CollisionShape2D" parent="Solids"]
+position = Vector2(260, 560)
+shape = SubResource("RectangleShape2D_altar")
+
+[node name="BridgePerch" type="CollisionShape2D" parent="Solids"]
+position = Vector2(960, 560)
+shape = SubResource("RectangleShape2D_perch")
+
+[node name="XDimGateHeader" type="CollisionShape2D" parent="Solids"]
+position = Vector2(2320, 290)
+shape = SubResource("RectangleShape2D_gate_top")
+
+[node name="StealthCoverA" type="Area2D" parent="."]
+script = ExtResource("21_cover")
+position = Vector2(760, 672)
+cover_size = Vector2(96, 96)
+
+[node name="StealthCoverB" type="Area2D" parent="."]
+script = ExtResource("21_cover")
+position = Vector2(1180, 672)
+cover_size = Vector2(96, 96)
+
+[node name="SweepingSightLaser" type="Area2D" parent="."]
+script = ExtResource("20_laser")
+position = Vector2(860, 88)
+beam_length = 630.0
+beam_width = 18.0
+beam_angle_deg = 90.0
+cycle_period = 2.8
+active_window = 1.2
+telegraph_window = 0.65
+sweep_offset = Vector2(360, 0)
+sweep_speed = 1.35
+blocked_by_stealth = true
+
+[node name="PhaseDrainBeam" type="Area2D" parent="."]
+script = ExtResource("23_hazard")
+position = Vector2(1960, 672)
+hazard_kind = 3
+hazard_size = Vector2(140, 96)
+cycle_period = 2.2
+active_window = 1.5
+telegraph_window = 0.4
+light_drain_rate = 65.0
+
+[node name="XDimPhaseGate" type="StaticBody2D" parent="."]
+script = ExtResource("22_xdim_gate")
+position = Vector2(2320, 610)
+gate_size = Vector2(44, 220)
+conduit_offset = Vector2(-180, 48)
+
+[node name="GuardEnemy" parent="." instance=ExtResource("16_guard")]
+position = Vector2(880, 718)
+
+[node name="BriarStalker" parent="." instance=ExtResource("15_stalker")]
+position = Vector2(1340, 718)
+
+[node name="HuskCrawler" parent="." instance=ExtResource("17_crawler")]
+position = Vector2(1580, 718)
+
+[node name="WeepingWatcher" parent="." instance=ExtResource("19_watcher")]
+position = Vector2(1780, 718)
+always_manifest = true
+
+[node name="SeamEater" parent="." instance=ExtResource("18_seam_eater")]
+position = Vector2(2200, 718)
+
+[node name="ToSector2" type="Area2D" parent="."]
+position = Vector2(2490, 640)
+script = ExtResource("3_door")
+target_scene = "res://scenes/savage_run/s02_collapsed_cistern.tscn"
+target_spawn = &"start"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ToSector2"]
+shape = SubResource("RectangleShape2D_door")
+
+[node name="Spawns" type="Node2D" parent="."]
+
+[node name="start" type="Marker2D" parent="Spawns"]
+position = Vector2(220, 260)
+
+[node name="Player" parent="." instance=ExtResource("4_player")]
+position = Vector2(220, 260)
+
+[node name="SanityOverlay" parent="." instance=ExtResource("5_overlay")]
